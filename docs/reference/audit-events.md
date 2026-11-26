@@ -110,6 +110,10 @@ Every event is a JSON object. Fields that do not apply to an event are left out.
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.inventory_source` | `create` | `creation` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `path` | Community |
+| `resource.inventory_source` | `update` | `change` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `path` | Community |
+| `resource.inventory_source` | `delete` | `deletion` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `path` | Community |
+| `resource.inventory_source` | `sync` | `change` | success |  | `inventory_id`, `inventory_name`, `hosts_added`, `hosts_changed`, `hosts_removed`, `groups_added`, `groups_changed`, `groups_removed`, `adopted`, `skipped` | Community |
 | `resource.template` | `create` | `creation` | success | `inventory_failed` (partial success) | `app`, `created_inventory_id`, `partial` | Community |
 | `resource.template` | `update` | `change` | success |  | `app` | Community |
 | `resource.template` | `delete` | `deletion` | success |  |  | Community |
