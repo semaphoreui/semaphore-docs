@@ -26,7 +26,7 @@ O cartão da fonte mostra **Syncing…** e depois **Success** ou **Failed**. Ap�
 
 - Leva hosts, grupos, membros de grupos e variáveis ao estado do arquivo e remove o que não está mais nele. Execute-o de novo depois de alterar o arquivo.
 - Nunca mexe nos hosts e grupos manuais nem nos de outras fontes. Se o arquivo tem um nome que um host ou grupo manual já tem, a fonte assume esse nome e suas variáveis vêm do arquivo. Um nome que pertence a outra fonte é ignorado.
-- As variáveis do grupo `all` aparecem na guia **Variables**, em um bloco somente leitura com o nome da fonte.
+- As variáveis do grupo `all` aparecem na guia **Variables**, em um bloco somente leitura com o nome da fonte. Se apenas essas variáveis mudaram, o cartão mostra **variables changed**.
 
 ## Hosts e grupos importados {#imported}
 
@@ -34,9 +34,13 @@ Abaixo do nome de um host ou grupo importado você vê o nome da sua fonte. Os m
 
 Você não pode renomear nem excluir um host ou grupo importado, nem alterar suas variáveis. Altere o arquivo e clique em **Sync**. Você ainda pode ativar ou desativar um host importado, editar sua descrição e adicioná-lo a grupos manuais.
 
+Se uma sincronização assumir um host manual enquanto você o edita, o salvamento é recusado com “owner changed, reload and retry”. Recarregue a página.
+
 ## Limites {#limits}
 
 - Somente arquivos YAML e INI estáticos são lidos. Scripts de inventário e arquivos de configuração de plugins não são executados.
+- Se um diretório tiver um arquivo que não pode ser lido como inventário, a sincronização falha e nada é alterado.
+- Quando o caminho é um diretório, o Ansible ignora arquivos com algumas extensões, incluindo `.ini`. Aponte o caminho para o próprio arquivo `.ini` ou use arquivos `.yml` no diretório.
 - Um arquivo totalmente criptografado com o Ansible Vault faz a sincronização falhar. Um valor criptografado inline com `!vault` funciona.
 - Nomes que o Semaphore não aceita, como um nome de host com dois-pontos, são ignorados. O cartão mostra quantos e quais.
 - Um repositório que contém um link simbólico apontando para fora dele não pode ser uma fonte.

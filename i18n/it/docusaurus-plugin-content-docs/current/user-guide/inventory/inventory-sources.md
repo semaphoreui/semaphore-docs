@@ -26,7 +26,7 @@ La scheda della sorgente mostra **Syncing…**, poi **Success** o **Failed**. Do
 
 - Porta host, gruppi, membri dei gruppi e variabili allo stato del file e rimuove ciò che non è più nel file. Eseguilo di nuovo dopo aver modificato il file.
 - Non tocca mai gli host e i gruppi manuali né quelli di altre sorgenti. Se il file contiene un nome che un host o un gruppo manuale ha già, la sorgente lo prende in carico e le sue variabili arrivano dal file. Un nome posseduto da un’altra sorgente viene saltato.
-- Le variabili del gruppo `all` compaiono nella scheda **Variables**, in un blocco di sola lettura con il nome della sorgente.
+- Le variabili del gruppo `all` compaiono nella scheda **Variables**, in un blocco di sola lettura con il nome della sorgente. Se sono cambiate solo queste variabili, la scheda mostra **variables changed**.
 
 ## Host e gruppi importati {#imported}
 
@@ -34,9 +34,13 @@ Sotto il nome di un host o di un gruppo importato vedi il nome della sua sorgent
 
 Non puoi rinominare o eliminare un host o un gruppo importato, né cambiarne le variabili. Modifica il file e fai clic su **Sync**. Puoi comunque attivare o disattivare un host importato, modificarne la descrizione e aggiungerlo a gruppi manuali.
 
+Se una sincronizzazione prende in carico un host manuale mentre lo modifichi, il salvataggio viene rifiutato con «owner changed, reload and retry». Ricarica la pagina.
+
 ## Limiti {#limits}
 
 - Vengono letti solo file YAML e INI statici. Gli script di inventario e i file di configurazione dei plugin non vengono eseguiti.
+- Se una directory contiene un file che non può essere letto come inventario, la sincronizzazione fallisce e non viene modificato nulla.
+- Quando il percorso è una directory, Ansible salta i file con alcune estensioni, tra cui `.ini`. Fai puntare il percorso al file `.ini` stesso oppure usa file `.yml` nella directory.
 - Un file interamente cifrato con Ansible Vault fa fallire la sincronizzazione. Un valore cifrato inline con `!vault` funziona.
 - I nomi che Semaphore non accetta, come un nome host con i due punti, vengono saltati. La scheda mostra quanti e quali.
 - Un repository che contiene un collegamento simbolico che punta all’esterno non può essere una sorgente.

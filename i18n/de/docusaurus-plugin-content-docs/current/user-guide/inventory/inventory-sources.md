@@ -26,7 +26,7 @@ Die Karte der Quelle zeigt **Syncing…**, danach **Success** oder **Failed**. N
 
 - Es bringt Hosts, Gruppen, Gruppenmitglieder und Variablen auf den Stand der Datei und entfernt, was nicht mehr in der Datei steht. Führen Sie es erneut aus, nachdem Sie die Datei geändert haben.
 - Es verändert nie manuelle Hosts und Gruppen oder die anderer Quellen. Hat ein manueller Host oder eine manuelle Gruppe bereits einen Namen aus der Datei, übernimmt die Quelle ihn, und seine Variablen stammen aus der Datei. Ein Name, den eine andere Quelle besitzt, wird übersprungen.
-- Variablen der Gruppe `all` erscheinen auf dem Tab **Variables** in einem schreibgeschützten Block mit dem Namen der Quelle.
+- Variablen der Gruppe `all` erscheinen auf dem Tab **Variables** in einem schreibgeschützten Block mit dem Namen der Quelle. Haben sich nur diese Variablen geändert, zeigt die Karte **variables changed**.
 
 ## Importierte Hosts und Gruppen {#imported}
 
@@ -34,9 +34,13 @@ Unter dem Namen eines importierten Hosts oder einer importierten Gruppe sehen Si
 
 Sie können einen importierten Host oder eine importierte Gruppe nicht umbenennen oder löschen und ihre Variablen nicht ändern. Ändern Sie die Datei und klicken Sie auf **Sync**. Sie können einen importierten Host weiterhin ein- und ausschalten, seine Beschreibung bearbeiten und ihn manuellen Gruppen hinzufügen.
 
+Übernimmt eine Synchronisierung einen manuellen Host, während Sie ihn bearbeiten, wird das Speichern mit „owner changed, reload and retry“ abgelehnt. Laden Sie die Seite neu.
+
 ## Einschränkungen {#limits}
 
 - Es werden nur statische YAML- und INI-Dateien gelesen. Inventory-Skripte und Plugin-Konfigurationsdateien werden nicht ausgeführt.
+- Enthält ein Verzeichnis eine Datei, die nicht als Inventory gelesen werden kann, schlägt die Synchronisierung fehl, und nichts wird geändert.
+- Ist der Pfad ein Verzeichnis, überspringt Ansible Dateien mit bestimmten Endungen, darunter `.ini`. Zeigen Sie mit dem Pfad direkt auf die `.ini`-Datei oder verwenden Sie `.yml`-Dateien im Verzeichnis.
 - Eine vollständig mit Ansible Vault verschlüsselte Datei lässt die Synchronisierung fehlschlagen. Ein inline mit `!vault` verschlüsselter Wert funktioniert.
 - Namen, die Semaphore nicht akzeptiert, etwa ein Hostname mit Doppelpunkt, werden übersprungen. Die Karte zeigt, wie viele und welche.
 - Ein Repository mit einem symbolischen Link, der nach außerhalb zeigt, kann keine Quelle sein.

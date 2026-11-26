@@ -26,7 +26,7 @@ La tarjeta de la fuente muestra **Syncing…** y después **Success** o **Failed
 
 - Lleva los hosts, grupos, miembros de grupos y variables al estado del archivo y elimina lo que ya no está en él. Vuelva a ejecutarlo después de cambiar el archivo.
 - Nunca toca los hosts y grupos manuales ni los de otras fuentes. Si el archivo tiene un nombre que ya tiene un host o grupo manual, la fuente se lo queda y sus variables vienen del archivo. Un nombre que pertenece a otra fuente se omite.
-- Las variables del grupo `all` se muestran en la pestaña **Variables**, en un bloque de solo lectura con el nombre de la fuente.
+- Las variables del grupo `all` se muestran en la pestaña **Variables**, en un bloque de solo lectura con el nombre de la fuente. Si solo cambiaron estas variables, la tarjeta muestra **variables changed**.
 
 ## Hosts y grupos importados {#imported}
 
@@ -34,9 +34,13 @@ Bajo el nombre de un host o grupo importado verá el nombre de su fuente. Los ma
 
 No puede renombrar ni eliminar un host o grupo importado, ni cambiar sus variables. Cambie el archivo y haga clic en **Sync**. Sí puede activar o desactivar un host importado, editar su descripción y añadirlo a grupos manuales.
 
+Si una sincronización toma un host manual mientras lo edita, el guardado se rechaza con «owner changed, reload and retry». Recargue la página.
+
 ## Límites {#limits}
 
 - Solo se leen archivos YAML e INI estáticos. Los scripts de inventario y los archivos de configuración de plugins no se ejecutan.
+- Si un directorio tiene un archivo que no se puede leer como inventario, la sincronización falla y no se cambia nada.
+- Cuando la ruta es un directorio, Ansible omite los archivos con algunas extensiones, entre ellas `.ini`. Apunte la ruta al propio archivo `.ini` o use archivos `.yml` en el directorio.
 - Un archivo cifrado por completo con Ansible Vault hace fallar la sincronización. Un valor cifrado en línea con `!vault` funciona.
 - Los nombres que Semaphore no acepta, como un nombre de host con dos puntos, se omiten. La tarjeta muestra cuántos y cuáles.
 - Un repositorio que contiene un enlace simbólico que apunta fuera de él no puede ser una fuente.

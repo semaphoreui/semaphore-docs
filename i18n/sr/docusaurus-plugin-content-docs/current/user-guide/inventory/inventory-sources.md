@@ -26,7 +26,7 @@ Kartica izvora prikazuje **Syncing…**, zatim **Success** ili **Failed**. Posle
 
 - Dovodi hostove, grupe, članove grupa i promenljive u stanje fajla i uklanja ono čega više nema u fajlu. Pokrenite ga ponovo kada izmenite fajl.
 - Nikada ne dira ručne hostove i grupe niti hostove i grupe drugih izvora. Ako fajl sadrži ime koje već ima ručni host ili grupa, izvor ga preuzima i njegove promenljive dolaze iz fajla. Ime koje poseduje drugi izvor se preskače.
-- Promenljive grupe `all` prikazane su na kartici **Variables**, u bloku samo za čitanje sa imenom izvora.
+- Promenljive grupe `all` prikazane su na kartici **Variables**, u bloku samo za čitanje sa imenom izvora. Ako su se promenile samo te promenljive, kartica prikazuje **variables changed**.
 
 ## Uvezeni hostovi i grupe {#imported}
 
@@ -34,9 +34,13 @@ Ispod imena uvezenog hosta ili grupe vidite ime njihovog izvora. Ručni nemaju o
 
 Uvezeni host ili grupu ne možete preimenovati ni obrisati, niti menjati njihove promenljive. Izmenite fajl i kliknite na **Sync**. Uvezeni host i dalje možete uključiti ili isključiti, izmeniti mu opis i dodati ga u ručne grupe.
 
+Ako sinhronizacija preuzme ručni host dok ga menjate, čuvanje se odbija porukom „owner changed, reload and retry“. Ponovo učitajte stranicu.
+
 ## Ograničenja {#limits}
 
 - Čitaju se samo statički YAML i INI fajlovi. Inventar skripte i konfiguracioni fajlovi plagina se ne pokreću.
+- Ako direktorijum sadrži fajl koji se ne može pročitati kao inventar, sinhronizacija ne uspeva i ništa se ne menja.
+- Kada je putanja direktorijum, Ansible preskače fajlove sa nekim ekstenzijama, uključujući `.ini`. Usmerite putanju direktno na `.ini` fajl ili koristite `.yml` fajlove u direktorijumu.
 - Fajl potpuno šifrovan pomoću Ansible Vault dovodi do greške sinhronizacije. Vrednost šifrovana unutar fajla pomoću `!vault` radi.
 - Imena koja Semaphore ne prihvata, na primer ime hosta sa dvotačkom, preskaču se. Kartica prikazuje koliko ih je i koja su.
 - Repozitorijum koji sadrži simboličku vezu koja pokazuje izvan njega ne može biti izvor.
