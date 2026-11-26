@@ -40,7 +40,6 @@ Si une synchronisation reprend un hôte manuel pendant que vous le modifiez, l�
 
 - Seuls les fichiers YAML et INI statiques sont lus. Les scripts d’inventaire et les fichiers de configuration de plugins ne sont pas exécutés.
 - Si un répertoire contient un fichier qui ne peut pas être lu comme inventaire, la synchronisation échoue et rien n’est modifié.
-- Lorsque le chemin est un répertoire, Ansible ignore les fichiers ayant certaines extensions, dont `.ini`. Faites pointer le chemin vers le fichier `.ini` lui-même ou utilisez des fichiers `.yml` dans le répertoire.
 - Un fichier entièrement chiffré avec Ansible Vault fait échouer la synchronisation. Une valeur chiffrée en ligne avec `!vault` fonctionne.
 - Les noms que Semaphore n’accepte pas, comme un nom d’hôte avec deux-points, sont ignorés. La carte indique combien et lesquels.
 - Un dépôt qui contient un lien symbolique pointant hors de lui ne peut pas être une source.

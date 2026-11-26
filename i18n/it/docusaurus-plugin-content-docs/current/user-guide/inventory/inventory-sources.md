@@ -40,7 +40,6 @@ Se una sincronizzazione prende in carico un host manuale mentre lo modifichi, il
 
 - Vengono letti solo file YAML e INI statici. Gli script di inventario e i file di configurazione dei plugin non vengono eseguiti.
 - Se una directory contiene un file che non può essere letto come inventario, la sincronizzazione fallisce e non viene modificato nulla.
-- Quando il percorso è una directory, Ansible salta i file con alcune estensioni, tra cui `.ini`. Fai puntare il percorso al file `.ini` stesso oppure usa file `.yml` nella directory.
 - Un file interamente cifrato con Ansible Vault fa fallire la sincronizzazione. Un valore cifrato inline con `!vault` funziona.
 - I nomi che Semaphore non accetta, come un nome host con i due punti, vengono saltati. La scheda mostra quanti e quali.
 - Un repository che contiene un collegamento simbolico che punta all’esterno non può essere una sorgente.

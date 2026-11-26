@@ -40,7 +40,6 @@ If a sync takes over a manual host while you are editing it, saving is refused w
 
 - Only static YAML and INI files are read. Inventory scripts and plugin configuration files are not run.
 - If a directory has a file that cannot be read as an inventory, the sync fails and nothing changes.
-- When the path is a directory, Ansible skips files with some extensions, including `.ini`. Point the path at the `.ini` file itself, or use `.yml` files in the directory.
 - A file fully encrypted with Ansible Vault fails the sync. A value encrypted inline with `!vault` works.
 - Names that Semaphore does not accept, such as a host name with a colon, are skipped. The card shows how many and which.
 - A repository that contains a symbolic link pointing outside of it cannot be a source.

@@ -40,7 +40,6 @@ Ako sinhronizacija preuzme ručni host dok ga menjate, čuvanje se odbija poruko
 
 - Čitaju se samo statički YAML i INI fajlovi. Inventar skripte i konfiguracioni fajlovi plagina se ne pokreću.
 - Ako direktorijum sadrži fajl koji se ne može pročitati kao inventar, sinhronizacija ne uspeva i ništa se ne menja.
-- Kada je putanja direktorijum, Ansible preskače fajlove sa nekim ekstenzijama, uključujući `.ini`. Usmerite putanju direktno na `.ini` fajl ili koristite `.yml` fajlove u direktorijumu.
 - Fajl potpuno šifrovan pomoću Ansible Vault dovodi do greške sinhronizacije. Vrednost šifrovana unutar fajla pomoću `!vault` radi.
 - Imena koja Semaphore ne prihvata, na primer ime hosta sa dvotačkom, preskaču se. Kartica prikazuje koliko ih je i koja su.
 - Repozitorijum koji sadrži simboličku vezu koja pokazuje izvan njega ne može biti izvor.

@@ -40,7 +40,6 @@ Sie können einen importierten Host oder eine importierte Gruppe nicht umbenenne
 
 - Es werden nur statische YAML- und INI-Dateien gelesen. Inventory-Skripte und Plugin-Konfigurationsdateien werden nicht ausgeführt.
 - Enthält ein Verzeichnis eine Datei, die nicht als Inventory gelesen werden kann, schlägt die Synchronisierung fehl, und nichts wird geändert.
-- Ist der Pfad ein Verzeichnis, überspringt Ansible Dateien mit bestimmten Endungen, darunter `.ini`. Zeigen Sie mit dem Pfad direkt auf die `.ini`-Datei oder verwenden Sie `.yml`-Dateien im Verzeichnis.
 - Eine vollständig mit Ansible Vault verschlüsselte Datei lässt die Synchronisierung fehlschlagen. Ein inline mit `!vault` verschlüsselter Wert funktioniert.
 - Namen, die Semaphore nicht akzeptiert, etwa ein Hostname mit Doppelpunkt, werden übersprungen. Die Karte zeigt, wie viele und welche.
 - Ein Repository mit einem symbolischen Link, der nach außerhalb zeigt, kann keine Quelle sein.

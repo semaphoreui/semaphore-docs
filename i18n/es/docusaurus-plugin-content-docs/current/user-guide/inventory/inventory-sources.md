@@ -40,7 +40,6 @@ Si una sincronización toma un host manual mientras lo edita, el guardado se rec
 
 - Solo se leen archivos YAML e INI estáticos. Los scripts de inventario y los archivos de configuración de plugins no se ejecutan.
 - Si un directorio tiene un archivo que no se puede leer como inventario, la sincronización falla y no se cambia nada.
-- Cuando la ruta es un directorio, Ansible omite los archivos con algunas extensiones, entre ellas `.ini`. Apunte la ruta al propio archivo `.ini` o use archivos `.yml` en el directorio.
 - Un archivo cifrado por completo con Ansible Vault hace fallar la sincronización. Un valor cifrado en línea con `!vault` funciona.
 - Los nombres que Semaphore no acepta, como un nombre de host con dos puntos, se omiten. La tarjeta muestra cuántos y cuáles.
 - Un repositorio que contiene un enlace simbólico que apunta fuera de él no puede ser una fuente.
