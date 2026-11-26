@@ -256,6 +256,7 @@ const sidebars = {
           label: 'Inventory',
           link: { type: 'doc', id: 'user-guide/inventory' },
           items: [
+            'user-guide/inventory/inventory-sources',
             'user-guide/inventory/kerberos',
             'user-guide/inventory/netbox-dynamic-inventory',
             'user-guide/inventory/consul-dynamic-inventory',

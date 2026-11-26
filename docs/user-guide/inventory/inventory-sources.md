@@ -1,0 +1,43 @@
+---
+title: Import hosts from Git
+description: Fill a managed inventory with hosts, groups, and variables from an Ansible inventory file in a Git repository, and keep it in step with the file.
+---
+
+# Import hosts from Git
+
+If your hosts are already described in an Ansible inventory file, add that file as a source of a [managed inventory](/user-guide/inventory#managed-inventory). Semaphore reads the file and keeps the hosts, groups, and variables of the inventory in step with it, so you do not copy them by hand.
+
+## Before you begin {#before-you-begin}
+
+- A managed inventory, and a repository of the project that holds the inventory file. The branch and the access key of the repository are used.
+- Ansible installed on the Semaphore server. The official Docker image has it.
+- Access from the server to the repository.
+
+## Add a source {#add-a-source}
+
+1. Open the managed inventory and select the **Sources** tab.
+2. Click **New source**.
+3. Fill in **Name**, **Repository**, and **Path**. The path is the inventory file in the repository, for example `inventory/prod.yml`, or a directory of inventory files.
+4. Click **Sync**.
+
+The card of the source shows **Syncing…**, then **Success** or **Failed**. After a successful sync it shows how many hosts and groups were added, changed, and removed. After a failed sync it shows the error, and the inventory stays as it was.
+
+## What Sync does {#what-sync-does}
+
+- It brings the hosts, groups, group members, and variables to the state of the file, and removes what is no longer in the file. Run it again after you change the file.
+- It never touches manual hosts and groups, or those of other sources. If the file has a name that a manual host or group already has, the source takes it over and its variables come from the file. A name that another source owns is skipped.
+- Variables of the `all` group are shown on the **Variables** tab, in a read-only block with the name of the source.
+
+## Imported hosts and groups {#imported}
+
+Under the name of an imported host or group you see the name of its source. Manual ones have no caption, and you can filter the lists by **Source**.
+
+You cannot rename or delete an imported host or group, or change its variables. Change the file and click **Sync**. You can still switch an imported host on or off, edit its description, and add it to manual groups.
+
+## Limits {#limits}
+
+- Only static YAML and INI files are read. Inventory scripts and plugin configuration files are not run.
+- A file fully encrypted with Ansible Vault fails the sync. A value encrypted inline with `!vault` works.
+- Names that Semaphore does not accept, such as a host name with a colon, are skipped. The card shows how many and which.
+- A repository that contains a symbolic link pointing outside of it cannot be a source.
+- When you delete a source, its hosts and groups are deleted with it. Manual hosts stay.
