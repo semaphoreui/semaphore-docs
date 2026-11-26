@@ -26,7 +26,7 @@ The card of the source shows **Syncing…**, then **Success** or **Failed**. Aft
 
 - It brings the hosts, groups, group members, and variables to the state of the file, and removes what is no longer in the file. Run it again after you change the file.
 - It never touches manual hosts and groups, or those of other sources. If the file has a name that a manual host or group already has, the source takes it over and its variables come from the file. A name that another source owns is skipped.
-- Variables of the `all` group are shown on the **Variables** tab, in a read-only block with the name of the source.
+- Variables of the `all` group are shown on the **Variables** tab, in a read-only block with the name of the source. If only these variables changed, the card shows **variables changed**.
 
 ## Imported hosts and groups {#imported}
 
@@ -34,9 +34,13 @@ Under the name of an imported host or group you see the name of its source. Manu
 
 You cannot rename or delete an imported host or group, or change its variables. Change the file and click **Sync**. You can still switch an imported host on or off, edit its description, and add it to manual groups.
 
+If a sync takes over a manual host while you are editing it, saving is refused with "owner changed, reload and retry". Reload the page.
+
 ## Limits {#limits}
 
 - Only static YAML and INI files are read. Inventory scripts and plugin configuration files are not run.
+- If a directory has a file that cannot be read as an inventory, the sync fails and nothing changes.
+- When the path is a directory, Ansible skips files with some extensions, including `.ini`. Point the path at the `.ini` file itself, or use `.yml` files in the directory.
 - A file fully encrypted with Ansible Vault fails the sync. A value encrypted inline with `!vault` works.
 - Names that Semaphore does not accept, such as a host name with a colon, are skipped. The card shows how many and which.
 - A repository that contains a symbolic link pointing outside of it cannot be a source.
