@@ -10,8 +10,9 @@ tipo o il valore predefinito esatto. Spiega il meno possibile; a questo servono 
 
 Alcune pagine qui presenti sono **generate dal codice sorgente di Semaphore**, quindi
 descrivono la versione che stai eseguendo e non quella per cui qualcuno aveva scritto una
-tabella. Per lo stesso motivo sono pubblicate solo in inglese: una copia tradotta
-sarebbe obsoleta al primo cambiamento di un'opzione, e nessuno se ne accorgerebbe.
+tabella. Le loro traduzioni vengono sovrapposte alla pagina inglese generata: una nuova
+opzione o un nuovo flag compare in tutte le lingue contemporaneamente, e la sua descrizione
+resta in inglese finché non viene tradotta.
 
 ## In questa sezione {#in-this-section}
 

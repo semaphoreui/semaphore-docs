@@ -10,8 +10,9 @@ name, type, or default. It explains as little as possible; the guides do that.
 
 Some pages here are **generated from the Semaphore source code**, so they
 describe the version you are running rather than the version someone wrote a table
-for. For the same reason they are published in English only: a translated copy would
-go stale the first time an option changed, and nobody would notice.
+for. Their translations are laid over the generated English page: a new option or
+flag appears in every language at once, and its description stays in English until
+it is translated.
 
 ## In this section {#in-this-section}
 

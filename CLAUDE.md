@@ -2,6 +2,10 @@
 
 This repository is the **documentation site** for [Semaphore UI](https://github.com/semaphoreui/semaphore): a web UI and API for running automation with Ansible, Terraform/OpenTofu, Bash, PowerShell, Python, and related tooling.
 
+# Semaphore UI source code
+
+To understand how a feature implemented you should use source code of Semaphore UI located in `~/go/src/github/semaphoreui/semaphore`.
+
 ## What lives where
 
 | Area | Path | Purpose |
@@ -12,6 +16,7 @@ This repository is the **documentation site** for [Semaphore UI](https://github.
 | Admin guide | `docs/admin-guide/` | Install, configure, secure, operate Semaphore (servers, auth, runners, HA, etc.) |
 | User guide | `docs/user-guide/` | Day-to-day use of the Semaphore web UI (projects, tasks, inventory, key store, etc.) |
 | Reference | `docs/reference/` | Exact values: configuration options, CLI, REST API. Two pages are generated |
+| Generated page translations | `i18n/<locale>/reference-strings.json`, `scripts/translate-reference.mjs` | String catalogs laid over the two generated reference pages |
 | FAQ | `docs/faq/` | Troubleshooting and common questions |
 | Static assets | `static/` | Images and other files referenced from docs |
 | Site config | `docusaurus.config.js`, `sidebars.js` | Docusaurus settings and sidebar order |
@@ -44,7 +49,8 @@ From the repo root:
 
 ### Rules enforced by CI
 
-`node scripts/check-docs.mjs` and the per-locale builds gate every pull request.
+`node scripts/check-docs.mjs`, `node scripts/translate-reference.mjs --check`, and the
+per-locale builds gate every pull request.
 Four rules follow from that, and breaking any of them fails the build:
 
 1. **Front matter is mandatory.** Every page starts with `title` and `description`.
@@ -85,13 +91,28 @@ To change one of them, change the thing it is generated from:
 | How options are grouped, or a Pro/Enterprise badge | `tools/docsref/groups.json` |
 | A command or flag description | The Cobra command in `cli/cmd/` |
 
-These pages are **English only**, and `ENGLISH_ONLY` in `scripts/check-docs.mjs` exempts
-them from the translation check. A translated copy would go stale the first time an
-option changed and nobody would notice.
+These pages are translated, but **never edit their copies under `i18n/` by hand**
+either. A hand-translated copy would go stale the first time an option changed, so
+each locale keeps a catalog of translated strings in `i18n/<locale>/reference-strings.json`
+(English string to translation), and `scripts/translate-reference.mjs` lays it over the
+English page. Structure, option names, code, and links always come from the English page.
 
-`docs/reference/audit-events.md` is written by hand but is English only for the same
-reason: its tables change with every audit event added to the product. When an event
-is added to or implemented in the product, update its row in the same change.
+After a generated page changes:
+
+1. `node scripts/translate-reference.mjs` rewrites the twenty translated copies. A
+   string with no translation is written in English and reported.
+2. `node scripts/translate-reference.mjs --missing <locale>` lists the strings a locale
+   still lacks. Add them to that locale's catalog and run step 1 again.
+
+A translation keeps the English string's code spans, links, and backslash escapes
+(`\<id>`, `\{name}`, `\|`); the script refuses one that does not. CI runs the script
+with `--check` and fails when a committed copy differs from what the catalog produces.
+Untranslated strings are reported but do not fail it.
+
+`docs/reference/audit-events.md` and `docs/reference/task-environment.md` are written by
+hand and translated like any other page. When an audit event is added to or implemented
+in the product, update its row in the English page and in the ten copies in the same
+change.
 
 ### Marking Pro and Enterprise features
 

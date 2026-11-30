@@ -143,16 +143,15 @@ hr {
   margin: unset;
 }
 
-/* Give configuration descriptions half of each table's width. */
+/* Split each configuration table evenly between the option and its description. */
 [class~="docs-doc-id-reference/configuration"] .theme-doc-markdown table {
   display: table;
   width: 100%;
   table-layout: fixed;
 }
 
-[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown :is(th, td):nth-child(1) {
-  width: min(33%, 20rem);
-  max-width: 20rem;
+[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown :is(th, td) {
+  width: 50%;
 }
 
 [class~="docs-doc-id-reference/configuration"] .theme-doc-markdown td:nth-child(1) code {
@@ -181,16 +180,30 @@ hr {
   color: #ede9fe;
 }
 
-[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown th:nth-child(2) {
-  width: 17%;
-}
-
-[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown th:nth-child(3) {
-  width: 50%;
-}
-
 [class~="docs-doc-id-reference/configuration"] .theme-doc-markdown :is(th, td) {
   overflow-wrap: anywhere;
+}
+
+/* Type and default sit on a line of their own under the description, with a
+   little air above it, as labelled values set apart from the prose. Their
+   labels are the only bold text in these tables. */
+[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown td:nth-child(2) strong {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown td:nth-child(2) br + strong {
+  display: inline-block;
+  /* The small label is shorter than its line, so part of this margin is
+     swallowed by the line box; 1.5rem leaves about one rem of visible gap. */
+  margin-top: 1.5rem;
+}
+
+[class~="docs-doc-id-reference/configuration"] .theme-doc-markdown td:nth-child(2) code + strong {
+  margin-left: 0.5rem;
 }
 
 /* Keep CLI user commands and flags together in their table cells. */

@@ -60,10 +60,16 @@ Die sichere Verwaltung von Geheimnissen ist eine Kernfunktion:
 
 - **Verschlüsselter Schlüsselspeicher**<br />Anmeldedaten und geheime Variablen werden im Ruhezustand mit AES-Verschlüsselung verschlüsselt.
 
-- **Umgebungsisolation**<br />Geheimnisse werden Jobs nur zur Laufzeit übergeben und nicht direkt in der Container-Umgebung offengelegt.
-
 - **SSH-Schlüssel und Token**<br />Benutzer sind dafür verantwortlich, gültige SSH-Schlüssel und Token hochzuladen. Diese werden verschlüsselt und nur beim Ausführen von Tasks verwendet.
 - **HashiCorp-Vault-Integration (Pro)**<br />Geheimnisse können in einer externen Vault-Instanz gespeichert werden. Wählen Sie den Speicherort pro Geheimnis beim Erstellen oder Bearbeiten eines Geheimnisses.
+
+## Umgebungsvariablen des Task-Prozesses {#task-process-environment}
+
+Läuft ein Task direkt auf dem Server oder einem Runner, baut Semaphore seine Umgebung explizit auf. Semaphore übernimmt zunächst `PATH` vom Dienstprozess, kopiert die nicht leeren Werte der in `forwarded_env_vars` aufgeführten Variablen und wendet dann `env_vars` an. Ist etwa `HTTPS_PROXY` in beiden Einstellungen enthalten, gilt der Wert aus `env_vars`. Git-Befehle zum Klonen und Aktualisieren von Repositorys verwenden dieselbe Basisumgebung.
+
+Für die Task-Anwendung setzt Semaphore `HOME` und `PWD` und fügt anschließend die Umgebungsvariablen der Variablengruppe sowie deren Geheimnisse vom Typ *environment variable* hinzu. Diese können Werte der Basisumgebung überschreiben. Die Anwendung erhält auch Task-Metadaten wie `SEMAPHORE_TASK_ID`. Ein Skript und die Kindprozesse, die seine Umgebung erben, können die so übergebenen Geheimnisse lesen. Legen Sie Anmeldedaten für eine einzelne Vorlage in einer eigenen Variablengruppe für diese Vorlage ab.
+
+Die Docker- und Kubernetes-Executors erstellen die Containerumgebung separat. Die [Referenz zu Task-Umgebungsvariablen](/reference/task-environment) führt die Variablen je Executor auf.
 
 ## Datenverschlüsselung {#data-encryption}
 

@@ -11,9 +11,9 @@ ce sont les guides qui s'en chargent.
 
 Certaines pages présentées ici sont **générées à partir du code source de Semaphore** :
 elles décrivent donc la version que vous exécutez, et non celle pour laquelle quelqu'un
-a un jour écrit un tableau. Pour la même raison, elles ne sont publiées qu'en anglais :
-une copie traduite serait obsolète dès la première modification d'une option, et
-personne ne s'en apercevrait.
+a un jour écrit un tableau. Leurs traductions sont superposées à la page anglaise
+générée : une nouvelle option de configuration ou de commande apparaît dans toutes les
+langues à la fois, et sa description reste en anglais jusqu'à ce qu'elle soit traduite.
 
 ## Dans cette section {#in-this-section}
 

@@ -65,10 +65,16 @@ Managing secrets securely is a core feature:
 
 - **Encrypted key store**<br />Credentials and secret variables are encrypted at rest using AES encryption.
 
-- **Environment isolation**<br />Secrets are only passed to jobs at runtime and are not exposed to the container environment directly.
-
 - **SSH keys and tokens**<br />Users are responsible for uploading valid SSH keys and tokens. These are encrypted and only used when running tasks.
 - **HashiCorp Vault integration (Pro)**<br />Secrets can be stored in an external Vault instance. Choose storage per-secret when creating or editing a secret.
+
+## Task process environment {#task-process-environment}
+
+When a task runs directly on the server or a runner, Semaphore builds its environment explicitly. It starts with the service process’s `PATH`, copies nonempty values named in `forwarded_env_vars`, then applies the values in `env_vars`. If both settings specify `HTTPS_PROXY`, for example, the value in `env_vars` wins. The Git commands that clone and update repositories use the same base environment.
+
+For the task application, Semaphore sets `HOME` and `PWD`, then adds the Variable Group’s environment entries and its secrets of type *environment variable*. These can override values from the base environment. The application also receives task metadata such as `SEMAPHORE_TASK_ID`. A script and the child processes that inherit its environment can read each secret passed this way. Keep credentials needed by a single template in a Variable Group scoped to that template.
+
+Docker and Kubernetes executors build the container environment separately. See [Task environment variables](/reference/task-environment) for the variables supplied by each executor.
 
 ## Data encryption {#data-encryption}
 

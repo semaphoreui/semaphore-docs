@@ -60,10 +60,16 @@ Gestionar los secretos de forma segura es una funcionalidad fundamental:
 
 - **Almacén de claves cifrado**<br />Las credenciales y las variables secretas se cifran en reposo mediante cifrado AES.
 
-- **Aislamiento del entorno**<br />Los secretos solo se pasan a los trabajos en tiempo de ejecución y no se exponen directamente al entorno del contenedor.
-
 - **Claves SSH y tokens**<br />Los usuarios son responsables de subir claves SSH y tokens válidos. Estos se cifran y solo se usan al ejecutar tareas.
 - **Integración con HashiCorp Vault (Pro)**<br />Los secretos pueden almacenarse en una instancia externa de Vault. Elija el almacenamiento de cada secreto al crearlo o editarlo.
+
+## Entorno del proceso de la tarea {#task-process-environment}
+
+Cuando una tarea se ejecuta directamente en el servidor o en un runner, Semaphore construye su entorno a partir de `PATH` del proceso del servicio. Copia los valores no vacíos de las variables incluidas en `forwarded_env_vars` y luego aplica `env_vars`. Si ambas opciones incluyen `HTTPS_PROXY`, por ejemplo, prevalece el valor de `env_vars`. Los comandos de Git que clonan y actualizan los repositorios utilizan el mismo entorno base.
+
+Para la aplicación de la tarea, Semaphore establece `HOME` y `PWD` y añade las variables de entorno del grupo de variables y sus secretos de tipo *environment variable*. Estos valores pueden sobrescribir los del entorno base. La aplicación también recibe metadatos como `SEMAPHORE_TASK_ID`. El script y los procesos hijos que hereden su entorno pueden leer los secretos que se transmitan por esta vía. Si una sola plantilla necesita unas credenciales, guárdalas en un grupo de variables exclusivo para esa plantilla.
+
+Los ejecutores de Docker y Kubernetes construyen por separado el entorno del contenedor. Consulta las [variables de entorno de las tareas](/reference/task-environment) para ver qué variables proporciona cada ejecutor.
 
 ## Cifrado de datos {#data-encryption}
 

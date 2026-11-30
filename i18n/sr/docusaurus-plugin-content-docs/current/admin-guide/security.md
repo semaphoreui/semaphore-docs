@@ -60,10 +60,16 @@ Bezbedno upravljanje tajnama je jedna od osnovnih funkcija:
 
 - **Šifrovano skladište ključeva**<br />Kredencijali i tajne promenljive u skladištu ključeva (Key Store) šifrovani su u stanju mirovanja pomoću AES šifrovanja.
 
-- **Izolacija okruženja**<br />Tajne se poslovima prosleđuju samo u vreme izvršavanja i ne izlažu se direktno okruženju kontejnera.
-
 - **SSH ključevi i tokeni**<br />Korisnici su odgovorni za otpremanje važećih SSH ključeva i tokena. Oni se šifruju i koriste isključivo pri izvršavanju zadataka.
 - **Integracija sa HashiCorp Vault (Pro)**<br />Tajne se mogu čuvati u eksternoj Vault instanci. Način skladištenja birate za svaku tajnu pojedinačno prilikom njenog kreiranja ili izmene.
+
+## Okruženje procesa zadatka {#task-process-environment}
+
+Kada se zadatak izvršava direktno na serveru ili na runneru, Semaphore gradi njegovo okruženje počevši od promenljive `PATH` servisnog procesa. Kopira neprazne vrednosti promenljivih navedenih u `forwarded_env_vars`, pa primenjuje vrednosti iz `env_vars`. Ako se, na primer, `HTTPS_PROXY` nalazi u oba podešavanja, prednost ima vrednost iz `env_vars`. Git komande za kloniranje i ažuriranje repozitorijuma koriste isto osnovno okruženje.
+
+Za aplikaciju zadatka Semaphore postavlja `HOME` i `PWD`, a zatim dodaje promenljive okruženja iz grupe promenljivih i njene tajne tipa *environment variable*. Te vrednosti mogu da zamene vrednosti iz osnovnog okruženja. Aplikacija dobija i metapodatke kao što je `SEMAPHORE_TASK_ID`. Skripta i procesi koji od nje naslede okruženje mogu da pročitaju tajne prosleđene na ovaj način. Ako su kredencijali potrebni samo jednom šablonu, čuvajte ih u posebnoj grupi promenljivih za taj šablon.
+
+Docker i Kubernetes izvršioci zasebno formiraju okruženje kontejnera. Spisak promenljivih za svaki izvršilac nalazi se u [referenci za promenljive okruženja zadatka](/reference/task-environment).
 
 ## Šifrovanje podataka {#data-encryption}
 

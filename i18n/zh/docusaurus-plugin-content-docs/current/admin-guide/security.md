@@ -60,10 +60,16 @@ Argon2id 密码哈希自 **Semaphore 2.20** 起可用。更早的版本使用 bc
 
 - **加密的密钥库（Key Store）**<br />凭据和机密变量使用 AES 加密静态存储。
 
-- **环境隔离**<br />密钥仅在运行时传递给作业，不会直接暴露给容器环境。
-
 - **SSH 密钥和令牌**<br />用户负责上传有效的 SSH 密钥和令牌。它们会被加密，且仅在运行任务（Task）时使用。
 - **HashiCorp Vault 集成（Pro）**<br />密钥可以存储在外部 Vault 实例中。在创建或编辑密钥时可按密钥选择存储方式。
+
+## 任务进程的环境变量 {#task-process-environment}
+
+任务直接在服务器或运行器上执行时，Semaphore 以服务进程的 `PATH` 为基础构建环境。它先复制 `forwarded_env_vars` 中列出且值非空的变量，再应用 `env_vars` 中的值。例如，如果两项配置都包含 `HTTPS_PROXY`，则以 `env_vars` 中的值为准。克隆和更新仓库的 Git 命令也使用相同的基础环境。
+
+Semaphore 为任务应用设置 `HOME` 和 `PWD`，然后添加变量组中的环境变量以及类型为 *environment variable* 的密钥。这些值可以覆盖基础环境中的值。应用还会收到 `SEMAPHORE_TASK_ID` 等任务元数据。脚本以及继承其环境的子进程都可以读取以这种方式传入的密钥。如果某项凭据仅供一个模板使用，请将其存放在该模板专用的变量组中。
+
+Docker 和 Kubernetes 执行器单独构建容器环境。有关各执行器提供的变量，请参阅[任务环境变量](/reference/task-environment)。
 
 ## 数据加密 {#data-encryption}
 

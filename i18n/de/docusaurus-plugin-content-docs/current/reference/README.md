@@ -11,9 +11,9 @@ das übernehmen die Anleitungen.
 
 Einige Seiten hier werden **aus dem Semaphore-Quellcode erzeugt** und beschreiben damit
 die Version, die Sie betreiben, und nicht die Version, für die jemand einmal eine Tabelle
-geschrieben hat. Aus demselben Grund erscheinen sie nur auf Englisch: Eine übersetzte
-Kopie wäre veraltet, sobald sich eine Option zum ersten Mal ändert, und niemand würde es
-bemerken.
+geschrieben hat. Ihre Übersetzungen werden über die erzeugte englische Seite gelegt: Eine
+neue Option oder ein neues Flag erscheint in allen Sprachen gleichzeitig, und die Beschreibung
+bleibt auf Englisch, bis sie übersetzt ist.
 
 ## In diesem Abschnitt {#in-this-section}
 

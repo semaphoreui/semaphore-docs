@@ -9,9 +9,9 @@ Ovaj odeljak je za trenutak kada već znate šta vam treba i potrebno vam je ta�
 tip ili podrazumevana vrednost. Objašnjava što je manje moguće; to rade vodiči.
 
 Neke stranice ovde se **generišu iz izvornog koda Semaphore-a**, pa opisuju verziju koju
-pokrećete, a ne verziju za koju je neko nekada napisao tabelu. Iz istog razloga
-objavljuju se samo na engleskom: prevedena kopija bi zastarela čim se neka opcija prvi
-put promeni, a niko to ne bi primetio.
+pokrećete, a ne verziju za koju je neko nekada napisao tabelu. Njihovi prevodi se
+polažu preko generisane engleske stranice: nova opcija ili novi fleg pojavljuje se na svim
+jezicima odjednom, a opis ostaje na engleskom dok se ne prevede.
 
 ## U ovom odeljku {#in-this-section}
 

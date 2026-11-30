@@ -10,8 +10,9 @@ do valor padrão exatos. Ela explica o mínimo possível; disso cuidam os guias.
 
 Algumas páginas daqui são **geradas a partir do código-fonte do Semaphore**, portanto
 descrevem a versão que você está executando, e não a versão para a qual alguém escreveu
-uma tabela. Pelo mesmo motivo, elas são publicadas apenas em inglês: uma cópia traduzida
-ficaria desatualizada na primeira vez que uma opção mudasse, e ninguém perceberia.
+uma tabela. As traduções delas são aplicadas sobre a página gerada em inglês: uma nova opção
+ou flag aparece em todos os idiomas ao mesmo tempo, e sua descrição permanece em inglês até
+ser traduzida.
 
 ## Nesta seção {#in-this-section}
 

@@ -26,6 +26,11 @@ jobs:
       - name: Structural checks
         run: node scripts/check-docs.mjs
 
+      # The translated copies of the generated reference pages are built from the
+      # English page and each locale's string catalog; they must not be stale.
+      - name: Generated reference translations
+        run: node scripts/translate-reference.mjs --check
+
       # Prose linting. Non-blocking for now: the rule set is being tightened
       # against the existing pages. Remove continue-on-error once it is clean.
       - name: Vale

@@ -11,8 +11,9 @@ las guías.
 
 Algunas páginas de esta sección se **generan a partir del código fuente de Semaphore**, así
 que describen la versión que estás ejecutando y no la versión para la que alguien
-escribió una tabla. Por esa misma razón se publican solo en inglés: una copia traducida
-quedaría obsoleta la primera vez que cambiara una opción, y nadie se daría cuenta.
+escribió una tabla. Sus traducciones se superponen a la página generada en inglés: una
+opción nueva, de configuración o de línea de comandos, aparece en todos los idiomas a la
+vez, y su descripción permanece en inglés hasta que se traduce.
 
 ## En esta sección {#in-this-section}
 

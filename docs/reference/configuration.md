@@ -19,333 +19,333 @@ release it ships with. For how to supply these options, see
 
 Semaphore creates and migrates its own tables on start. Pick the dialect before the first run; changing it later means migrating the data yourself.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `mysql.host`<br />`SEMAPHORE_DB_HOST` | string<br />Default: `0.0.0.0` | MySQL database host. |
-| `mysql.user`<br />`SEMAPHORE_DB_USER` | string | MySQL user name. |
-| `mysql.pass`<br />`SEMAPHORE_DB_PASS` | string | Password of the database user. Secret: keep it out of shell history and version control. |
-| `mysql.name`<br />`SEMAPHORE_DB` | string<br />Default: `semaphore` | MySQL database (schema) name. |
-| `mysql.options`<br />`SEMAPHORE_DB_OPTIONS` | object | Extra driver options appended to the DSN, as a JSON object of name/value pairs. |
-| `postgres.host`<br />`SEMAPHORE_DB_HOST` | string<br />Default: `0.0.0.0` | Postgres database host. |
-| `postgres.user`<br />`SEMAPHORE_DB_USER` | string | Postgres user name. |
-| `postgres.pass`<br />`SEMAPHORE_DB_PASS` | string | Password of the database user. Secret: keep it out of shell history and version control. |
-| `postgres.name`<br />`SEMAPHORE_DB` | string<br />Default: `semaphore` | Postgres database (schema) name. |
-| `postgres.options`<br />`SEMAPHORE_DB_OPTIONS` | object | Extra driver options appended to the connection string, as a JSON object of name/value pairs. Use it for `sslmode`, for example. |
-| `sqlite.host`<br />`SEMAPHORE_DB_HOST` | string<br />Default: `0.0.0.0` | Path to the SQLite database file. |
-| `sqlite.user`<br />`SEMAPHORE_DB_USER` | string | Unused for SQLite. The database is a file and needs no credentials. |
-| `sqlite.pass`<br />`SEMAPHORE_DB_PASS` | string | Unused for SQLite. The database is a file and needs no credentials. Secret: keep it out of shell history and version control. |
-| `sqlite.name`<br />`SEMAPHORE_DB` | string<br />Default: `semaphore` | Path to the SQLite database file. |
-| `sqlite.options`<br />`SEMAPHORE_DB_OPTIONS` | object | Extra driver options appended to the DSN, as a JSON object of name/value pairs. |
-| `dialect`<br />`SEMAPHORE_DB_DIALECT` | string<br />Default: `sqlite` | Database engine Semaphore stores its data in. One of `mysql`, `postgres`, `sqlite`. |
+| Option / Environment variable | Description |
+|---|---|
+| `mysql.host`<br />`SEMAPHORE_DB_HOST` | MySQL database host.<br />**Default:** `0.0.0.0` |
+| `mysql.user`<br />`SEMAPHORE_DB_USER` | MySQL user name. |
+| `mysql.pass`<br />`SEMAPHORE_DB_PASS` | Password of the database user. Secret: keep it out of shell history and version control. |
+| `mysql.name`<br />`SEMAPHORE_DB` | MySQL database (schema) name.<br />**Default:** `semaphore` |
+| `mysql.options`<br />`SEMAPHORE_DB_OPTIONS` | Extra driver options appended to the DSN, as a JSON object of name/value pairs.<br />**Type:** `object` |
+| `postgres.host`<br />`SEMAPHORE_DB_HOST` | Postgres database host.<br />**Default:** `0.0.0.0` |
+| `postgres.user`<br />`SEMAPHORE_DB_USER` | Postgres user name. |
+| `postgres.pass`<br />`SEMAPHORE_DB_PASS` | Password of the database user. Secret: keep it out of shell history and version control. |
+| `postgres.name`<br />`SEMAPHORE_DB` | Postgres database (schema) name.<br />**Default:** `semaphore` |
+| `postgres.options`<br />`SEMAPHORE_DB_OPTIONS` | Extra driver options appended to the connection string, as a JSON object of name/value pairs. Use it for `sslmode`, for example.<br />**Type:** `object` |
+| `sqlite.host`<br />`SEMAPHORE_DB_HOST` | Path to the SQLite database file.<br />**Default:** `0.0.0.0` |
+| `sqlite.user`<br />`SEMAPHORE_DB_USER` | Unused for SQLite. The database is a file and needs no credentials. |
+| `sqlite.pass`<br />`SEMAPHORE_DB_PASS` | Unused for SQLite. The database is a file and needs no credentials. Secret: keep it out of shell history and version control. |
+| `sqlite.name`<br />`SEMAPHORE_DB` | Path to the SQLite database file.<br />**Default:** `semaphore` |
+| `sqlite.options`<br />`SEMAPHORE_DB_OPTIONS` | Extra driver options appended to the DSN, as a JSON object of name/value pairs.<br />**Type:** `object` |
+| `dialect`<br />`SEMAPHORE_DB_DIALECT` | Database engine Semaphore stores its data in. One of `mysql`, `postgres`, `sqlite`.<br />**Default:** `sqlite` |
 
 ## Web server {#web-server}
 
 Where the HTTP server listens and how users reach it. Set `web_host` to the URL users type: redirect URIs, webhook targets, and links in notifications are built from it.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `port`<br />`SEMAPHORE_PORT` | string<br />Default: `:3000` | TCP port the HTTP server listens on, as `:port_num` (e.g. `:3000`) or a bare number (`3000`, quoted or not). A missing `:` is added automatically. |
-| `tls.enabled`<br />`SEMAPHORE_TLS_ENABLED` | boolean | Enable or disable TLS (HTTPS) for secure communication with the Semaphore server. |
-| `tls.cert_file`<br />`SEMAPHORE_TLS_CERT_FILE` | string | Path to TLS certificate file. |
-| `tls.key_file`<br />`SEMAPHORE_TLS_KEY_FILE` | string | Path to TLS key file. |
-| `tls.http_redirect_addr`<br />`SEMAPHORE_TLS_HTTP_REDIRECT_ADDR` | string | Address (`host[:port]`) for the HTTP→HTTPS redirect listener. Mutually exclusive with `tls.http_redirect_port`. |
-| `tls.http_redirect_port`<br />`SEMAPHORE_TLS_HTTP_REDIRECT_PORT` | integer | Port to redirect HTTP traffic to HTTPS. Mutually exclusive with `tls.http_redirect_addr`. |
-| `interface`<br />`SEMAPHORE_INTERFACE` | string | Ip, put in front of the port. defaults to empty |
-| `web_host`<br />`SEMAPHORE_WEB_ROOT` | string | web host |
-| `cookie_hash`<br />`SEMAPHORE_COOKIE_HASH` | string | cookie hashing & encryption Secret: keep it out of shell history and version control. |
-| `cookie_encryption`<br />`SEMAPHORE_COOKIE_ENCRYPTION` | string | BASE64-encoded key used to encrypt session cookies. Generate with `head -c32 /dev/urandom \| base64`. Changing it signs every user out. Secret: keep it out of shell history and version control. |
+| Option / Environment variable | Description |
+|---|---|
+| `port`<br />`SEMAPHORE_PORT` | TCP port the HTTP server listens on, as `:port_num` (e.g. `:3000`) or a bare number (`3000`, quoted or not). A missing `:` is added automatically.<br />**Default:** `:3000` |
+| `tls.enabled`<br />`SEMAPHORE_TLS_ENABLED` | Enable or disable TLS (HTTPS) for secure communication with the Semaphore server.<br />**Type:** `boolean` |
+| `tls.cert_file`<br />`SEMAPHORE_TLS_CERT_FILE` | Path to TLS certificate file. |
+| `tls.key_file`<br />`SEMAPHORE_TLS_KEY_FILE` | Path to TLS key file. |
+| `tls.http_redirect_addr`<br />`SEMAPHORE_TLS_HTTP_REDIRECT_ADDR` | Address (`host[:port]`) for the HTTP→HTTPS redirect listener. Mutually exclusive with `tls.http_redirect_port`. |
+| `tls.http_redirect_port`<br />`SEMAPHORE_TLS_HTTP_REDIRECT_PORT` | Port to redirect HTTP traffic to HTTPS. Mutually exclusive with `tls.http_redirect_addr`.<br />**Type:** `integer` |
+| `interface`<br />`SEMAPHORE_INTERFACE` | Ip, put in front of the port. defaults to empty |
+| `web_host`<br />`SEMAPHORE_WEB_ROOT` | web host |
+| `cookie_hash`<br />`SEMAPHORE_COOKIE_HASH` | cookie hashing & encryption Secret: keep it out of shell history and version control. |
+| `cookie_encryption`<br />`SEMAPHORE_COOKIE_ENCRYPTION` | BASE64-encoded key used to encrypt session cookies. Generate with `head -c32 /dev/urandom \| base64`. Changing it signs every user out. Secret: keep it out of shell history and version control. |
 
 ## Paths and storage {#paths-and-storage}
 
 Directories Semaphore writes to. Everything here except the database is a cache that can be recreated.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `tmp_path`<br />`SEMAPHORE_TMP_PATH` | string<br />Default: `/tmp/semaphore` | semaphore stores ephemeral projects here |
-| `secrets_path`<br />`SEMAPHORE_SECRETS_PATH` | string | Legacy top-level setting for backwards compatibility. Users should prefer configuring dirs.secrets instead. |
-| `home_dir_mode`<br />`SEMAPHORE_HOME_DIR_MODE` | string<br />Default: `template_dir` | Controls how the HOME environment variable is set for tasks. "template_home" (default) — HOME is set to a per-template directory, isolating .ansible/ across parallel tasks. Repo is cloned into a "src" subdirectory under HOME. "project_home" — HOME is set to the project temp directory (legacy behavior). Parallel ansible-galaxy runs in the same project may conflict. "user_home" — HOME is not overridden (keeps the real user HOME). ANSIBLE_HOME is set per template to isolate .ansible/ for Ansible tasks. One of `user_home`, `project_home`, `template_dir`. |
-| `dirs.secrets`<br />`SEMAPHORE_SECRETS_PATH` | string<br />Default: `/tmp/semaphore` | Path to directory where secrets are stored (for example Vault token files). Default: `/tmp/semaphore`. Legacy top-level `secrets_path` is still accepted when `dirs.secrets` is unset or left at the default. |
-| `dirs.repos`<br />`SEMAPHORE_REPOS_DIR` | string | Path to directory where repositories are stored. |
-| `dirs.ssh_agent_sockets`<br />`SEMAPHORE_SSH_AGENT_SOCKETS_DIR` | string<br />Default: `/tmp/semaphore` | Path to directory where SSH agent sockets are stored. Default: /tmp/semaphore |
+| Option / Environment variable | Description |
+|---|---|
+| `tmp_path`<br />`SEMAPHORE_TMP_PATH` | semaphore stores ephemeral projects here<br />**Default:** `/tmp/semaphore` |
+| `secrets_path`<br />`SEMAPHORE_SECRETS_PATH` | Legacy top-level setting for backwards compatibility. Users should prefer configuring dirs.secrets instead. |
+| `home_dir_mode`<br />`SEMAPHORE_HOME_DIR_MODE` | Controls how the HOME environment variable is set for tasks. "template_home" (default) — HOME is set to a per-template directory, isolating .ansible/ across parallel tasks. Repo is cloned into a "src" subdirectory under HOME. "project_home" — HOME is set to the project temp directory (legacy behavior). Parallel ansible-galaxy runs in the same project may conflict. "user_home" — HOME is not overridden (keeps the real user HOME). ANSIBLE_HOME is set per template to isolate .ansible/ for Ansible tasks. One of `user_home`, `project_home`, `template_dir`.<br />**Default:** `template_dir` |
+| `dirs.secrets`<br />`SEMAPHORE_SECRETS_PATH` | Path to directory where secrets are stored (for example Vault token files). Default: `/tmp/semaphore`. Legacy top-level `secrets_path` is still accepted when `dirs.secrets` is unset or left at the default.<br />**Default:** `/tmp/semaphore` |
+| `dirs.repos`<br />`SEMAPHORE_REPOS_DIR` | Path to directory where repositories are stored. |
+| `dirs.ssh_agent_sockets`<br />`SEMAPHORE_SSH_AGENT_SOCKETS_DIR` | Path to directory where SSH agent sockets are stored. Default: /tmp/semaphore<br />**Default:** `/tmp/semaphore` |
 
 ## Encryption {#encryption}
 
 Keys that protect stored secrets. Back them up separately from the database: the database is unreadable without them.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `access_key_encryption`<br />`SEMAPHORE_ACCESS_KEY_ENCRYPTION` | string | BASE64 encoded byte array used for encrypting and decrypting access keys stored in database. Legacy entry point kept for backward compatibility; the access keyring is configured via EncryptionKeys.AccessKey (encryption_keys.access_key). Secret: keep it out of shell history and version control. |
-| `option_encryption`<br />`SEMAPHORE_OPTION_ENCRYPTION` | string | BASE64 encoded key used to encrypt/decrypt DB options (the JWT signing key) with the old single-key scheme (no rotation). It is the option-keyring counterpart of AccessKeyEncryption: when set the option keyring uses this one key; rotation is configured instead via the keys file (encryption.keys_file → option_key). When unset, options fall back to the access keyring. Secret: keep it out of shell history and version control. |
-| `encryption.keys_file`<br />`SEMAPHORE_ENCRYPTION_KEYS_FILE` | string | Path to the EncryptionKeysConfig file (the keyrings). |
-| `encryption.keys_poll_interval`<br />`SEMAPHORE_ENCRYPTION_KEYS_POLL_INTERVAL` | string<br />Default: `15s` | How often the keys file is checked for changes (a Go duration like "15s"). "0" disables polling (SIGHUP still forces a reload). |
+| Option / Environment variable | Description |
+|---|---|
+| `access_key_encryption`<br />`SEMAPHORE_ACCESS_KEY_ENCRYPTION` | BASE64 encoded byte array used for encrypting and decrypting access keys stored in database. Legacy entry point kept for backward compatibility; the access keyring is configured via EncryptionKeys.AccessKey (encryption_keys.access_key). Secret: keep it out of shell history and version control. |
+| `option_encryption`<br />`SEMAPHORE_OPTION_ENCRYPTION` | BASE64 encoded key used to encrypt/decrypt DB options (the JWT signing key) with the old single-key scheme (no rotation). It is the option-keyring counterpart of AccessKeyEncryption: when set the option keyring uses this one key; rotation is configured instead via the keys file (encryption.keys_file → option_key). When unset, options fall back to the access keyring. Secret: keep it out of shell history and version control. |
+| `encryption.keys_file`<br />`SEMAPHORE_ENCRYPTION_KEYS_FILE` | Path to the EncryptionKeysConfig file (the keyrings). |
+| `encryption.keys_poll_interval`<br />`SEMAPHORE_ENCRYPTION_KEYS_POLL_INTERVAL` | How often the keys file is checked for changes (a Go duration like "15s"). "0" disables polling (SIGHUP still forces a reload).<br />**Default:** `15s` |
 
 ## Authentication {#authentication}
 
 How users sign in. See [Authentication](/admin-guide/authentication) for the provider-side setup.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `auth.max_session_life_hours`<br />`SEMAPHORE_SESSION_MAX_LIFE_HOURS` | integer | Absolute lifetime of a login session in hours, counted from the moment the user logged in. Once exceeded the session is rejected and expired, even if it was active recently, and the user must log in again. 0 (default) means no absolute limit: sessions then only expire after the inactivity timeout without activity. |
-| `auth.session_inactivity_hours`<br />`SEMAPHORE_SESSION_INACTIVITY_HOURS` | integer | How long a login session may stay unused, in hours, before it is rejected and expired. Every authenticated request resets the counter. 0 (default) means the built-in 168 hours (7 days). The inactivity timeout cannot be disabled. |
-| `mfa.totp.enabled`<br />`SEMAPHORE_TOTP_ENABLED` | boolean | Enable Two-factor authentication using TOTP. |
-| `mfa.totp.allow_recovery`<br />`SEMAPHORE_TOTP_ALLOW_RECOVERY` | boolean | Allow users to reset TOTP using a recovery code. |
-| `mfa.totp.app_name`<br />`SEMAPHORE_TOTP_ISSUER` | string<br />Default: `Semaphore` | Issuer label (Semaphore title) shown in TOTP authenticator apps. |
-| `mfa.email.enabled`<br />`SEMAPHORE_EMAIL_2TP_ENABLED` | boolean | Enable email-based multi-factor authentication. |
-| `mfa.email.allow_login_as_external_user`<br />`SEMAPHORE_EMAIL_2TP_ALLOW_LOGIN_AS_EXTERNAL_USER` | boolean | Allow login as an external (email-only) user. |
-| `mfa.email.allow_create_external_user`<br />`SEMAPHORE_EMAIL_2TP_ALLOW_CREATE_EXTERNAL_USER` | boolean | Allow creating external users on first login. |
-| `mfa.email.allowed_domains`<br />`SEMAPHORE_EMAIL_2TP_ALLOWED_DOMAINS` | array | JSON array of allowed email domains. |
-| `mfa.email.disable_for_oidc`<br />`SEMAPHORE_EMAIL_2TP_DISABLE_FOR_OIDC` | boolean | Disable email MFA for users authenticated via OIDC. |
-| `ldap_enable`<br />`SEMAPHORE_LDAP_ENABLE` | boolean | Turns on the legacy single-directory LDAP login configured by the flat ldap_* settings below. Use ldap_providers instead when more than one directory is involved. |
-| `ldap_binddn`<br />`SEMAPHORE_LDAP_BIND_DN` | string | The distinguished name (DN) used to bind to the LDAP server for authentication. |
-| `ldap_bindpassword`<br />`SEMAPHORE_LDAP_BIND_PASSWORD` | string | Password of the bind account used to search the directory. Secret: keep it out of shell history and version control. |
-| `ldap_server`<br />`SEMAPHORE_LDAP_SERVER` | string | The hostname and port of the LDAP server (e.g., ldap-server.com:1389). |
-| `ldap_searchdn`<br />`SEMAPHORE_LDAP_SEARCH_DN` | string | The base distinguished name (DN) used for searching users in the LDAP directory (e.g., dc=example,dc=org). |
-| `ldap_searchfilter`<br />`SEMAPHORE_LDAP_SEARCH_FILTER` | string | The filter used to search for users in the LDAP directory (e.g., (&(objectClass=inetOrgPerson)(uid=%s))). |
-| `ldap_mappings.dn`<br />`SEMAPHORE_LDAP_MAPPING_DN` | string<br />Default: `dn` | LDAP attribute to use as the distinguished name (DN) mapping for user authentication. |
-| `ldap_mappings.mail`<br />`SEMAPHORE_LDAP_MAPPING_MAIL` | string<br />Default: `mail` | LDAP attribute to use as the email address mapping for user authentication. |
-| `ldap_mappings.uid`<br />`SEMAPHORE_LDAP_MAPPING_UID` | string<br />Default: `uid` | LDAP attribute to use as the user ID (UID) mapping for user authentication. |
-| `ldap_mappings.cn`<br />`SEMAPHORE_LDAP_MAPPING_CN` | string<br />Default: `cn` | LDAP attribute to use as the common name (CN) mapping for user authentication. |
-| `ldap_needtls`<br />`SEMAPHORE_LDAP_NEEDTLS` | boolean | Flag to enable or disable TLS for LDAP connections. |
-| `ldap_tls_skip_verify`<br />`SEMAPHORE_LDAP_TLS_SKIP_VERIFY` | boolean | Disables verification of the LDAP server's TLS certificate for the legacy flat ldap_* config. Defaults to false (certificates are verified). See LdapProvider.TLSSkipVerify. |
-| `ldap_group_search_dn`<br />`SEMAPHORE_LDAP_GROUP_SEARCH_DN` | string | Base DN of the group search. Empty: groups are not read. |
-| `ldap_group_search_filter`<br />`SEMAPHORE_LDAP_GROUP_SEARCH_FILTER` | string | The filter used to find the groups of a user, with `{{ .dn }}` and `{{ .username }}` available. Default matches member, uniqueMember and memberUid. |
-| `ldap_group_name_attribute`<br />`SEMAPHORE_LDAP_GROUP_NAME_ATTRIBUTE` | string | Group attribute that holds the group name. Default: cn |
-| `ldap_providers`<br />`SEMAPHORE_LDAP_PROVIDERS` | object | Configures multiple LDAP directories (like OidcProviders for OIDC). The key is the provider ID shown in identity records; the ID "ldap" is reserved for the legacy flat ldap_* config above. |
-| `oidc_providers`<br />`SEMAPHORE_OIDC_PROVIDERS` | object | Configures OpenID Connect sign-in. The key is the provider ID that appears in identity records and in the /auth/oidc/\<id>/login URL, so it must stay stable once users have signed in through it. |
-| `password_login_disable`<br />`SEMAPHORE_PASSWORD_LOGIN_DISABLED` | boolean | Rejects the "password" login method, leaving LDAP and OpenID Connect as the only ways in. Set it once an identity provider is configured and working, so that local passwords stop being a second door. |
-| `external_auth_email_matching`<br />`SEMAPHORE_EXTERNAL_AUTH_EMAIL_MATCHING` | string<br />Default: `auto` | Controls whether an LDAP/OIDC login may be linked to an existing user by email when no external identity record exists yet: "auto" (default) - only external users without any linked identity (one-time adoption of pre-2.20 accounts); "always" - any external user (needed when the same person logs in via several providers); "never" - identities are matched strictly by provider ID. Local (password) accounts are never matched regardless of the mode. One of `auto`, `always`, `never`. |
-| `non_admin_can_create_project`<br />`SEMAPHORE_NON_ADMIN_CAN_CREATE_PROJECT` | boolean | Allow non-admin users to create projects. |
+| Option / Environment variable | Description |
+|---|---|
+| `auth.max_session_life_hours`<br />`SEMAPHORE_SESSION_MAX_LIFE_HOURS` | Absolute lifetime of a login session in hours, counted from the moment the user logged in. Once exceeded the session is rejected and expired, even if it was active recently, and the user must log in again. 0 (default) means no absolute limit: sessions then only expire after the inactivity timeout without activity.<br />**Type:** `integer` |
+| `auth.session_inactivity_hours`<br />`SEMAPHORE_SESSION_INACTIVITY_HOURS` | How long a login session may stay unused, in hours, before it is rejected and expired. Every authenticated request resets the counter. 0 (default) means the built-in 168 hours (7 days). The inactivity timeout cannot be disabled.<br />**Type:** `integer` |
+| `mfa.totp.enabled`<br />`SEMAPHORE_TOTP_ENABLED` | Enable Two-factor authentication using TOTP.<br />**Type:** `boolean` |
+| `mfa.totp.allow_recovery`<br />`SEMAPHORE_TOTP_ALLOW_RECOVERY` | Allow users to reset TOTP using a recovery code.<br />**Type:** `boolean` |
+| `mfa.totp.app_name`<br />`SEMAPHORE_TOTP_ISSUER` | Issuer label (Semaphore title) shown in TOTP authenticator apps.<br />**Default:** `Semaphore` |
+| `mfa.email.enabled`<br />`SEMAPHORE_EMAIL_2TP_ENABLED` | Enable email-based multi-factor authentication.<br />**Type:** `boolean` |
+| `mfa.email.allow_login_as_external_user`<br />`SEMAPHORE_EMAIL_2TP_ALLOW_LOGIN_AS_EXTERNAL_USER` | Allow login as an external (email-only) user.<br />**Type:** `boolean` |
+| `mfa.email.allow_create_external_user`<br />`SEMAPHORE_EMAIL_2TP_ALLOW_CREATE_EXTERNAL_USER` | Allow creating external users on first login.<br />**Type:** `boolean` |
+| `mfa.email.allowed_domains`<br />`SEMAPHORE_EMAIL_2TP_ALLOWED_DOMAINS` | JSON array of allowed email domains.<br />**Type:** `array` |
+| `mfa.email.disable_for_oidc`<br />`SEMAPHORE_EMAIL_2TP_DISABLE_FOR_OIDC` | Disable email MFA for users authenticated via OIDC.<br />**Type:** `boolean` |
+| `ldap_enable`<br />`SEMAPHORE_LDAP_ENABLE` | Turns on the legacy single-directory LDAP login configured by the flat ldap_* settings below. Use ldap_providers instead when more than one directory is involved.<br />**Type:** `boolean` |
+| `ldap_binddn`<br />`SEMAPHORE_LDAP_BIND_DN` | The distinguished name (DN) used to bind to the LDAP server for authentication. |
+| `ldap_bindpassword`<br />`SEMAPHORE_LDAP_BIND_PASSWORD` | Password of the bind account used to search the directory. Secret: keep it out of shell history and version control. |
+| `ldap_server`<br />`SEMAPHORE_LDAP_SERVER` | The hostname and port of the LDAP server (e.g., ldap-server.com:1389). |
+| `ldap_searchdn`<br />`SEMAPHORE_LDAP_SEARCH_DN` | The base distinguished name (DN) used for searching users in the LDAP directory (e.g., dc=example,dc=org). |
+| `ldap_searchfilter`<br />`SEMAPHORE_LDAP_SEARCH_FILTER` | The filter used to search for users in the LDAP directory (e.g., (&(objectClass=inetOrgPerson)(uid=%s))). |
+| `ldap_mappings.dn`<br />`SEMAPHORE_LDAP_MAPPING_DN` | LDAP attribute to use as the distinguished name (DN) mapping for user authentication.<br />**Default:** `dn` |
+| `ldap_mappings.mail`<br />`SEMAPHORE_LDAP_MAPPING_MAIL` | LDAP attribute to use as the email address mapping for user authentication.<br />**Default:** `mail` |
+| `ldap_mappings.uid`<br />`SEMAPHORE_LDAP_MAPPING_UID` | LDAP attribute to use as the user ID (UID) mapping for user authentication.<br />**Default:** `uid` |
+| `ldap_mappings.cn`<br />`SEMAPHORE_LDAP_MAPPING_CN` | LDAP attribute to use as the common name (CN) mapping for user authentication.<br />**Default:** `cn` |
+| `ldap_needtls`<br />`SEMAPHORE_LDAP_NEEDTLS` | Flag to enable or disable TLS for LDAP connections.<br />**Type:** `boolean` |
+| `ldap_tls_skip_verify`<br />`SEMAPHORE_LDAP_TLS_SKIP_VERIFY` | Disables verification of the LDAP server's TLS certificate for the legacy flat ldap_* config. Defaults to false (certificates are verified). See LdapProvider.TLSSkipVerify.<br />**Type:** `boolean` |
+| `ldap_group_search_dn`<br />`SEMAPHORE_LDAP_GROUP_SEARCH_DN` | Base DN of the group search. Empty: groups are not read. |
+| `ldap_group_search_filter`<br />`SEMAPHORE_LDAP_GROUP_SEARCH_FILTER` | The filter used to find the groups of a user, with `{{ .dn }}` and `{{ .username }}` available. Default matches member, uniqueMember and memberUid. |
+| `ldap_group_name_attribute`<br />`SEMAPHORE_LDAP_GROUP_NAME_ATTRIBUTE` | Group attribute that holds the group name. Default: cn |
+| `ldap_providers`<br />`SEMAPHORE_LDAP_PROVIDERS` | Configures multiple LDAP directories (like OidcProviders for OIDC). The key is the provider ID shown in identity records; the ID "ldap" is reserved for the legacy flat ldap_* config above.<br />**Type:** `object` |
+| `oidc_providers`<br />`SEMAPHORE_OIDC_PROVIDERS` | Configures OpenID Connect sign-in. The key is the provider ID that appears in identity records and in the /auth/oidc/\<id>/login URL, so it must stay stable once users have signed in through it.<br />**Type:** `object` |
+| `password_login_disable`<br />`SEMAPHORE_PASSWORD_LOGIN_DISABLED` | Rejects the "password" login method, leaving LDAP and OpenID Connect as the only ways in. Set it once an identity provider is configured and working, so that local passwords stop being a second door.<br />**Type:** `boolean` |
+| `external_auth_email_matching`<br />`SEMAPHORE_EXTERNAL_AUTH_EMAIL_MATCHING` | Controls whether an LDAP/OIDC login may be linked to an existing user by email when no external identity record exists yet: "auto" (default) - only external users without any linked identity (one-time adoption of pre-2.20 accounts); "always" - any external user (needed when the same person logs in via several providers); "never" - identities are matched strictly by provider ID. Local (password) accounts are never matched regardless of the mode. One of `auto`, `always`, `never`.<br />**Default:** `auto` |
+| `non_admin_can_create_project`<br />`SEMAPHORE_NON_ADMIN_CAN_CREATE_PROJECT` | Allow non-admin users to create projects.<br />**Type:** `boolean` |
 
 ## Git {#git}
 
 How repositories are cloned. See [Repositories](/user-guide/repositories).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `ssh_config_path`<br />`SEMAPHORE_SSH_PATH` | string | Path to the custom SSH config file. Default path is ~/.ssh/config. |
-| `ssh.config_path`<br />`SEMAPHORE_SSH_PATH` | string | SshConfigPath is a path to the custom SSH config file. Default path is ~/.ssh/config. |
-| `ssh.known_hosts_file`<br />`SEMAPHORE_SSH_KNOWN_HOSTS_FILE` | string | SshKnownHostsFile is a path to the SSH known_hosts file used to verify git server host keys. When set, host-key checking is strict: a key that is missing from (or changed relative to) this file aborts the connection, preventing a network attacker from impersonating the git server. When empty, Semaphore uses a persistent trust-on-first-use file under TmpPath (StrictHostKeyChecking=accept-new): the first connection to a host is trusted and pinned, and any later host-key change is rejected. |
-| `ssh.strict_host_key_checking` | string<br />Default: `no` | Host key policy for git over SSH: `no` accepts any key, `yes` requires the key to be in the known_hosts file already, `accept-new` pins the key on first connection and rejects later changes. |
-| `git_client`<br />`SEMAPHORE_GIT_CLIENT` | string<br />Default: `cmd_git` | Implementation used to clone repositories: `cmd_git` shells out to the installed `git`, `go_git` uses the built-in Go library. One of `go_git`, `cmd_git`. |
-| `git_submodule_jobs`<br />`SEMAPHORE_GIT_SUBMODULE_JOBS` | integer<br />Default: `4` | How many submodules the command-line Git client fetches in parallel during clone and update operations. |
-| `git_attempts`<br />`SEMAPHORE_GIT_ATTEMPTS` | integer<br />Default: `4` | How many times a git clone or pull is tried before the task fails, for git servers which are intermittently unavailable. 1 tries once and does not retry. |
+| Option / Environment variable | Description |
+|---|---|
+| `ssh_config_path`<br />`SEMAPHORE_SSH_PATH` | Path to the custom SSH config file. Default path is ~/.ssh/config. |
+| `ssh.config_path`<br />`SEMAPHORE_SSH_PATH` | SshConfigPath is a path to the custom SSH config file. Default path is ~/.ssh/config. |
+| `ssh.known_hosts_file`<br />`SEMAPHORE_SSH_KNOWN_HOSTS_FILE` | SshKnownHostsFile is a path to the SSH known_hosts file used to verify git server host keys. When set, host-key checking is strict: a key that is missing from (or changed relative to) this file aborts the connection, preventing a network attacker from impersonating the git server. When empty, Semaphore uses a persistent trust-on-first-use file under TmpPath (StrictHostKeyChecking=accept-new): the first connection to a host is trusted and pinned, and any later host-key change is rejected. |
+| `ssh.strict_host_key_checking` | Host key policy for git over SSH: `no` accepts any key, `yes` requires the key to be in the known_hosts file already, `accept-new` pins the key on first connection and rejects later changes.<br />**Default:** `no` |
+| `git_client`<br />`SEMAPHORE_GIT_CLIENT` | Implementation used to clone repositories: `cmd_git` shells out to the installed `git`, `go_git` uses the built-in Go library. One of `go_git`, `cmd_git`.<br />**Default:** `cmd_git` |
+| `git_submodule_jobs`<br />`SEMAPHORE_GIT_SUBMODULE_JOBS` | How many submodules the command-line Git client fetches in parallel during clone and update operations.<br />**Type:** `integer` **Default:** `4` |
+| `git_attempts`<br />`SEMAPHORE_GIT_ATTEMPTS` | How many times a git clone or pull is tried before the task fails, for git servers which are intermittently unavailable. 1 tries once and does not retry.<br />**Type:** `integer` **Default:** `4` |
 
 ## Tasks {#tasks}
 
 Concurrency, retention, and the environment task processes run in.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | integer | Max duration of a task in seconds. |
-| `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | integer | Maximum number of recent tasks stored in the database for each template. |
-| `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | integer<br />Default: `9999` | task concurrency |
-| `apps`<br />`SEMAPHORE_APPS` | object | JSON map which contains apps configuration. |
-| `env_vars`<br />`SEMAPHORE_ENV_VARS` | object | JSON map which contains environment variables exposed to task runs. |
-| `forwarded_env_vars`<br />`SEMAPHORE_FORWARDED_ENV_VARS` | array | Lists host environment variables copied into task runs and into the child git processes that clone and update repositories. Proxy variables are not forwarded implicitly: they reach a task only if they are named here or set in env_vars. A bare-metal (systemd) installation behind a corporate proxy therefore has to list the proxy variables explicitly, including the bypass list for internal hosts: ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"]. |
-| `process.user`<br />`SEMAPHORE_PROCESS_USER` | string | User under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
-| `process.uid`<br />`SEMAPHORE_PROCESS_UID` | integer | ID of user under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
-| `process.chroot`<br />`SEMAPHORE_PROCESS_CHROOT` | string | Chroot directory for wrapped processes. |
-| `process.gid`<br />`SEMAPHORE_PROCESS_GID` | integer | ID for group under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
-| `process.no_new_privs`<br />`SEMAPHORE_PROCESS_NO_NEW_PRIVS` | boolean | Set the `no_new_privs` flag so wrapped processes cannot gain new privileges. |
-| `process.app_namespaces.user`<br />`SEMAPHORE_PROCESS_APP_NS_USER` | boolean | Isolates UIDs/GIDs (CLONE_NEWUSER). Enables unprivileged use of the other namespaces. |
-| `process.app_namespaces.mount`<br />`SEMAPHORE_PROCESS_APP_NS_MOUNT` | boolean | Hides host mount points such as secret tmpfs (CLONE_NEWNS). |
-| `process.app_namespaces.pid`<br />`SEMAPHORE_PROCESS_APP_NS_PID` | boolean | Hides host processes from child apps (CLONE_NEWPID). |
-| `process.app_namespaces.ipc`<br />`SEMAPHORE_PROCESS_APP_NS_IPC` | boolean | Isolates SysV IPC and POSIX message queues (CLONE_NEWIPC). |
-| `process.app_namespaces.uts`<br />`SEMAPHORE_PROCESS_APP_NS_UTS` | boolean | Isolates hostname and domain (CLONE_NEWUTS). |
-| `schedule.timezone`<br />`SEMAPHORE_SCHEDULE_TIMEZONE` | string<br />Default: `UTC` | Timezone used for scheduling tasks and cron jobs. Default: UTC |
+| Option / Environment variable | Description |
+|---|---|
+| `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Max duration of a task in seconds.<br />**Type:** `integer` |
+| `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Maximum number of recent tasks stored in the database for each template.<br />**Type:** `integer` |
+| `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | task concurrency<br />**Type:** `integer` **Default:** `9999` |
+| `apps`<br />`SEMAPHORE_APPS` | JSON map which contains apps configuration.<br />**Type:** `object` |
+| `env_vars`<br />`SEMAPHORE_ENV_VARS` | JSON map which contains environment variables exposed to task runs.<br />**Type:** `object` |
+| `forwarded_env_vars`<br />`SEMAPHORE_FORWARDED_ENV_VARS` | Lists host environment variables copied into task runs and into the child git processes that clone and update repositories. Proxy variables are not forwarded implicitly: they reach a task only if they are named here or set in env_vars. A bare-metal (systemd) installation behind a corporate proxy therefore has to list the proxy variables explicitly, including the bypass list for internal hosts: ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"].<br />**Type:** `array` |
+| `process.user`<br />`SEMAPHORE_PROCESS_USER` | User under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run. |
+| `process.uid`<br />`SEMAPHORE_PROCESS_UID` | ID of user under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run.<br />**Type:** `integer` |
+| `process.chroot`<br />`SEMAPHORE_PROCESS_CHROOT` | Chroot directory for wrapped processes. |
+| `process.gid`<br />`SEMAPHORE_PROCESS_GID` | ID for group under which wrapped processes (such as Ansible, Terraform, or OpenTofu) will run.<br />**Type:** `integer` |
+| `process.no_new_privs`<br />`SEMAPHORE_PROCESS_NO_NEW_PRIVS` | Set the `no_new_privs` flag so wrapped processes cannot gain new privileges.<br />**Type:** `boolean` |
+| `process.app_namespaces.user`<br />`SEMAPHORE_PROCESS_APP_NS_USER` | Isolates UIDs/GIDs (CLONE_NEWUSER). Enables unprivileged use of the other namespaces.<br />**Type:** `boolean` |
+| `process.app_namespaces.mount`<br />`SEMAPHORE_PROCESS_APP_NS_MOUNT` | Hides host mount points such as secret tmpfs (CLONE_NEWNS).<br />**Type:** `boolean` |
+| `process.app_namespaces.pid`<br />`SEMAPHORE_PROCESS_APP_NS_PID` | Hides host processes from child apps (CLONE_NEWPID).<br />**Type:** `boolean` |
+| `process.app_namespaces.ipc`<br />`SEMAPHORE_PROCESS_APP_NS_IPC` | Isolates SysV IPC and POSIX message queues (CLONE_NEWIPC).<br />**Type:** `boolean` |
+| `process.app_namespaces.uts`<br />`SEMAPHORE_PROCESS_APP_NS_UTS` | Isolates hostname and domain (CLONE_NEWUTS).<br />**Type:** `boolean` |
+| `schedule.timezone`<br />`SEMAPHORE_SCHEDULE_TIMEZONE` | Timezone used for scheduling tasks and cron jobs. Default: UTC<br />**Default:** `UTC` |
 
 ## Runners {#runners}
 
 Server-side switches first, then the keys a runner reads from its own configuration file. See [Runners](/admin-guide/runners).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `runner_registration_token`<br />`SEMAPHORE_RUNNER_REGISTRATION_TOKEN` | string | Deprecated, use Runners field instead of it. |
-| `use_remote_runner`<br />`SEMAPHORE_USE_REMOTE_RUNNER` | boolean | Deprecated. Use Runners field instead of it. |
-| `runner.registration_token_file`<br />`SEMAPHORE_RUNNER_REGISTRATION_TOKEN_FILE` | string | Path to file containing the runner registration token. |
-| `runner.token`<br />`SEMAPHORE_RUNNER_TOKEN` | string | Authentication token this runner presents to the server. Issued by `semaphore runner register`. Secret: keep it out of shell history and version control. |
-| `runner.token_file`<br />`SEMAPHORE_RUNNER_TOKEN_FILE` | string | Path to token file for runner registration. |
-| `runner.one_off`<br />`SEMAPHORE_RUNNER_ONE_OFF` | boolean | Indicates than runner runs only one job and exit. It is very useful for dynamic runners. How it works? Example: 1) User starts the task. 2) Semaphore found runner for task and calls runner's webhook if it provided. 3) Your server or lambda handling the call and starts the one-off runner. 4) The runner connects to the Semaphore server and handles the enqueued task(s). |
-| `runner.enabled`<br />`SEMAPHORE_RUNNER_ENABLED` | boolean | Enable the runner. |
-| `runner.webhook`<br />`SEMAPHORE_RUNNER_WEBHOOK` | string | Webhook URL for runner. |
-| `runner.name`<br />`SEMAPHORE_RUNNER_NAME` | string | Runner name. |
-| `runner.tags`<br />`SEMAPHORE_RUNNER_TAGS` | array | JSON array of runner tags. |
-| `runner.max_parallel_tasks`<br />`SEMAPHORE_RUNNER_MAX_PARALLEL_TASKS` | integer<br />Default: `9999` | Max number of parallel tasks for the runner. Default: 9999. |
-| `runner.project_id`<br />`SEMAPHORE_RUNNER_PROJECT_ID` | integer | Restrict the runner to a single project. |
-| `runner.check_interval_seconds`<br />`SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS` | integer<br />Default: `5` | How often the runner polls the server for new jobs. Plain int, not time.Duration, for env-binding simplicity. |
-| `runner.connection.server_ca_cert_file`<br />`SEMAPHORE_RUNNER_SERVER_CA_CERT_FILE` | string | PEM bundle used to verify the Semaphore server's certificate, in addition to the system trust store. Set this when the server uses a self-signed or internal-CA cert. |
-| `runner.connection.skip_tls_verify`<br />`SEMAPHORE_RUNNER_SKIP_TLS_VERIFY` | boolean | Disables server certificate verification entirely. This is insecure (vulnerable to MITM) — use only for testing. |
-| `runner.connection.timeout_seconds`<br />`SEMAPHORE_RUNNER_CONNECTION_TIMEOUT_SECONDS` | integer<br />Default: `3` | Bounds how long a runner→server request may wait for the server to answer: the TCP connect, the TLS handshake and the wait for the response headers each get this budget. Without it a server that accepts the connection but never replies freezes the runner's poll loop — and with it the heartbeat — until the OS gives up. Uploading the request body is deliberately not bounded, so a large log batch on a slow link is not cut off. Plain int, not time.Duration, for env-binding simplicity. |
-| `runner.executor`<br />`SEMAPHORE_RUNNER_EXECUTOR` | object | The whole executor block as one JSON value, for deployments that configure the runner entirely through environment variables. Equivalent to setting the nested `runner.executor.*` keys. |
-| `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | string<br />Default: `local` | Strategy the runner uses to execute each task: `local` (default), `k8s` or `docker`. |
-| `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | string | Path to a kubeconfig file. When empty, in-cluster configuration is used (ServiceAccount token + CA cert mounted by Kubernetes). |
-| `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | string<br />Default: `semaphore` | Where ephemeral task Pods are created. |
-| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | string<br />Default: `semaphoreui/job:latest` | Image of the build container of each task Pod. A template's Executor image overrides it. |
-| `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | string<br />Default: `semaphoreui/helper:latest` | Image of the git-clone init container that clones the repository. |
-| `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | string<br />Default: `default` | Service account task Pods run under. Use one without permissions and with automountServiceAccountToken disabled. |
-| `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | string | Comma-separated list of imagePullSecrets attached to each Pod. |
-| `runner.executor.k8s.poll_interval_seconds` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_POLL_INTERVAL_SECONDS` | integer<br />Default: `3` | How often the executor reads the Pod status. Plain int, not time.Duration, for env-binding simplicity. |
-| `runner.executor.k8s.cleanup_grace_seconds` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_CLEANUP_GRACE_SECONDS` | integer<br />Default: `30` | Grace period when deleting Pods. Defaults to 30s. |
-| `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | string | Docker daemon URL. Supports unix://, tcp:// and npipe:// schemes. When empty the standard environment (DOCKER_HOST) and the platform default socket are used. |
-| `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | boolean | Reserved and not applied yet: setting CertPath is what enables TLS with certificate verification. |
-| `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | string | Directory holding ca.pem, cert.pem and key.pem for mutual TLS against a remote daemon. |
-| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | string<br />Default: `semaphoreui/job:latest` | Image of the build container of each task. A template's Executor image overrides it. |
-| `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | string<br />Default: `semaphoreui/helper:latest` | Image of the transient git-clone container; it also seeds the per-task secrets volume. |
-| `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | string<br />Default: `bridge` | Docker network the build container joins. Defaults to "bridge". |
-| `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | string<br />Default: `if-not-present` | Controls image pulling: always, if-not-present or never. |
-| `runner.executor.docker.cpu_limit` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CPU_LIMIT` | number | CPULimit, when > 0, caps the build container CPU (passed as --cpus). |
-| `runner.executor.docker.memory_limit` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_MEMORY_LIMIT` | string | MemoryLimit, when non-empty, caps the build container memory (e.g. "2g"). |
-| `runner.executor.docker.poll_interval_seconds` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_POLL_INTERVAL_SECONDS` | integer<br />Default: `2` | Not used: the executor waits for the container to exit. |
-| `runner.executor.docker.cleanup_grace_seconds` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CLEANUP_GRACE_SECONDS` | integer<br />Default: `30` | Timeout passed to docker stop. Defaults to 30s. |
-| `runner.executor.docker.privileged` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PRIVILEGED` | boolean | Runs the build container with --privileged. Dangerous; off by default. |
-| `runners.offline_timeout_sec`<br />`SEMAPHORE_RUNNERS_OFFLINE_TIMEOUT_SEC` | integer<br />Default: `120` | Heartbeat staleness after which a runner is considered offline: it receives no new tasks and its "starting" tasks are reassigned to another runner. Must be comfortably larger than the runner poll interval (a few multiples) so a healthy-but-slow runner is never marked offline. |
-| `runners.task_fail_timeout_sec`<br />`SEMAPHORE_RUNNERS_TASK_FAIL_TIMEOUT_SEC` | integer<br />Default: `420` | Heartbeat staleness after which a runner's "running" tasks are failed. Between OfflineTimeoutSec and this value a running task is deliberately left alone: an offline runner may still be executing its jobs and resumes reporting if it reconnects in time. Values below OfflineTimeoutSec are clamped to it. |
-| `runners.reconcile_interval_sec`<br />`SEMAPHORE_RUNNERS_RECONCILE_INTERVAL_SEC` | integer<br />Default: `30` | How often the server scans dispatched tasks against runner liveness. |
-| `runners.registration_token`<br />`SEMAPHORE_RUNNER_REGISTRATION_TOKEN` | string | RunnerRegistrationToken is deprecated, use Runners field instead of it. |
-| `runners.default_global_runners_mode`<br />`SEMAPHORE_DEFAULT_GLOBAL_RUNNERS_MODE` | string | What projects do with global runners by default: empty leaves the choice to each project, `disable` excludes them, `prefer` uses them ahead of project runners, `require` allows only them. |
+| Option / Environment variable | Description |
+|---|---|
+| `runner_registration_token`<br />`SEMAPHORE_RUNNER_REGISTRATION_TOKEN` | Deprecated, use Runners field instead of it. |
+| `use_remote_runner`<br />`SEMAPHORE_USE_REMOTE_RUNNER` | Deprecated. Use Runners field instead of it.<br />**Type:** `boolean` |
+| `runner.registration_token_file`<br />`SEMAPHORE_RUNNER_REGISTRATION_TOKEN_FILE` | Path to file containing the runner registration token. |
+| `runner.token`<br />`SEMAPHORE_RUNNER_TOKEN` | Authentication token this runner presents to the server. Issued by `semaphore runner register`. Secret: keep it out of shell history and version control. |
+| `runner.token_file`<br />`SEMAPHORE_RUNNER_TOKEN_FILE` | Path to token file for runner registration. |
+| `runner.one_off`<br />`SEMAPHORE_RUNNER_ONE_OFF` | Indicates than runner runs only one job and exit. It is very useful for dynamic runners. How it works? Example: 1) User starts the task. 2) Semaphore found runner for task and calls runner's webhook if it provided. 3) Your server or lambda handling the call and starts the one-off runner. 4) The runner connects to the Semaphore server and handles the enqueued task(s).<br />**Type:** `boolean` |
+| `runner.enabled`<br />`SEMAPHORE_RUNNER_ENABLED` | Enable the runner.<br />**Type:** `boolean` |
+| `runner.webhook`<br />`SEMAPHORE_RUNNER_WEBHOOK` | Webhook URL for runner. |
+| `runner.name`<br />`SEMAPHORE_RUNNER_NAME` | Runner name. |
+| `runner.tags`<br />`SEMAPHORE_RUNNER_TAGS` | JSON array of runner tags.<br />**Type:** `array` |
+| `runner.max_parallel_tasks`<br />`SEMAPHORE_RUNNER_MAX_PARALLEL_TASKS` | Max number of parallel tasks for the runner. Default: 9999.<br />**Type:** `integer` **Default:** `9999` |
+| `runner.project_id`<br />`SEMAPHORE_RUNNER_PROJECT_ID` | Restrict the runner to a single project.<br />**Type:** `integer` |
+| `runner.check_interval_seconds`<br />`SEMAPHORE_RUNNER_CHECK_INTERVAL_SECONDS` | How often the runner polls the server for new jobs. Plain int, not time.Duration, for env-binding simplicity.<br />**Type:** `integer` **Default:** `5` |
+| `runner.connection.server_ca_cert_file`<br />`SEMAPHORE_RUNNER_SERVER_CA_CERT_FILE` | PEM bundle used to verify the Semaphore server's certificate, in addition to the system trust store. Set this when the server uses a self-signed or internal-CA cert. |
+| `runner.connection.skip_tls_verify`<br />`SEMAPHORE_RUNNER_SKIP_TLS_VERIFY` | Disables server certificate verification entirely. This is insecure (vulnerable to MITM) — use only for testing.<br />**Type:** `boolean` |
+| `runner.connection.timeout_seconds`<br />`SEMAPHORE_RUNNER_CONNECTION_TIMEOUT_SECONDS` | Bounds how long a runner→server request may wait for the server to answer: the TCP connect, the TLS handshake and the wait for the response headers each get this budget. Without it a server that accepts the connection but never replies freezes the runner's poll loop — and with it the heartbeat — until the OS gives up. Uploading the request body is deliberately not bounded, so a large log batch on a slow link is not cut off. Plain int, not time.Duration, for env-binding simplicity.<br />**Type:** `integer` **Default:** `3` |
+| `runner.executor`<br />`SEMAPHORE_RUNNER_EXECUTOR` | The whole executor block as one JSON value, for deployments that configure the runner entirely through environment variables. Equivalent to setting the nested `runner.executor.*` keys.<br />**Type:** `object` |
+| `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | Strategy the runner uses to execute each task: `local` (default), `k8s` or `docker`.<br />**Default:** `local` |
+| `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | Path to a kubeconfig file. When empty, in-cluster configuration is used (ServiceAccount token + CA cert mounted by Kubernetes). |
+| `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | Where ephemeral task Pods are created.<br />**Default:** `semaphore` |
+| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | Image of the build container of each task Pod. A template's Executor image overrides it.<br />**Default:** `semaphoreui/job:latest` |
+| `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | Image of the git-clone init container that clones the repository.<br />**Default:** `semaphoreui/helper:latest` |
+| `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | Service account task Pods run under. Use one without permissions and with automountServiceAccountToken disabled.<br />**Default:** `default` |
+| `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | Comma-separated list of imagePullSecrets attached to each Pod. |
+| `runner.executor.k8s.poll_interval_seconds` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_POLL_INTERVAL_SECONDS` | How often the executor reads the Pod status. Plain int, not time.Duration, for env-binding simplicity.<br />**Type:** `integer` **Default:** `3` |
+| `runner.executor.k8s.cleanup_grace_seconds` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_CLEANUP_GRACE_SECONDS` | Grace period when deleting Pods. Defaults to 30s.<br />**Type:** `integer` **Default:** `30` |
+| `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | Docker daemon URL. Supports unix://, tcp:// and npipe:// schemes. When empty the standard environment (DOCKER_HOST) and the platform default socket are used. |
+| `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | Reserved and not applied yet: setting CertPath is what enables TLS with certificate verification.<br />**Type:** `boolean` |
+| `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | Directory holding ca.pem, cert.pem and key.pem for mutual TLS against a remote daemon. |
+| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | Image of the build container of each task. A template's Executor image overrides it.<br />**Default:** `semaphoreui/job:latest` |
+| `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | Image of the transient git-clone container; it also seeds the per-task secrets volume.<br />**Default:** `semaphoreui/helper:latest` |
+| `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | Docker network the build container joins. Defaults to "bridge".<br />**Default:** `bridge` |
+| `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | Controls image pulling: always, if-not-present or never.<br />**Default:** `if-not-present` |
+| `runner.executor.docker.cpu_limit` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CPU_LIMIT` | CPULimit, when > 0, caps the build container CPU (passed as --cpus).<br />**Type:** `number` |
+| `runner.executor.docker.memory_limit` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_MEMORY_LIMIT` | MemoryLimit, when non-empty, caps the build container memory (e.g. "2g"). |
+| `runner.executor.docker.poll_interval_seconds` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_POLL_INTERVAL_SECONDS` | Not used: the executor waits for the container to exit.<br />**Type:** `integer` **Default:** `2` |
+| `runner.executor.docker.cleanup_grace_seconds` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CLEANUP_GRACE_SECONDS` | Timeout passed to docker stop. Defaults to 30s.<br />**Type:** `integer` **Default:** `30` |
+| `runner.executor.docker.privileged` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PRIVILEGED` | Runs the build container with --privileged. Dangerous; off by default.<br />**Type:** `boolean` |
+| `runners.offline_timeout_sec`<br />`SEMAPHORE_RUNNERS_OFFLINE_TIMEOUT_SEC` | Heartbeat staleness after which a runner is considered offline: it receives no new tasks and its "starting" tasks are reassigned to another runner. Must be comfortably larger than the runner poll interval (a few multiples) so a healthy-but-slow runner is never marked offline.<br />**Type:** `integer` **Default:** `120` |
+| `runners.task_fail_timeout_sec`<br />`SEMAPHORE_RUNNERS_TASK_FAIL_TIMEOUT_SEC` | Heartbeat staleness after which a runner's "running" tasks are failed. Between OfflineTimeoutSec and this value a running task is deliberately left alone: an offline runner may still be executing its jobs and resumes reporting if it reconnects in time. Values below OfflineTimeoutSec are clamped to it.<br />**Type:** `integer` **Default:** `420` |
+| `runners.reconcile_interval_sec`<br />`SEMAPHORE_RUNNERS_RECONCILE_INTERVAL_SEC` | How often the server scans dispatched tasks against runner liveness.<br />**Type:** `integer` **Default:** `30` |
+| `runners.registration_token`<br />`SEMAPHORE_RUNNER_REGISTRATION_TOKEN` | RunnerRegistrationToken is deprecated, use Runners field instead of it. |
+| `runners.default_global_runners_mode`<br />`SEMAPHORE_DEFAULT_GLOBAL_RUNNERS_MODE` | What projects do with global runners by default: empty leaves the choice to each project, `disable` excludes them, `prefer` uses them ahead of project runners, `require` allows only them. |
 
 ## Task JWT {#task-jwt}
 
 Short-lived tokens that identify a task to external systems. See [Task JWTs](/user-guide/task-templates/jwt).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `jwt.enabled`<br />`SEMAPHORE_JWT_ENABLED` | boolean | When enabled, Semaphore mints a short-lived JWT for each task run and exposes its public key via `/.well-known/jwks.json`. |
-| `jwt.issuer`<br />`SEMAPHORE_JWT_ISSUER` | string | Value emitted in the `iss` claim of issued JWTs. |
-| `jwt.default_ttl`<br />`SEMAPHORE_JWT_DEFAULT_TTL` | string<br />Default: `1h` | Default lifetime of an issued task JWT, as a Go duration (e.g. `30m`, `1h`). Default: 1h |
-| `jwt.max_ttl`<br />`SEMAPHORE_JWT_MAX_TTL` | string<br />Default: `24h` | Hard upper bound on per-template JWT TTL, as a Go duration. Default: 24h |
+| Option / Environment variable | Description |
+|---|---|
+| `jwt.enabled`<br />`SEMAPHORE_JWT_ENABLED` | When enabled, Semaphore mints a short-lived JWT for each task run and exposes its public key via `/.well-known/jwks.json`.<br />**Type:** `boolean` |
+| `jwt.issuer`<br />`SEMAPHORE_JWT_ISSUER` | Value emitted in the `iss` claim of issued JWTs. |
+| `jwt.default_ttl`<br />`SEMAPHORE_JWT_DEFAULT_TTL` | Default lifetime of an issued task JWT, as a Go duration (e.g. `30m`, `1h`). Default: 1h<br />**Default:** `1h` |
+| `jwt.max_ttl`<br />`SEMAPHORE_JWT_MAX_TTL` | Hard upper bound on per-template JWT TTL, as a Go duration. Default: 24h<br />**Default:** `24h` |
 
 ## Notifications {#notifications}
 
 Delivery channels for alerts. See [Notifications](/admin-guide/notifications).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `email_alert`<br />`SEMAPHORE_EMAIL_ALERT` | boolean | Enables the e-mail notification channel. The email_* settings below describe the SMTP server it sends through. |
-| `email_sender`<br />`SEMAPHORE_EMAIL_SENDER` | string | Email address of the sender. |
-| `email_host`<br />`SEMAPHORE_EMAIL_HOST` | string | SMTP server hostname. |
-| `email_port`<br />`SEMAPHORE_EMAIL_PORT` | string | SMTP server port. |
-| `email_username`<br />`SEMAPHORE_EMAIL_USERNAME` | string | Username for SMTP server authentication. |
-| `email_password`<br />`SEMAPHORE_EMAIL_PASSWORD` | string | Password used to authenticate against the SMTP server. Secret: keep it out of shell history and version control. |
-| `email_secure`<br />`SEMAPHORE_EMAIL_SECURE` | boolean | Enable StartTLS to upgrade an unencrypted SMTP connection to a secure, encrypted one. |
-| `email_tls`<br />`SEMAPHORE_EMAIL_TLS` | boolean | Use SSL or TLS connection for communication with the SMTP server. |
-| `email_tls_min_version`<br />`SEMAPHORE_EMAIL_TLS_MIN_VERSION` | string<br />Default: `1.2` | Minimum TLS version to use for the connection. |
-| `telegram_alert`<br />`SEMAPHORE_TELEGRAM_ALERT` | boolean | Enables the Telegram notification channel, which also needs telegram_token and a default telegram_chat. |
-| `telegram_chat`<br />`SEMAPHORE_TELEGRAM_CHAT` | string | Set to the Chat ID for the chat to send alerts to. Read more in [Telegram Notifications Setup](/admin-guide/notifications/telegram#chat-id) |
-| `telegram_token`<br />`SEMAPHORE_TELEGRAM_TOKEN` | string | Bot token issued by BotFather. Secret: keep it out of shell history and version control. |
-| `slack_alert`<br />`SEMAPHORE_SLACK_ALERT` | boolean | Set to True to enable pushing alerts to slack. It should be used in combination with `slack_url` |
-| `slack_url`<br />`SEMAPHORE_SLACK_URL` | string | The slack webhook url. Semaphore will used it to POST Slack formatted json alerts to the provided url. |
-| `rocketchat_alert`<br />`SEMAPHORE_ROCKETCHAT_ALERT` | boolean | Set to True to enable pushing alerts to Rocket.Chat. It should be used in combination with `rocketchat_url`. Available since v2.9.56. |
-| `rocketchat_url`<br />`SEMAPHORE_ROCKETCHAT_URL` | string | The rocketchat webhook url. Semaphore will used it to POST Rocket.Chat formatted json alerts to the provided url. Available since v2.9.56. |
-| `microsoft_teams_alert`<br />`SEMAPHORE_MICROSOFT_TEAMS_ALERT` | boolean | Flag which enables Microsoft Teams alerts. |
-| `microsoft_teams_url`<br />`SEMAPHORE_MICROSOFT_TEAMS_URL` | string | Microsoft Teams webhook URL. |
-| `dingtalk_alert`<br />`SEMAPHORE_DINGTALK_ALERT` | boolean | Enable Dingtalk alerts. |
-| `dingtalk_url`<br />`SEMAPHORE_DINGTALK_URL` | string | Dingtalk messenger webhook URL. |
-| `gotify_alert`<br />`SEMAPHORE_GOTIFY_ALERT` | boolean | Enable Gotify alerts. |
-| `gotify_url`<br />`SEMAPHORE_GOTIFY_URL` | string | Gotify server URL. |
-| `gotify_token`<br />`SEMAPHORE_GOTIFY_TOKEN` | string | Application token issued by the Gotify server. Secret: keep it out of shell history and version control. |
+| Option / Environment variable | Description |
+|---|---|
+| `email_alert`<br />`SEMAPHORE_EMAIL_ALERT` | Enables the e-mail notification channel. The email_* settings below describe the SMTP server it sends through.<br />**Type:** `boolean` |
+| `email_sender`<br />`SEMAPHORE_EMAIL_SENDER` | Email address of the sender. |
+| `email_host`<br />`SEMAPHORE_EMAIL_HOST` | SMTP server hostname. |
+| `email_port`<br />`SEMAPHORE_EMAIL_PORT` | SMTP server port. |
+| `email_username`<br />`SEMAPHORE_EMAIL_USERNAME` | Username for SMTP server authentication. |
+| `email_password`<br />`SEMAPHORE_EMAIL_PASSWORD` | Password used to authenticate against the SMTP server. Secret: keep it out of shell history and version control. |
+| `email_secure`<br />`SEMAPHORE_EMAIL_SECURE` | Enable StartTLS to upgrade an unencrypted SMTP connection to a secure, encrypted one.<br />**Type:** `boolean` |
+| `email_tls`<br />`SEMAPHORE_EMAIL_TLS` | Use SSL or TLS connection for communication with the SMTP server.<br />**Type:** `boolean` |
+| `email_tls_min_version`<br />`SEMAPHORE_EMAIL_TLS_MIN_VERSION` | Minimum TLS version to use for the connection.<br />**Default:** `1.2` |
+| `telegram_alert`<br />`SEMAPHORE_TELEGRAM_ALERT` | Enables the Telegram notification channel, which also needs telegram_token and a default telegram_chat.<br />**Type:** `boolean` |
+| `telegram_chat`<br />`SEMAPHORE_TELEGRAM_CHAT` | Set to the Chat ID for the chat to send alerts to. Read more in [Telegram Notifications Setup](/admin-guide/notifications/telegram#chat-id) |
+| `telegram_token`<br />`SEMAPHORE_TELEGRAM_TOKEN` | Bot token issued by BotFather. Secret: keep it out of shell history and version control. |
+| `slack_alert`<br />`SEMAPHORE_SLACK_ALERT` | Set to True to enable pushing alerts to slack. It should be used in combination with `slack_url`<br />**Type:** `boolean` |
+| `slack_url`<br />`SEMAPHORE_SLACK_URL` | The slack webhook url. Semaphore will used it to POST Slack formatted json alerts to the provided url. |
+| `rocketchat_alert`<br />`SEMAPHORE_ROCKETCHAT_ALERT` | Set to True to enable pushing alerts to Rocket.Chat. It should be used in combination with `rocketchat_url`. Available since v2.9.56.<br />**Type:** `boolean` |
+| `rocketchat_url`<br />`SEMAPHORE_ROCKETCHAT_URL` | The rocketchat webhook url. Semaphore will used it to POST Rocket.Chat formatted json alerts to the provided url. Available since v2.9.56. |
+| `microsoft_teams_alert`<br />`SEMAPHORE_MICROSOFT_TEAMS_ALERT` | Flag which enables Microsoft Teams alerts.<br />**Type:** `boolean` |
+| `microsoft_teams_url`<br />`SEMAPHORE_MICROSOFT_TEAMS_URL` | Microsoft Teams webhook URL. |
+| `dingtalk_alert`<br />`SEMAPHORE_DINGTALK_ALERT` | Enable Dingtalk alerts.<br />**Type:** `boolean` |
+| `dingtalk_url`<br />`SEMAPHORE_DINGTALK_URL` | Dingtalk messenger webhook URL. |
+| `gotify_alert`<br />`SEMAPHORE_GOTIFY_ALERT` | Enable Gotify alerts.<br />**Type:** `boolean` |
+| `gotify_url`<br />`SEMAPHORE_GOTIFY_URL` | Gotify server URL. |
+| `gotify_token`<br />`SEMAPHORE_GOTIFY_TOKEN` | Application token issued by the Gotify server. Secret: keep it out of shell history and version control. |
 
 ## Logging and metrics {#logging-and-metrics}
 
 Where server, event, and task logs go, and the Prometheus endpoint. See [Logs](/admin-guide/logs) and [Metrics](/admin-guide/metrics).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `syslog.enabled` <Pro /><br />`SEMAPHORE_SYSLOG_ENABLED` | boolean | Enable or disable writing logs to the configured syslog server. |
-| `syslog.network` <Pro /><br />`SEMAPHORE_SYSLOG_NETWORK` | string | Protocol used to connect to the Syslog server: `udp` or `tcp`. |
-| `syslog.address` <Pro /><br />`SEMAPHORE_SYSLOG_ADDRESS` | string | Hostname and port of the Syslog server. Example: `localhost:514`. |
-| `syslog.tag` <Pro /><br />`SEMAPHORE_SYSLOG_TAG` | string | The tag used to mark Semaphore UI records on the Syslog server. |
-| `syslog.format` <Pro /><br />`SEMAPHORE_SYSLOG_FORMAT` | string | Format of the Syslog messages. Can be `rfc5424` or empty for default. |
-| `metrics.enabled`<br />`SEMAPHORE_METRICS_ENABLED` | boolean | Serve the Prometheus metrics endpoint. See [Metrics](/admin-guide/metrics). |
-| `metrics.username`<br />`SEMAPHORE_METRICS_USERNAME` | string | Username for HTTP basic auth on the metrics endpoint. Leave empty to serve it unauthenticated. |
-| `metrics.password`<br />`SEMAPHORE_METRICS_PASSWORD` | string | Password for HTTP basic auth on the metrics endpoint. Secret: keep it out of shell history and version control. |
-| `log.events.format` <Pro /><br />`SEMAPHORE_EVENT_LOG_FORMAT` | string | Event log format. Can be `json` or empty for text. |
-| `log.events.enabled` <Pro /><br />`SEMAPHORE_EVENT_LOG_ENABLED` | boolean | Enable or disable event logging. |
-| `log.events.logger` <Pro /><br />`SEMAPHORE_EVENT_LOGGER` | object | JSON map which contains event logger configuration. |
-| `log.tasks.enabled` <Pro /><br />`SEMAPHORE_TASK_LOG_ENABLED` | boolean | Enable or disable task logging. |
-| `log.tasks.format` <Pro /><br />`SEMAPHORE_TASK_LOG_FORMAT` | string | Task log format. Can be `json` or empty for text. |
-| `log.tasks.logger` <Pro /><br />`SEMAPHORE_TASK_LOGGER` | object | JSON map which contains task logger configuration. |
-| `log.tasks.result_logger` <Pro /><br />`SEMAPHORE_TASK_RESULT_LOGGER` | object | JSON map which contains task result logger configuration. |
+| Option / Environment variable | Description |
+|---|---|
+| `syslog.enabled` <Pro /><br />`SEMAPHORE_SYSLOG_ENABLED` | Enable or disable writing logs to the configured syslog server.<br />**Type:** `boolean` |
+| `syslog.network` <Pro /><br />`SEMAPHORE_SYSLOG_NETWORK` | Protocol used to connect to the Syslog server: `udp` or `tcp`. |
+| `syslog.address` <Pro /><br />`SEMAPHORE_SYSLOG_ADDRESS` | Hostname and port of the Syslog server. Example: `localhost:514`. |
+| `syslog.tag` <Pro /><br />`SEMAPHORE_SYSLOG_TAG` | The tag used to mark Semaphore UI records on the Syslog server. |
+| `syslog.format` <Pro /><br />`SEMAPHORE_SYSLOG_FORMAT` | Format of the Syslog messages. Can be `rfc5424` or empty for default. |
+| `metrics.enabled`<br />`SEMAPHORE_METRICS_ENABLED` | Serve the Prometheus metrics endpoint. See [Metrics](/admin-guide/metrics).<br />**Type:** `boolean` |
+| `metrics.username`<br />`SEMAPHORE_METRICS_USERNAME` | Username for HTTP basic auth on the metrics endpoint. Leave empty to serve it unauthenticated. |
+| `metrics.password`<br />`SEMAPHORE_METRICS_PASSWORD` | Password for HTTP basic auth on the metrics endpoint. Secret: keep it out of shell history and version control. |
+| `log.events.format` <Pro /><br />`SEMAPHORE_EVENT_LOG_FORMAT` | Event log format. Can be `json` or empty for text. |
+| `log.events.enabled` <Pro /><br />`SEMAPHORE_EVENT_LOG_ENABLED` | Enable or disable event logging.<br />**Type:** `boolean` |
+| `log.events.logger` <Pro /><br />`SEMAPHORE_EVENT_LOGGER` | JSON map which contains event logger configuration.<br />**Type:** `object` |
+| `log.tasks.enabled` <Pro /><br />`SEMAPHORE_TASK_LOG_ENABLED` | Enable or disable task logging.<br />**Type:** `boolean` |
+| `log.tasks.format` <Pro /><br />`SEMAPHORE_TASK_LOG_FORMAT` | Task log format. Can be `json` or empty for text. |
+| `log.tasks.logger` <Pro /><br />`SEMAPHORE_TASK_LOGGER` | JSON map which contains task logger configuration.<br />**Type:** `object` |
+| `log.tasks.result_logger` <Pro /><br />`SEMAPHORE_TASK_RESULT_LOGGER` | JSON map which contains task result logger configuration.<br />**Type:** `object` |
 
 ## Teams and invitations {#teams-and-invitations}
 
 How people are added to projects. See [Teams](/user-guide/team).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `teams.invites_enabled`<br />`SEMAPHORE_TEAMS_INVITES_ENABLED` | boolean | Allow users to invite members to teams. |
-| `teams.invite_type`<br />`SEMAPHORE_TEAMS_INVITE_TYPE` | string<br />Default: `username` | Type of invite: `username` (default), `email`, `both`. |
-| `teams.members_can_leave`<br />`SEMAPHORE_TEAMS_MEMBERS_CAN_LEAVE` | boolean | Allow members to leave teams. |
+| Option / Environment variable | Description |
+|---|---|
+| `teams.invites_enabled`<br />`SEMAPHORE_TEAMS_INVITES_ENABLED` | Allow users to invite members to teams.<br />**Type:** `boolean` |
+| `teams.invite_type`<br />`SEMAPHORE_TEAMS_INVITE_TYPE` | Type of invite: `username` (default), `email`, `both`.<br />**Default:** `username` |
+| `teams.members_can_leave`<br />`SEMAPHORE_TEAMS_MEMBERS_CAN_LEAVE` | Allow members to leave teams.<br />**Type:** `boolean` |
 
 ## Subscription {#subscription}
 
 Activating Pro or Enterprise. See [License](/admin-guide/license).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `subscription.key`<br />`SEMAPHORE_SUBSCRIPTION_KEY` | string | Subscription key or token that can be set via config. When this is set, subscription activation from the web interface is disabled. Secret: keep it out of shell history and version control. |
-| `subscription.key_file`<br />`SEMAPHORE_SUBSCRIPTION_KEY_FILE` | string | Path to subscription key or token file. |
-| `subscription.server_url`<br />`SEMAPHORE_SUBSCRIPTION_SERVER_URL` | string<br />Default: `https://portal.semaphoreui.com/billing` | Subscription / billing server URL. Default: https://portal.semaphoreui.com/billing |
-| `subscription.proxy.url`<br />`SEMAPHORE_SUBSCRIPTION_PROXY_URL` | string | Proxy endpoint, for example http://proxy.example.com:3128. Schemes http, https, socks5 and socks5h are supported. When empty, the proxy variables of the server process are used (HTTP_PROXY, HTTPS_PROXY, NO_PROXY), as for every other outgoing request. Secret: keep it out of shell history and version control. |
-| `subscription.proxy.username`<br />`SEMAPHORE_SUBSCRIPTION_PROXY_USERNAME` | string | Authenticates against the proxy. It overrides a user name given in URL, and keeps the credentials out of the logged proxy address. |
-| `subscription.proxy.password`<br />`SEMAPHORE_SUBSCRIPTION_PROXY_PASSWORD` | string | Belongs to Username. It overrides a password given in URL. Secret: keep it out of shell history and version control. |
+| Option / Environment variable | Description |
+|---|---|
+| `subscription.key`<br />`SEMAPHORE_SUBSCRIPTION_KEY` | Subscription key or token that can be set via config. When this is set, subscription activation from the web interface is disabled. Secret: keep it out of shell history and version control. |
+| `subscription.key_file`<br />`SEMAPHORE_SUBSCRIPTION_KEY_FILE` | Path to subscription key or token file. |
+| `subscription.server_url`<br />`SEMAPHORE_SUBSCRIPTION_SERVER_URL` | Subscription / billing server URL. Default: https://portal.semaphoreui.com/billing<br />**Default:** `https://portal.semaphoreui.com/billing` |
+| `subscription.proxy.url`<br />`SEMAPHORE_SUBSCRIPTION_PROXY_URL` | Proxy endpoint, for example http://proxy.example.com:3128. Schemes http, https, socks5 and socks5h are supported. When empty, the proxy variables of the server process are used (HTTP_PROXY, HTTPS_PROXY, NO_PROXY), as for every other outgoing request. Secret: keep it out of shell history and version control. |
+| `subscription.proxy.username`<br />`SEMAPHORE_SUBSCRIPTION_PROXY_USERNAME` | Authenticates against the proxy. It overrides a user name given in URL, and keeps the credentials out of the logged proxy address. |
+| `subscription.proxy.password`<br />`SEMAPHORE_SUBSCRIPTION_PROXY_PASSWORD` | Belongs to Username. It overrides a password given in URL. Secret: keep it out of shell history and version control. |
 
 ## High availability {#high-availability}
 
 Running several nodes against one database. See [High availability](/admin-guide/ha).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `ha.enabled` <Enterprise /><br />`SEMAPHORE_HA_ENABLED` | boolean | Enable High Availability (HA) mode. |
-| `ha.node_id` <Enterprise /><br />`SEMAPHORE_HA_NODE_ID` | string | Unique identifier of this node in the cluster. Auto-generated if empty. |
-| `ha.engine` <Enterprise /><br />`SEMAPHORE_HA_ENGINE` | string<br />Default: `redis` | Backend that stores the shared state and coordinates the HA nodes: `redis` (single server, settings in `ha.redis`) or `redis_sentinel` (Redis Sentinel, settings in `ha.redis_sentinel`). One of `redis`, `redis_sentinel`. |
-| `ha.redis.addr` <Enterprise /><br />`SEMAPHORE_HA_REDIS_ADDR` | string | Address of the Redis server, `host:port`. Default: `127.0.0.1:6379`. |
-| `ha.redis.db` <Enterprise /><br />`SEMAPHORE_HA_REDIS_DB` | integer | Redis database number. |
-| `ha.redis.pass` <Enterprise /><br />`SEMAPHORE_HA_REDIS_PASS` | string | Password for the Redis server. Secret: keep it out of shell history and version control. |
-| `ha.redis.user` <Enterprise /><br />`SEMAPHORE_HA_REDIS_USER` | string | Username (ACL) for the Redis server. |
-| `ha.redis.tls` <Enterprise /><br />`SEMAPHORE_HA_REDIS_TLS` | boolean | Enable TLS for the Redis connection. |
-| `ha.redis.tls_skip_verify` <Enterprise /><br />`SEMAPHORE_HA_REDIS_TLS_SKIP_VERIFY` | boolean | Skip TLS certificate verification for the Redis connection. |
-| `ha.redis_sentinel.master_name` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_MASTER_NAME` | string | Name of the monitored master as configured in Sentinel (`sentinel monitor <name> ...`). |
-| `ha.redis_sentinel.addrs` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_ADDRS` | array | Sentinel addresses, `host:port` each. As an environment variable, a JSON array string: `["s1:26379","s2:26379"]`. |
-| `ha.redis_sentinel.sentinel_user` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_USER` | string | Username (ACL) for the Sentinel nodes themselves, not for the Redis data nodes. |
-| `ha.redis_sentinel.sentinel_pass` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_PASS` | string | Password for the Sentinel nodes themselves (`requirepass` in sentinel.conf), not for the Redis data nodes. Secret: keep it out of shell history and version control. |
-| `ha.redis_sentinel.db` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_DB` | integer | Redis database number on the data nodes. |
-| `ha.redis_sentinel.user` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_USER` | string | Username (ACL) for the Redis data nodes. |
-| `ha.redis_sentinel.pass` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_PASS` | string | Password for the Redis data nodes. Secret: keep it out of shell history and version control. |
-| `ha.redis_sentinel.tls` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_TLS` | boolean | Enable TLS for both the Sentinel and the Redis data-node connections. |
-| `ha.redis_sentinel.tls_skip_verify` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_TLS_SKIP_VERIFY` | boolean | Skip TLS certificate verification for the Sentinel and Redis connections. |
+| Option / Environment variable | Description |
+|---|---|
+| `ha.enabled` <Enterprise /><br />`SEMAPHORE_HA_ENABLED` | Enable High Availability (HA) mode.<br />**Type:** `boolean` |
+| `ha.node_id` <Enterprise /><br />`SEMAPHORE_HA_NODE_ID` | Unique identifier of this node in the cluster. Auto-generated if empty. |
+| `ha.engine` <Enterprise /><br />`SEMAPHORE_HA_ENGINE` | Backend that stores the shared state and coordinates the HA nodes: `redis` (single server, settings in `ha.redis`) or `redis_sentinel` (Redis Sentinel, settings in `ha.redis_sentinel`). One of `redis`, `redis_sentinel`.<br />**Default:** `redis` |
+| `ha.redis.addr` <Enterprise /><br />`SEMAPHORE_HA_REDIS_ADDR` | Address of the Redis server, `host:port`. Default: `127.0.0.1:6379`. |
+| `ha.redis.db` <Enterprise /><br />`SEMAPHORE_HA_REDIS_DB` | Redis database number.<br />**Type:** `integer` |
+| `ha.redis.pass` <Enterprise /><br />`SEMAPHORE_HA_REDIS_PASS` | Password for the Redis server. Secret: keep it out of shell history and version control. |
+| `ha.redis.user` <Enterprise /><br />`SEMAPHORE_HA_REDIS_USER` | Username (ACL) for the Redis server. |
+| `ha.redis.tls` <Enterprise /><br />`SEMAPHORE_HA_REDIS_TLS` | Enable TLS for the Redis connection.<br />**Type:** `boolean` |
+| `ha.redis.tls_skip_verify` <Enterprise /><br />`SEMAPHORE_HA_REDIS_TLS_SKIP_VERIFY` | Skip TLS certificate verification for the Redis connection.<br />**Type:** `boolean` |
+| `ha.redis_sentinel.master_name` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_MASTER_NAME` | Name of the monitored master as configured in Sentinel (`sentinel monitor <name> ...`). |
+| `ha.redis_sentinel.addrs` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_ADDRS` | Sentinel addresses, `host:port` each. As an environment variable, a JSON array string: `["s1:26379","s2:26379"]`.<br />**Type:** `array` |
+| `ha.redis_sentinel.sentinel_user` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_USER` | Username (ACL) for the Sentinel nodes themselves, not for the Redis data nodes. |
+| `ha.redis_sentinel.sentinel_pass` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_SENTINEL_PASS` | Password for the Sentinel nodes themselves (`requirepass` in sentinel.conf), not for the Redis data nodes. Secret: keep it out of shell history and version control. |
+| `ha.redis_sentinel.db` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_DB` | Redis database number on the data nodes.<br />**Type:** `integer` |
+| `ha.redis_sentinel.user` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_USER` | Username (ACL) for the Redis data nodes. |
+| `ha.redis_sentinel.pass` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_PASS` | Password for the Redis data nodes. Secret: keep it out of shell history and version control. |
+| `ha.redis_sentinel.tls` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_TLS` | Enable TLS for both the Sentinel and the Redis data-node connections.<br />**Type:** `boolean` |
+| `ha.redis_sentinel.tls_skip_verify` <Enterprise /><br />`SEMAPHORE_HA_REDIS_SENTINEL_TLS_SKIP_VERIFY` | Skip TLS certificate verification for the Sentinel and Redis connections.<br />**Type:** `boolean` |
 
 ## Audit log {#audit-log}
 
 Recording who did what in Semaphore, and sending the events to a SIEM. See [Audit log](/admin-guide/audit-log).
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `audit.enabled`<br />`SEMAPHORE_AUDIT_ENABLED` | boolean | Turns on the audit log. |
-| `audit.instance_id`<br />`SEMAPHORE_AUDIT_INSTANCE_ID` | string | Installation name added to every event. Required when enabled. |
-| `audit.trusted_proxy_cidrs`<br />`SEMAPHORE_AUDIT_TRUSTED_PROXY_CIDRS` | array | Lists the proxy networks allowed to pass the client address. |
-| `audit.retention_days`<br />`SEMAPHORE_AUDIT_RETENTION_DAYS` | integer | Deletes audit events older than this many days. 0 keeps everything. |
-| `audit.syslog.id` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_ID` | string | Names the destination. Keep it when the address changes. |
-| `audit.syslog.address` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_ADDRESS` | string | Receiver host and port. |
-| `audit.syslog.timeout` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_TIMEOUT` | string<br />Default: `10s` | Limits connecting to the receiver and sending events. |
-| `audit.syslog.ca_file` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_CA_FILE` | string | PEM file with extra CA certificates to trust. |
-| `audit.syslog.server_name` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_SERVER_NAME` | string | Name to check in the receiver certificate. |
-| `audit.splunk_hec.id` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_ID` | string | Names the destination. Keep it when the URL changes. A new ID starts with new events. |
-| `audit.splunk_hec.url` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_URL` | string | Full HEC endpoint, for example https://hec.example:8088/services/collector/event. |
-| `audit.splunk_hec.token` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_TOKEN` | string | HEC token sent as "Authorization: Splunk \<token>". Secret: keep it out of shell history and version control. |
-| `audit.splunk_hec.index` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_INDEX` | string | Target index. Empty uses the default index of the token. |
-| `audit.splunk_hec.source` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_SOURCE` | string<br />Default: `semaphore` | HEC source of every event. |
-| `audit.splunk_hec.sourcetype` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_SOURCETYPE` | string<br />Default: `semaphore:audit` | HEC sourcetype of every event. |
-| `audit.splunk_hec.timeout` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_TIMEOUT` | string<br />Default: `10s` | Bounds one HTTP request with one batch of events. |
-| `audit.splunk_hec.ca_file` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_CA_FILE` | string | PEM bundle added to the system roots. |
-| `audit.splunk_hec.server_name` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_SERVER_NAME` | string | Overrides the name checked in the receiver certificate. |
+| Option / Environment variable | Description |
+|---|---|
+| `audit.enabled`<br />`SEMAPHORE_AUDIT_ENABLED` | Turns on the audit log.<br />**Type:** `boolean` |
+| `audit.instance_id`<br />`SEMAPHORE_AUDIT_INSTANCE_ID` | Installation name added to every event. Required when enabled. |
+| `audit.trusted_proxy_cidrs`<br />`SEMAPHORE_AUDIT_TRUSTED_PROXY_CIDRS` | Lists the proxy networks allowed to pass the client address.<br />**Type:** `array` |
+| `audit.retention_days`<br />`SEMAPHORE_AUDIT_RETENTION_DAYS` | Deletes audit events older than this many days. 0 keeps everything.<br />**Type:** `integer` |
+| `audit.syslog.id` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_ID` | Names the destination. Keep it when the address changes. |
+| `audit.syslog.address` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_ADDRESS` | Receiver host and port. |
+| `audit.syslog.timeout` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_TIMEOUT` | Limits connecting to the receiver and sending events.<br />**Default:** `10s` |
+| `audit.syslog.ca_file` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_CA_FILE` | PEM file with extra CA certificates to trust. |
+| `audit.syslog.server_name` <Pro /><br />`SEMAPHORE_AUDIT_SYSLOG_SERVER_NAME` | Name to check in the receiver certificate. |
+| `audit.splunk_hec.id` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_ID` | Names the destination. Keep it when the URL changes. A new ID starts with new events. |
+| `audit.splunk_hec.url` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_URL` | Full HEC endpoint, for example https://hec.example:8088/services/collector/event. |
+| `audit.splunk_hec.token` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_TOKEN` | HEC token sent as "Authorization: Splunk \<token>". Secret: keep it out of shell history and version control. |
+| `audit.splunk_hec.index` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_INDEX` | Target index. Empty uses the default index of the token. |
+| `audit.splunk_hec.source` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_SOURCE` | HEC source of every event.<br />**Default:** `semaphore` |
+| `audit.splunk_hec.sourcetype` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_SOURCETYPE` | HEC sourcetype of every event.<br />**Default:** `semaphore:audit` |
+| `audit.splunk_hec.timeout` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_TIMEOUT` | Bounds one HTTP request with one batch of events.<br />**Default:** `10s` |
+| `audit.splunk_hec.ca_file` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_CA_FILE` | PEM bundle added to the system roots. |
+| `audit.splunk_hec.server_name` <Pro /><br />`SEMAPHORE_AUDIT_SPLUNK_HEC_SERVER_NAME` | Overrides the name checked in the receiver certificate. |
 
 ## Debugging {#debugging}
 
 Switches useful when diagnosing a problem. Do not leave them on in production.
 
-| Option / Environment variable | Type / Default | Description |
-|---|---|---|
-| `debugging.api_delay`<br />`SEMAPHORE_API_DELAY` | string | Add delay to API responses (for debugging purposes). |
-| `debugging.pprof_dump_dir`<br />`SEMAPHORE_PPROF_DUMP_DIR` | string | Directory for pprof dump files. |
+| Option / Environment variable | Description |
+|---|---|
+| `debugging.api_delay`<br />`SEMAPHORE_API_DELAY` | Add delay to API responses (for debugging purposes). |
+| `debugging.pprof_dump_dir`<br />`SEMAPHORE_PPROF_DUMP_DIR` | Directory for pprof dump files. |
 

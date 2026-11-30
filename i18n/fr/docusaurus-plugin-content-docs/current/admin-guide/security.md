@@ -60,10 +60,16 @@ La gestion sécurisée des secrets est une fonctionnalité essentielle :
 
 - **Magasin de clés chiffré**<br />Les identifiants et les variables secrètes sont chiffrés au repos avec un chiffrement AES.
 
-- **Isolation de l'environnement**<br />Les secrets ne sont transmis aux jobs qu'au moment de l'exécution et ne sont pas exposés directement à l'environnement du conteneur.
-
 - **Clés SSH et jetons**<br />Il revient aux utilisateurs de téléverser des clés SSH et des jetons valides. Ceux-ci sont chiffrés et utilisés uniquement lors de l'exécution des tâches.
 - **Intégration HashiCorp Vault (Pro)**<br />Les secrets peuvent être stockés dans une instance Vault externe. Choisissez le mode de stockage secret par secret lors de sa création ou de sa modification.
+
+## Variables d’environnement du processus de la tâche {#task-process-environment}
+
+Lorsqu’une tâche s’exécute directement sur le serveur ou sur un runner, Semaphore construit son environnement à partir du `PATH` du processus de service. Il copie les valeurs non vides des variables figurant dans `forwarded_env_vars`, puis applique les valeurs de `env_vars`. Si les deux paramètres contiennent `HTTPS_PROXY`, par exemple, la valeur de `env_vars` prévaut. Les commandes Git qui clonent et mettent à jour les dépôts utilisent le même environnement de base.
+
+Pour l’application de la tâche, Semaphore définit `HOME` et `PWD`, puis ajoute les variables d’environnement du groupe de variables et ses secrets de type *environment variable*. Ces valeurs peuvent remplacer celles de l’environnement de base. L’application reçoit aussi des métadonnées telles que `SEMAPHORE_TASK_ID`. Le script et les processus enfants qui héritent de son environnement peuvent lire les secrets transmis de cette façon. Si un seul modèle a besoin de certains identifiants, conservez-les dans un groupe de variables réservé à ce modèle.
+
+Les exécuteurs Docker et Kubernetes construisent séparément l’environnement du conteneur. Consultez les [variables d’environnement des tâches](/reference/task-environment) pour connaître les variables fournies par chaque exécuteur.
 
 ## Chiffrement des données {#data-encryption}
 

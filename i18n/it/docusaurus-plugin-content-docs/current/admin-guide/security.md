@@ -60,10 +60,16 @@ La gestione sicura dei segreti è una funzionalità fondamentale:
 
 - **Key Store cifrato**<br />Le credenziali e le variabili segrete sono cifrate a riposo tramite cifratura AES.
 
-- **Isolamento degli ambienti**<br />I segreti vengono passati ai job solo in fase di esecuzione e non sono esposti direttamente all'ambiente del container.
-
 - **Chiavi SSH e token**<br />Gli utenti sono responsabili del caricamento di chiavi SSH e token validi. Questi vengono cifrati e utilizzati soltanto durante l'esecuzione dei Task.
 - **Integrazione con HashiCorp Vault (Pro)**<br />I segreti possono essere memorizzati in un'istanza Vault esterna. La modalità di archiviazione si sceglie per singolo segreto durante la creazione o la modifica.
+
+## Ambiente del processo del task {#task-process-environment}
+
+Quando un task viene eseguito direttamente sul server o su un runner, Semaphore costruisce il suo ambiente a partire dal `PATH` del processo del servizio. Copia i valori non vuoti delle variabili elencate in `forwarded_env_vars`, quindi applica i valori di `env_vars`. Se entrambe le impostazioni includono `HTTPS_PROXY`, ad esempio, prevale il valore di `env_vars`. I comandi Git che clonano e aggiornano i repository usano lo stesso ambiente di base.
+
+Per l’applicazione del task, Semaphore imposta `HOME` e `PWD`, quindi aggiunge le variabili d’ambiente del gruppo di variabili e i suoi segreti di tipo *environment variable*. Questi valori possono sovrascrivere quelli dell’ambiente di base. L’applicazione riceve anche metadati come `SEMAPHORE_TASK_ID`. Lo script e i processi figli che ne ereditano l’ambiente possono leggere i segreti trasmessi in questo modo. Se le credenziali servono a un solo template, conservale in un gruppo di variabili dedicato al template.
+
+Gli executor Docker e Kubernetes costruiscono separatamente l’ambiente del container. Consulta le [variabili d’ambiente dei task](/reference/task-environment) per i dettagli su ciascun executor.
 
 ## Cifratura dei dati {#data-encryption}
 
