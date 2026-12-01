@@ -79,7 +79,7 @@ To skip a host, turn off its switch in the list of hosts. Tasks created after th
 
 On the **Hosts** tab, the **Last run** <Pro /> column shows how the last task with this inventory ended on each host, and when. Click the date to open the task. A host that has not run yet shows "never run". Click the name of a host that has run to open its page with the task history. A renamed host keeps its last run.
 
-* To fill the inventory from an inventory file in Git, use the **Sources** tab. See [Import hosts from Git](/user-guide/inventory/inventory-sources).
+* To fill the inventory from an inventory file in Git, use the **Sources** tab. See [Import hosts from Git](/user-guide/inventory/sources).
 * You cannot change the type of an inventory to or from `managed` after you create it.
 * Hosts and variables of a managed inventory are part of the project backup.
 * Users who can only view the project can open the page, but they cannot change it.

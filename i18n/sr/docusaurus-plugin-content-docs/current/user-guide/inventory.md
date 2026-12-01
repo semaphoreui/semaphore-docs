@@ -74,7 +74,7 @@ Da biste preskočili host, isključite njegov prekidač u listi hostova. Zadaci 
 
 Na kartici **Hosts** kolona **Last run** <Pro /> prikazuje kako se poslednji zadatak sa ovim inventarom završio na svakom hostu i kada. Kliknite na datum da otvorite zadatak. Host na kome ništa još nije pokrenuto prikazuje „never run“. Kliknite na ime hosta koji je već pokretan da otvorite njegovu stranicu sa istorijom zadataka. Preimenovani host zadržava svoje poslednje pokretanje.
 
-* Da biste inventar popunili iz inventar fajla u Gitu, koristite karticu **Sources**. Pogledajte [Uvoz hostova iz Gita](/user-guide/inventory/inventory-sources).
+* Da biste inventar popunili iz inventar fajla u Gitu, koristite karticu **Sources**. Pogledajte [Uvoz hostova iz Gita](/user-guide/inventory/sources).
 * Posle kreiranja ne možete promeniti tip inventara u `managed` niti iz `managed`.
 * Hostovi i promenljive upravljanog inventara deo su rezervne kopije projekta.
 * Korisnici koji mogu samo da pregledaju projekat mogu da otvore stranicu, ali ne mogu da je menjaju.

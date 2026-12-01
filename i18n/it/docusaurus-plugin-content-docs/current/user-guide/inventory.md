@@ -74,7 +74,7 @@ Per saltare un host, disattivare il suo interruttore nell'elenco degli host. I t
 
 Nella scheda **Hosts**, la colonna **Last run** <Pro /> mostra come è terminata su ogni host l'ultima attività con questo inventario e quando. Fare clic sulla data per aprire l'attività. Un host su cui non è ancora stato eseguito nulla mostra «never run». Fare clic sul nome di un host già eseguito per aprire la sua pagina con la cronologia delle attività. Un host rinominato mantiene la sua ultima esecuzione.
 
-* Per riempire l’inventario da un file di inventario in Git, usa la scheda **Sources**. Vedi [Importare host da Git](/user-guide/inventory/inventory-sources).
+* Per riempire l’inventario da un file di inventario in Git, usa la scheda **Sources**. Vedi [Importare host da Git](/user-guide/inventory/sources).
 * Dopo la creazione non è possibile cambiare il tipo di un Inventory in `managed` né da `managed`.
 * Gli host e le variabili di un Inventory gestito fanno parte del backup del progetto.
 * Gli utenti che possono solo visualizzare il progetto possono aprire la pagina, ma non possono modificarla.
