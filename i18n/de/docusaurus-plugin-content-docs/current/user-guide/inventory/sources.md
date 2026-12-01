@@ -28,6 +28,15 @@ Die Karte der Quelle zeigt **Syncing…**, danach **Success** oder **Failed**. N
 - Es verändert nie manuelle Hosts und Gruppen oder die anderer Quellen. Hat ein manueller Host oder eine manuelle Gruppe bereits einen Namen aus der Datei, übernimmt die Quelle ihn, und seine Variablen stammen aus der Datei. Ein Name, den eine andere Quelle besitzt, wird übersprungen.
 - Variablen der Gruppe `all` erscheinen auf dem Tab **Variables** in einem schreibgeschützten Block mit dem Namen der Quelle. Haben sich nur diese Variablen geändert, zeigt die Karte **variables changed**.
 
+## Nach Zeitplan synchronisieren {#schedule}
+
+Damit das Inventory ohne Klick auf **Sync** aktuell bleibt, bearbeiten Sie die Quelle, schalten Sie **Sync on a schedule** ein und legen Sie **Interval** in Minuten fest.
+
+- Die nächste Synchronisierung startet innerhalb einer Minute, nachdem seit dem Ende der vorherigen das Intervall vergangen ist. Eine manuelle Synchronisierung startet das Intervall neu.
+- Eine fehlgeschlagene Synchronisierung ändert nichts und wird nach dem Intervall wiederholt.
+- Eine geplante Synchronisierung, die das Inventory geändert hat, wird im Audit-Log mit dem System als Akteur vermerkt.
+- Um den Zeitplan anzuhalten, schalten Sie das Kontrollkästchen aus. Das Intervall bleibt erhalten.
+
 ## Importierte Hosts und Gruppen {#imported}
 
 Unter dem Namen eines importierten Hosts oder einer importierten Gruppe sehen Sie den Namen ihrer Quelle. Manuelle haben keine Beschriftung, und Sie können die Listen nach **Source** filtern.

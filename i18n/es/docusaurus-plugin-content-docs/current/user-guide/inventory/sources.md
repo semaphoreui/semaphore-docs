@@ -28,6 +28,15 @@ La tarjeta de la fuente muestra **Syncing…** y después **Success** o **Failed
 - Nunca toca los hosts y grupos manuales ni los de otras fuentes. Si el archivo tiene un nombre que ya tiene un host o grupo manual, la fuente se lo queda y sus variables vienen del archivo. Un nombre que pertenece a otra fuente se omite.
 - Las variables del grupo `all` se muestran en la pestaña **Variables**, en un bloque de solo lectura con el nombre de la fuente. Si solo cambiaron estas variables, la tarjeta muestra **variables changed**.
 
+## Sincronizar según una programación {#schedule}
+
+Para mantener el inventario al día sin pulsar **Sync**, edite la fuente, active **Sync on a schedule** y defina **Interval** en minutos.
+
+- La siguiente sincronización empieza en el plazo de un minuto después de que haya pasado el intervalo desde el final de la anterior. Una sincronización manual reinicia el intervalo.
+- Una sincronización fallida no cambia nada y se repite después del intervalo.
+- Una sincronización programada que cambió el inventario se registra en el registro de auditoría con el sistema como actor.
+- Para pausar la programación, desactive la casilla. El intervalo se conserva.
+
 ## Hosts y grupos importados {#imported}
 
 Bajo el nombre de un host o grupo importado verá el nombre de su fuente. Los manuales no tienen etiqueta, y puede filtrar las listas por **Source**.
