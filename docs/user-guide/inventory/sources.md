@@ -28,6 +28,15 @@ The card of the source shows **Syncing…**, then **Success** or **Failed**. Aft
 - It never touches manual hosts and groups, or those of other sources. If the file has a name that a manual host or group already has, the source takes it over and its variables come from the file. A name that another source owns is skipped.
 - Variables of the `all` group are shown on the **Variables** tab, in a read-only block with the name of the source. If only these variables changed, the card shows **variables changed**.
 
+## Sync on a schedule {#schedule}
+
+To keep the inventory in step without pressing **Sync**, edit the source, turn on **Sync on a schedule**, and set **Interval** in minutes.
+
+- The next sync starts within a minute after the interval has passed since the previous sync ended. A manual sync restarts the interval.
+- A failed sync changes nothing and is tried again after the interval.
+- A scheduled sync that changed the inventory is written to the audit log with the system as the actor.
+- To pause the schedule, turn the checkbox off. The interval is kept.
+
 ## Imported hosts and groups {#imported}
 
 Under the name of an imported host or group you see the name of its source. Manual ones have no caption, and you can filter the lists by **Source**.
