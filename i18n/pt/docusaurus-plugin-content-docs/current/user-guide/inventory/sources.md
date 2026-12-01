@@ -28,6 +28,15 @@ O cartão da fonte mostra **Syncing…** e depois **Success** ou **Failed**. Ap�
 - Nunca mexe nos hosts e grupos manuais nem nos de outras fontes. Se o arquivo tem um nome que um host ou grupo manual já tem, a fonte assume esse nome e suas variáveis vêm do arquivo. Um nome que pertence a outra fonte é ignorado.
 - As variáveis do grupo `all` aparecem na guia **Variables**, em um bloco somente leitura com o nome da fonte. Se apenas essas variáveis mudaram, o cartão mostra **variables changed**.
 
+## Sincronizar segundo um agendamento {#schedule}
+
+Para manter o inventário atualizado sem premir **Sync**, edite a origem, ative **Sync on a schedule** e defina **Interval** em minutos.
+
+- A sincronização seguinte começa no espaço de um minuto depois de o intervalo ter passado desde o fim da anterior. Uma sincronização manual reinicia o intervalo.
+- Uma sincronização falhada não altera nada e é repetida após o intervalo.
+- Uma sincronização agendada que alterou o inventário é registada no registo de auditoria com o sistema como ator.
+- Para pausar o agendamento, desative a caixa. O intervalo é mantido.
+
 ## Hosts e grupos importados {#imported}
 
 Abaixo do nome de um host ou grupo importado você vê o nome da sua fonte. Os manuais não têm legenda, e você pode filtrar as listas por **Source**.

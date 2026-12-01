@@ -28,6 +28,15 @@ La carte de la source affiche **Syncing…**, puis **Success** ou **Failed**. Ap
 - Il ne touche jamais aux hôtes et groupes manuels ni à ceux des autres sources. Si le fichier contient un nom qu’un hôte ou un groupe manuel porte déjà, la source le reprend et ses variables viennent du fichier. Un nom qui appartient à une autre source est ignoré.
 - Les variables du groupe `all` apparaissent dans l’onglet **Variables**, dans un bloc en lecture seule portant le nom de la source. Si seules ces variables ont changé, la carte affiche **variables changed**.
 
+## Synchroniser selon une planification {#schedule}
+
+Pour garder l'inventaire à jour sans cliquer sur **Sync**, modifiez la source, activez **Sync on a schedule** et définissez **Interval** en minutes.
+
+- La synchronisation suivante démarre dans la minute qui suit l'écoulement de l'intervalle depuis la fin de la précédente. Une synchronisation manuelle relance l'intervalle.
+- Une synchronisation échouée ne change rien et est retentée après l'intervalle.
+- Une synchronisation planifiée qui a modifié l'inventaire est inscrite dans le journal d'audit avec le système comme acteur.
+- Pour suspendre la planification, décochez la case. L'intervalle est conservé.
+
 ## Hôtes et groupes importés {#imported}
 
 Sous le nom d’un hôte ou d’un groupe importé, vous voyez le nom de sa source. Les éléments manuels n’ont pas de légende, et vous pouvez filtrer les listes par **Source**.

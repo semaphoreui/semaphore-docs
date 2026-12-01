@@ -28,6 +28,15 @@ Kartica izvora prikazuje **Syncing…**, zatim **Success** ili **Failed**. Posle
 - Nikada ne dira ručne hostove i grupe niti hostove i grupe drugih izvora. Ako fajl sadrži ime koje već ima ručni host ili grupa, izvor ga preuzima i njegove promenljive dolaze iz fajla. Ime koje poseduje drugi izvor se preskače.
 - Promenljive grupe `all` prikazane su na kartici **Variables**, u bloku samo za čitanje sa imenom izvora. Ako su se promenile samo te promenljive, kartica prikazuje **variables changed**.
 
+## Sinhronizacija po rasporedu {#schedule}
+
+Da inventar ostane usklađen bez klika na **Sync**, izmenite izvor, uključite **Sync on a schedule** i podesite **Interval** u minutima.
+
+- Sledeća sinhronizacija počinje u roku od jednog minuta pošto od kraja prethodne prođe interval. Ručna sinhronizacija pokreće interval ispočetka.
+- Neuspela sinhronizacija ništa ne menja i ponavlja se posle intervala.
+- Sinhronizacija po rasporedu koja je promenila inventar upisuje se u dnevnik revizije sa sistemom kao akterom.
+- Da pauzirate raspored, isključite polje za potvrdu. Interval se čuva.
+
 ## Uvezeni hostovi i grupe {#imported}
 
 Ispod imena uvezenog hosta ili grupe vidite ime njihovog izvora. Ručni nemaju oznaku, a liste možete filtrirati po **Source**.
