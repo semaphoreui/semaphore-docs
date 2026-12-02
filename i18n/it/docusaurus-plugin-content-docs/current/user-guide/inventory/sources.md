@@ -28,6 +28,15 @@ La scheda della sorgente mostra **Syncing…**, poi **Success** o **Failed**. Do
 - Non tocca mai gli host e i gruppi manuali né quelli di altre sorgenti. Se il file contiene un nome che un host o un gruppo manuale ha già, la sorgente lo prende in carico e le sue variabili arrivano dal file. Un nome posseduto da un’altra sorgente viene saltato.
 - Le variabili del gruppo `all` compaiono nella scheda **Variables**, in un blocco di sola lettura con il nome della sorgente. Se sono cambiate solo queste variabili, la scheda mostra **variables changed**.
 
+## Sincronizzare secondo una pianificazione {#schedule}
+
+Per tenere l'inventario aggiornato senza premere **Sync**, modifica la sorgente, attiva **Sync on a schedule** e imposta **Interval** in minuti.
+
+- La sincronizzazione successiva parte entro un minuto da quando è trascorso l'intervallo dalla fine della precedente. Una sincronizzazione manuale fa ripartire l'intervallo.
+- Una sincronizzazione fallita non cambia nulla e viene ripetuta dopo l'intervallo.
+- Una sincronizzazione pianificata che ha modificato l'inventario viene scritta nel registro di audit con il sistema come attore.
+- Per sospendere la pianificazione, disattiva la casella. L'intervallo viene conservato.
+
 ## Host e gruppi importati {#imported}
 
 Sotto il nome di un host o di un gruppo importato vedi il nome della sua sorgente. Quelli manuali non hanno didascalia e puoi filtrare gli elenchi per **Source**.
