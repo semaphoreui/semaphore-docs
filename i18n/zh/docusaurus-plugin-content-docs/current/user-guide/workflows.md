@@ -19,13 +19,13 @@ sidebar_custom_props:
 
 一个工作流由以下部分组成：
 
-- **节点（Nodes）**——图中的步骤（运行模板、等待审批、延迟暂停，或用备注进行
+- **节点（Nodes）**——图中的步骤（运行模板、等待审批、延迟暂停、同步清单，或用备注进行
   标注）。
 - **边（Edges）**——节点之间的连接，每条边都带有一个**条件**，用于控制下游节点
   何时启动。
 
 启动工作流时，Semaphore 会创建一个**工作流运行（workflow run）**。服务器驱动
-整个推进过程：当任务（Task）完成、审批被处理或延迟到期时，下游节点会根据边的
+整个推进过程：当任务（Task）完成、审批被处理、延迟到期或清单完成同步时，下游节点会根据边的
 条件被启动。
 
 ## 创建工作流 {#creating-a-workflow}
@@ -51,6 +51,7 @@ sidebar_custom_props:
 | **Task** | 运行一个任务模板。你可以通过**任务参数（task params）**为每个节点覆盖模板参数（清单、环境、Ansible limit、额外的 CLI 参数）。 |
 | **Approval** | 暂停运行，直到有权限的用户批准或拒绝。可选设置超时时间（秒）和审批消息。 |
 | **Delay** | 等待配置的秒数后再继续执行下游节点。适用于冷却期、维护窗口或拉开依赖步骤之间的间隔。 |
+| **Sync inventory** | 同步托管清单的每个源，并在所有源都同步完成后继续。请将它放在必须基于最新主机运行的任务之前。 |
 | **Note** | 画布上的自由格式标注。Note 节点不会执行，也不通过边连接——仅用于文档说明。 |
 
 ### 汇聚 {#convergence}
@@ -68,6 +69,18 @@ sidebar_custom_props:
 
 如果在延迟进行期间工作流运行被**停止**，则延迟被取消，运行以 **stopped**
 状态结束。
+
+### 清单同步节点 {#sync-inventory-nodes}
+
+清单同步节点可以确保任务在最新的主机上运行。在节点中选择一个[托管清单](/user-guide/inventory#managed-inventory)，并用 **On success** 边将该节点连接到任务。清单的每个[源](/user-guide/inventory/sources)都同步完成后，任务才会启动。
+
+如果某个源失败，节点会失败，并显示该源及其错误。连接一条 **On failure** 边可对此作出处理。
+
+仅重新运行失败的节点时，如果该节点之前已成功，则不会再次同步清单。要再次同步，请重新运行所有节点。
+
+:::warning
+逐台升级集群中的服务器时，请在所有服务器都运行新版本之后，再添加清单同步节点。旧版本的服务器无法继续已到达此类节点的运行。
+:::
 
 ### 审批节点 {#approval-nodes}
 
@@ -91,7 +104,7 @@ sidebar_custom_props:
 
 - **Run workflow**——从 Workflows 列表启动一次新的运行。
 - **运行视图**——全屏图，每个节点都显示实时状态（running、success、failed、
-  approval、延迟倒计时）。
+  approval、延迟倒计时、同步中）。
 - **Stop**——当运行处于 `running` 或 `approval` 状态时，拥有
   `run_project_tasks` 权限的用户可以停止它。所有活动任务会被停止，待处理的
   审批会被拒绝，运行被标记为 **stopped**。
@@ -167,7 +180,7 @@ EOF
 变量只接受其自身的选项，`string` 或 `text` 变量接受任何值（对象或列表会以紧凑的 JSON
 形式传入）。不符合类型的值会被忽略，原因会写入任务日志，并改用回退值。
 
-**审批节点和延迟节点**会透传输出：`task → approval → task` 仍然可以传递数据，并采用
+**审批节点、延迟节点和清单同步节点**会透传输出：`task → approval → task` 仍然可以传递数据，并采用
 最后一条连接的模式。
 
 **多条连接指向同一节点。** 每条源节点已成功的连接都会提供值。当其中两条连接填充同一个
@@ -226,6 +239,6 @@ EOF
 工作流模板和运行可通过
 `/api/project/{project_id}/workflows` 访问。请参阅
 [API 文档](/reference/api)了解请求和响应结构，包括
-`delay` 节点字段（`delay_seconds`）、边上的 `input_mode` 和 `input_mappings`、
+`delay` 节点字段（`delay_seconds`）、`inventory_sync` 节点字段（`inventory_id`）、边上的 `input_mode` 和 `input_mappings`、
 运行详情（`GET …/runs/{run_id}`）中每个任务的 `artifacts` 文档，以及停止端点
 （`POST …/runs/{run_id}/stop`）。

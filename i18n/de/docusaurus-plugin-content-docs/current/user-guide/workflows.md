@@ -21,13 +21,13 @@ wenn Ihr Abonnement sie umfasst.
 Ein Workflow besteht aus:
 
 - **Nodes** — Schritte im Graphen (ein Task Template ausführen, auf eine Freigabe warten,
-  für eine Verzögerung pausieren oder mit einer Notiz versehen).
+  für eine Verzögerung pausieren, ein Inventory synchronisieren oder mit einer Notiz versehen).
 - **Edges** — Verbindungen zwischen Nodes, jede mit einer **Bedingung** versehen, die
   festlegt, wann der nachfolgende Node startet.
 
 Wenn Sie einen Workflow starten, erstellt Semaphore einen **Workflow-Durchlauf**. Der Server
-steuert den Fortschritt: sobald Tasks abgeschlossen sind, Freigaben erteilt wurden oder
-Verzögerungen ablaufen, werden die nachfolgenden Nodes entsprechend den Bedingungen der Edges gestartet.
+steuert den Fortschritt: sobald Tasks abgeschlossen sind, Freigaben erteilt wurden,
+Verzögerungen ablaufen oder Inventories synchronisiert sind, werden die nachfolgenden Nodes entsprechend den Bedingungen der Edges gestartet.
 
 ## Einen Workflow erstellen {#creating-a-workflow}
 
@@ -53,6 +53,7 @@ vollständige Konfiguration auf jedem ausführbaren Node.
 | **Task** | Führt ein Task Template aus. Sie können die Parameter des Task Template (Inventory, Environment, Ansible-Limit, zusätzliche CLI-Argumente) pro Node über **task params** überschreiben. |
 | **Approval** | Hält den Durchlauf an, bis ein Benutzer mit entsprechender Berechtigung freigibt oder ablehnt. Optional können Sie ein Timeout (in Sekunden) und eine Freigabemeldung festlegen. |
 | **Delay** | Wartet eine konfigurierte Anzahl von Sekunden, bevor es mit den nachfolgenden Nodes weitergeht. Nützlich für Abkühlphasen, Wartungsfenster oder um abhängige Schritte zeitlich zu entzerren. |
+| **Sync inventory** | Synchronisiert jede Quelle eines Managed Inventory und fährt fort, sobald alle synchronisiert sind. Setzen Sie ihn vor einen Task, der auf aktuellen Hosts laufen muss. |
 | **Note** | Freie Anmerkung auf der Arbeitsfläche. Note-Nodes werden nicht ausgeführt und nicht über Edges verbunden — sie dienen ausschließlich der Dokumentation. |
 
 ### Zusammenführung {#convergence}
@@ -72,6 +73,26 @@ Sekunde). Während des Wartens:
 
 Wird der Workflow-Durchlauf während einer aktiven Verzögerung **gestoppt**, wird die
 Verzögerung abgebrochen und der Durchlauf endet im Status **stopped**.
+
+### Sync-inventory-Nodes {#sync-inventory-nodes}
+
+Ein Sync-inventory-Node sorgt dafür, dass ein Task auf aktuellen Hosts läuft. Wählen Sie im
+Node ein [Managed Inventory](/user-guide/inventory#managed-inventory) aus und verbinden Sie
+den Node über eine **On success**-Edge mit dem Task. Der Task startet, nachdem jede
+[Quelle](/user-guide/inventory/sources) des Inventory synchronisiert wurde.
+
+Schlägt eine Quelle fehl, schlägt der Node fehl und zeigt die Quelle und ihren Fehler.
+Verbinden Sie eine **On failure**-Edge, um darauf zu reagieren.
+
+Werden nur die fehlgeschlagenen Nodes erneut ausgeführt, wird das Inventory nicht erneut
+synchronisiert, wenn der Node zuvor erfolgreich war. Führen Sie alle Nodes erneut aus, um es
+erneut zu synchronisieren.
+
+:::warning
+Wenn Sie einen Cluster Server für Server aktualisieren, fügen Sie Sync-inventory-Nodes erst
+dann hinzu, wenn auf jedem Server die neue Version läuft. Ein Server mit einer älteren
+Version kann einen Durchlauf, der einen solchen Node erreicht hat, nicht fortsetzen.
+:::
 
 ### Approval-Nodes {#approval-nodes}
 
@@ -97,7 +118,7 @@ Verwenden Sie **Always**, wenn der nächste Schritt unabhängig vom Ergebnis lau
 
 - **Run workflow** — startet einen neuen Durchlauf aus der Liste der Workflows.
 - **Durchlaufansicht** — Vollbildgraph mit Live-Status auf jedem Node (running, success,
-  failed, approval, Countdown der Verzögerung).
+  failed, approval, Countdown der Verzögerung, Synchronisierung).
 - **Stop** — solange ein Durchlauf `running` oder `approval` ist, können Benutzer mit
   `run_project_tasks` ihn stoppen. Alle aktiven Tasks werden gestoppt, ausstehende
   Freigaben werden abgelehnt und der Durchlauf wird als **stopped** markiert.
@@ -186,7 +207,7 @@ String aus Ziffern an, eine `enum`- oder `select`-Variable nur ihre eigenen Opti
 `string`- oder `text`-Variable alles (ein Objekt oder eine Liste kommt als kompaktes JSON an).
 Ein Wert, der nicht passt, wird ignoriert, mit dem Grund im Task-Log, und der Fallback greift.
 
-**Approval- und Delay-Nodes** reichen Outputs durch: `task → approval → task` liefert weiterhin
+**Approval-, Delay- und Sync-inventory-Nodes** reichen Outputs durch: `task → approval → task` liefert weiterhin
 Daten, und es gilt der Modus der letzten Verbindung.
 
 **Mehrere Verbindungen zu einem Node.** Jede Verbindung, deren Quelle erfolgreich war, trägt bei.
@@ -251,6 +272,6 @@ Diese Variablen werden für alle Anwendungen gesetzt, einschließlich Ansible un
 Workflow-Templates und -Durchläufe sind unter
 `/api/project/{project_id}/workflows` verfügbar. Die Schemas für Anfragen und Antworten
 finden Sie in der [API-Dokumentation](/reference/api), einschließlich der Felder von
-`delay`-Nodes (`delay_seconds`), `input_mode` und `input_mappings` an Edges, des
+`delay`-Nodes (`delay_seconds`), der Felder von `inventory_sync`-Nodes (`inventory_id`), `input_mode` und `input_mappings` an Edges, des
 `artifacts`-Dokuments jedes Tasks in den Details des Durchlaufs (`GET …/runs/{run_id}`) und des
 Stop-Endpunkts (`POST …/runs/{run_id}/stop`).
