@@ -21,12 +21,12 @@ cuando su suscripción los incluye.
 Un flujo de trabajo consta de:
 
 - **Nodos**: pasos del grafo (ejecutar una plantilla, esperar una aprobación, hacer una pausa de
-  un retardo o anotar con una nota).
+  un retardo, sincronizar un inventario o anotar con una nota).
 - **Aristas**: conexiones entre nodos, cada una etiquetada con una **condición** que
   controla cuándo se inicia el nodo descendente.
 
 Al iniciar un flujo de trabajo, Semaphore crea una **ejecución de flujo de trabajo**. El servidor
-dirige la progresión: a medida que las tareas terminan, las aprobaciones se resuelven o los retardos expiran,
+dirige la progresión: a medida que las tareas terminan, las aprobaciones se resuelven, los retardos expiran o los inventarios se sincronizan,
 los nodos descendentes se lanzan según las condiciones de las aristas.
 
 ## Crear un flujo de trabajo {#creating-a-workflow}
@@ -53,6 +53,7 @@ configuración completa en cada nodo ejecutable.
 | **Tarea** | Ejecuta una plantilla de tarea. Puede sobrescribir los parámetros de la plantilla (inventory, entorno, limit de Ansible, argumentos CLI adicionales) por nodo mediante los **parámetros de tarea**. |
 | **Aprobación** | Pausa la ejecución hasta que un usuario con permiso la aprueba o la rechaza. Opcionalmente, defina un tiempo de espera (segundos) y un mensaje de aprobación. |
 | **Retardo** | Espera el número de segundos configurado antes de continuar con los nodos descendentes. Útil para periodos de enfriamiento, ventanas de mantenimiento o para espaciar pasos dependientes. |
+| **Sincronizar inventario** | Sincroniza todas las fuentes de un inventario gestionado y continúa cuando todas se han sincronizado. Colóquelo antes de una tarea que deba ejecutarse sobre hosts actualizados. |
 | **Nota** | Anotación de formato libre en el lienzo. Los nodos de nota no se ejecutan ni se conectan mediante aristas: sirven únicamente como documentación. |
 
 ### Convergencia {#convergence}
@@ -71,6 +72,27 @@ segundo). Mientras espera:
 
 Si la ejecución del flujo de trabajo se **detiene** mientras un retardo está activo, el retardo se
 cancela y la ejecución finaliza en estado **stopped**.
+
+### Nodos de sincronización de inventario {#sync-inventory-nodes}
+
+Un nodo de sincronización de inventario garantiza que una tarea se ejecute sobre hosts
+actualizados. Elija un [inventario gestionado](/user-guide/inventory#managed-inventory)
+en el nodo y conecte el nodo a la tarea con una arista **On success**. La tarea se inicia
+después de que todas las [fuentes](/user-guide/inventory/sources) del inventario se hayan
+sincronizado.
+
+Si una fuente falla, el nodo falla y muestra la fuente y su error. Conecte una arista
+**On failure** para reaccionar.
+
+Al volver a ejecutar solo los nodos fallidos, el inventario no se sincroniza de nuevo si el
+nodo ya terminó correctamente antes. Vuelva a ejecutar todos los nodos para sincronizarlo de
+nuevo.
+
+:::warning
+Al actualizar un clúster servidor por servidor, añada nodos de sincronización de inventario
+solo cuando todos los servidores ejecuten la nueva versión. Un servidor con una versión
+anterior no puede continuar una ejecución que ha llegado a un nodo de este tipo.
+:::
 
 ### Nodos de aprobación {#approval-nodes}
 
@@ -95,7 +117,7 @@ Use ramas **On failure** para acciones de compensación o notificaciones. Use
 
 - **Ejecutar flujo de trabajo**: inicia una nueva ejecución desde la lista de Flujos de trabajo.
 - **Vista de la ejecución**: grafo a pantalla completa con el estado en directo de cada nodo (running, success,
-  failed, approval, cuenta atrás del retardo).
+  failed, approval, cuenta atrás del retardo, sincronización).
 - **Detener**: mientras una ejecución está en `running` o `approval`, los usuarios con
   `run_project_tasks` pueden detenerla. Se detienen todas las tareas activas, las aprobaciones
   pendientes se rechazan y la ejecución se marca como **stopped**.
@@ -182,7 +204,7 @@ de dígitos, una variable `enum` o `select` solo acepta sus propias opciones y u
 o `text` acepta cualquier cosa (un objeto o una lista llega como JSON compacto). Un valor que no
 encaja se ignora, con el motivo en el registro de la tarea, y se aplica el valor de reserva.
 
-**Los nodos de aprobación y de retardo** dejan pasar las salidas: `task → approval → task` sigue
+**Los nodos de aprobación, de retardo y de sincronización de inventario** dejan pasar las salidas: `task → approval → task` sigue
 entregando datos, y se aplica el modo de la última conexión.
 
 **Varias conexiones hacia un mismo nodo.** Contribuye cada conexión cuyo origen terminó
@@ -247,6 +269,6 @@ Estas variables se establecen para todas las aplicaciones, incluidas Ansible y T
 Las plantillas y ejecuciones de flujos de trabajo están disponibles en
 `/api/project/{project_id}/workflows`. Consulte la
 [documentación de la API](/reference/api) para ver los esquemas de petición y respuesta, incluidos
-los campos del nodo `delay` (`delay_seconds`), `input_mode` e `input_mappings` en las aristas,
+los campos del nodo `delay` (`delay_seconds`), los campos del nodo `inventory_sync` (`inventory_id`), `input_mode` e `input_mappings` en las aristas,
 el documento `artifacts` de cada tarea en los detalles de la ejecución (`GET …/runs/{run_id}`) y el
 endpoint de detención (`POST …/runs/{run_id}/stop`).

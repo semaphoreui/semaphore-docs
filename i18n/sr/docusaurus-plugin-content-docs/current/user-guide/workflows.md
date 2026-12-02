@@ -21,13 +21,13 @@ samo kada je vaša pretplata obuhvata.
 Tok rada se sastoji od:
 
 - **Čvorova** — koraka u grafu (pokretanje šablona, čekanje na odobrenje, pauza radi
-  odlaganja ili beleška kao napomena).
+  odlaganja, sinhronizacija inventara ili beleška kao napomena).
 - **Ivica** — veza između čvorova, pri čemu je svaka označena **uslovom** koji određuje
   kada nizvodni čvor počinje.
 
 Kada pokrenete tok rada, Semaphore kreira **izvršavanje toka rada** (workflow run). Server
-upravlja napredovanjem: kako se zadaci završavaju, odobrenja razrešavaju ili odlaganja
-isteknu, nizvodni čvorovi se pokreću u skladu sa uslovima ivica.
+upravlja napredovanjem: kako se zadaci završavaju, odobrenja razrešavaju, odlaganja
+isteknu ili se inventari sinhronizuju, nizvodni čvorovi se pokreću u skladu sa uslovima ivica.
 
 ## Kreiranje toka rada {#creating-a-workflow}
 
@@ -53,6 +53,7 @@ konfiguraciju na svakom izvršnom čvoru.
 | **Task** | Pokreće šablon zadatka. Parametre šablona (inventar, okruženje, Ansible limit, dodatne argumente komandne linije) možete zameniti po čvoru pomoću **task params**. |
 | **Approval** | Pauzira izvršavanje dok korisnik sa odgovarajućom dozvolom ne odobri ili odbije. Opciono postavite vremensko ograničenje (u sekundama) i poruku odobrenja. |
 | **Delay** | Čeka podešeni broj sekundi pre nastavka ka nizvodnim čvorovima. Korisno za periode mirovanja, prozore održavanja ili razmak između zavisnih koraka. |
+| **Sync inventory** | Sinhronizuje svaki izvor upravljanog inventara i nastavlja kada se svi sinhronizuju. Postavite ga pre zadatka koji mora da se izvrši na ažurnim hostovima. |
 | **Note** | Slobodna napomena na platnu. Čvorovi tipa Note se ne izvršavaju i ne povezuju se ivicama — služe isključivo za dokumentovanje. |
 
 ### Konvergencija {#convergence}
@@ -72,6 +73,25 @@ Tokom čekanja:
 
 Ako je izvršavanje toka rada **zaustavljeno** dok je odlaganje aktivno, odlaganje se
 otkazuje i izvršavanje se završava u statusu **stopped**.
+
+### Čvorovi sinhronizacije inventara {#sync-inventory-nodes}
+
+Čvor sinhronizacije inventara obezbeđuje da se zadatak izvrši na ažurnim hostovima. U čvoru
+izaberite [upravljani inventar](/user-guide/inventory#managed-inventory) i povežite čvor sa
+zadatkom ivicom **On success**. Zadatak počinje pošto se sinhronizuje svaki
+[izvor](/user-guide/inventory/sources) inventara.
+
+Ako izvor ne uspe, čvor ne uspeva i prikazuje izvor i njegovu grešku. Povežite ivicu
+**On failure** da reagujete na to.
+
+Ponovno pokretanje samo neuspelih čvorova ne sinhronizuje inventar ponovo ako je čvor
+ranije uspeo. Ponovo pokrenite sve čvorove da ga opet sinhronizujete.
+
+:::warning
+Kada klaster nadograđujete server po server, čvorove sinhronizacije inventara dodajte tek
+kada svaki server radi na novoj verziji. Server sa starijom verzijom ne može da nastavi
+izvršavanje koje je stiglo do takvog čvora.
+:::
 
 ### Čvorovi odobrenja {#approval-nodes}
 
@@ -96,7 +116,7 @@ Koristite grane **On failure** za kompenzacione radnje ili obaveštenja. Koristi
 
 - **Run workflow** — pokreće novo izvršavanje sa liste Workflows.
 - **Prikaz izvršavanja** — graf preko celog ekrana sa statusom uživo na svakom čvoru
-  (running, success, failed, approval, odbrojavanje odlaganja).
+  (running, success, failed, approval, odbrojavanje odlaganja, sinhronizacija).
 - **Stop** — dok je izvršavanje u stanju `running` ili `approval`, korisnici sa dozvolom
   `run_project_tasks` mogu da ga zaustave. Svi aktivni zadaci se zaustavljaju, odobrenja na
   čekanju se odbijaju, a izvršavanje se označava kao **stopped**.
@@ -182,7 +202,7 @@ cifara, promenljiva `enum` ili `select` prima samo sopstvene opcije, a promenlji
 ili `text` prima bilo šta (objekat ili lista stižu kao kompaktan JSON). Vrednost koja ne
 odgovara tipu se zanemaruje, uz razlog u logu zadatka, i primenjuje se rezervna vrednost.
 
-**Čvorovi odobrenja i odlaganja** propuštaju izlaze: `task → approval → task` i dalje
+**Čvorovi odobrenja, odlaganja i sinhronizacije inventara** propuštaju izlaze: `task → approval → task` i dalje
 isporučuje podatke, a primenjuje se režim poslednje veze.
 
 **Više veza ka jednom čvoru.** Doprinosi svaka veza čiji se izvor uspešno završio. Kada
@@ -248,6 +268,6 @@ Ove promenljive se postavljaju za sve aplikacije, uključujući Ansible i Terraf
 Šabloni tokova rada i izvršavanja dostupni su na putanji
 `/api/project/{project_id}/workflows`. Pogledajte
 [dokumentaciju API-ja](/reference/api) za šeme zahteva i odgovora, uključujući polja
-čvora `delay` (`delay_seconds`), `input_mode` i `input_mappings` na ivicama, dokument
+čvora `delay` (`delay_seconds`), polja čvora `inventory_sync` (`inventory_id`), `input_mode` i `input_mappings` na ivicama, dokument
 `artifacts` svakog zadatka u detaljima izvršavanja (`GET …/runs/{run_id}`) i krajnju
 tačku za zaustavljanje (`POST …/runs/{run_id}/stop`).

@@ -37,6 +37,10 @@ Para manter o inventário atualizado sem premir **Sync**, edite a origem, ative 
 - Uma sincronização agendada que alterou o inventário é registada no registo de auditoria com o sistema como ator.
 - Para pausar o agendamento, desative a caixa. O intervalo é mantido.
 
+## Sincronizar antes de uma tarefa {#sync-before-a-task}
+
+Para garantir que uma tarefa seja executada em hosts atualizados, inicie-a a partir de um [workflow](/user-guide/workflows#sync-inventory-nodes) com um nó **Sync inventory** antes da tarefa. A tarefa só começa depois de todas as fontes do inventário terem sido sincronizadas, e não começa se uma fonte falhar.
+
 ## Hosts e grupos importados {#imported}
 
 Abaixo do nome de um host ou grupo importado você vê o nome da sua fonte. Os manuais não têm legenda, e você pode filtrar as listas por **Source**.

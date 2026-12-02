@@ -21,12 +21,12 @@ quando il proprio abbonamento la include.
 Un Workflow è composto da:
 
 - **Nodi** — i passaggi del grafo (esecuzione di un Task Template, attesa di un'approvazione, pausa per un
-  ritardo oppure annotazione con una nota).
+  ritardo, sincronizzazione di un Inventory oppure annotazione con una nota).
 - **Archi** — le connessioni tra i nodi, ciascuna etichettata con una **condizione** che
   determina quando il nodo successivo viene avviato.
 
 Quando si avvia un Workflow, Semaphore crea un'**esecuzione del Workflow**. Il server
-governa l'avanzamento: al completamento dei Task, alla risoluzione delle approvazioni o allo scadere dei ritardi,
+governa l'avanzamento: al completamento dei Task, alla risoluzione delle approvazioni, allo scadere dei ritardi o alla sincronizzazione degli Inventory,
 i nodi successivi vengono avviati in base alle condizioni degli archi.
 
 ## Creazione di un Workflow {#creating-a-workflow}
@@ -53,6 +53,7 @@ completa su ogni nodo eseguibile.
 | **Task** | Esegue un Task Template. È possibile sovrascrivere i parametri del Task Template (Inventory, ambiente, limit di Ansible, argomenti CLI aggiuntivi) per singolo nodo tramite i **task params**. |
 | **Approval** | Mette in pausa l'esecuzione fino a quando un utente con i permessi necessari approva o rifiuta. Facoltativamente è possibile impostare un timeout (in secondi) e un messaggio di approvazione. |
 | **Delay** | Attende il numero di secondi configurato prima di proseguire verso i nodi successivi. Utile per periodi di attesa, finestre di manutenzione o per distanziare passaggi dipendenti. |
+| **Sync inventory** | Sincronizza ogni sorgente di un Inventory gestito e prosegue quando tutte sono sincronizzate. Va collocato prima di un Task che deve essere eseguito su host aggiornati. |
 | **Note** | Annotazione libera sull'area di lavoro. I nodi Note non vengono eseguiti e non sono collegati da archi: servono solo a scopo documentativo. |
 
 ### Convergenza {#convergence}
@@ -71,6 +72,26 @@ secondo). Durante l'attesa:
 
 Se l'esecuzione del Workflow viene **interrotta** mentre un ritardo è attivo, il ritardo viene
 annullato e l'esecuzione termina nello stato **stopped**.
+
+### Nodi Sync inventory {#sync-inventory-nodes}
+
+Un nodo Sync inventory fa sì che un Task venga eseguito su host aggiornati.
+Scegliere un [Inventory gestito](/user-guide/inventory#managed-inventory) nel nodo e
+collegare il nodo al Task con un arco **On success**. Il Task viene avviato dopo che ogni
+[sorgente](/user-guide/inventory/sources) dell'Inventory è stata sincronizzata.
+
+Se una sorgente fallisce, il nodo fallisce e mostra la sorgente e il relativo errore.
+Collegare un arco **On failure** per reagire.
+
+Una nuova esecuzione dei soli nodi falliti non sincronizza di nuovo l'Inventory se il nodo
+è già terminato con successo in precedenza. Eseguire di nuovo tutti i nodi per
+sincronizzarlo di nuovo.
+
+:::warning
+Quando si aggiorna un cluster un server alla volta, aggiungere nodi Sync inventory solo
+dopo che ogni server esegue la nuova versione. Un server con una versione precedente non
+può proseguire un'esecuzione che ha raggiunto un nodo di questo tipo.
+:::
 
 ### Nodi Approval {#approval-nodes}
 
@@ -95,7 +116,7 @@ Utilizzare le diramazioni **On failure** per azioni compensative o notifiche. Ut
 
 - **Run workflow** — avvia una nuova esecuzione dall'elenco dei Workflow.
 - **Vista dell'esecuzione** — grafo a schermo intero con lo stato in tempo reale di ogni nodo (in esecuzione, successo,
-  fallito, approvazione, conto alla rovescia del ritardo).
+  fallito, approvazione, conto alla rovescia del ritardo, sincronizzazione).
 - **Stop** — mentre un'esecuzione è in stato `running` o `approval`, gli utenti con
   `run_project_tasks` possono interromperla. Tutti i Task attivi vengono interrotti, le approvazioni
   in attesa vengono rifiutate e l'esecuzione viene contrassegnata come **stopped**.
@@ -178,7 +199,7 @@ di cifre, una variabile `enum` o `select` accetta solo le proprie opzioni, una v
 accetta qualsiasi valore (un oggetto o una lista arriva come JSON compatto). Un valore non compatibile
 viene ignorato, con il motivo nel log del Task, e si applica il valore di ripiego.
 
-**I nodi Approval e Delay** lasciano passare gli output: `task → approval → task` fornisce comunque i
+**I nodi Approval, Delay e Sync inventory** lasciano passare gli output: `task → approval → task` fornisce comunque i
 dati, e si applica la modalità dell'ultima connessione.
 
 **Più connessioni verso lo stesso nodo.** Contribuisce ogni connessione la cui origine è terminata con
@@ -243,6 +264,6 @@ Queste variabili vengono impostate per tutte le applicazioni, incluse Ansible e 
 I template e le esecuzioni dei Workflow sono disponibili in
 `/api/project/{project_id}/workflows`. Vedere la
 [documentazione API](/reference/api) per gli schemi di richiesta e risposta, inclusi
-i campi dei nodi `delay` (`delay_seconds`), `input_mode` e `input_mappings` sugli archi, il
+i campi dei nodi `delay` (`delay_seconds`), i campi dei nodi `inventory_sync` (`inventory_id`), `input_mode` e `input_mappings` sugli archi, il
 documento `artifacts` di ogni Task nei dettagli dell'esecuzione (`GET …/runs/{run_id}`) e l'endpoint
 di interruzione (`POST …/runs/{run_id}/stop`).

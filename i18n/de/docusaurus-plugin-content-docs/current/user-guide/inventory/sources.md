@@ -37,6 +37,10 @@ Damit das Inventory ohne Klick auf **Sync** aktuell bleibt, bearbeiten Sie die Q
 - Eine geplante Synchronisierung, die das Inventory geändert hat, wird im Audit-Log mit dem System als Akteur vermerkt.
 - Um den Zeitplan anzuhalten, schalten Sie das Kontrollkästchen aus. Das Intervall bleibt erhalten.
 
+## Vor einem Task synchronisieren {#sync-before-a-task}
+
+Damit ein Task sicher auf aktuellen Hosts läuft, starten Sie ihn aus einem [Workflow](/user-guide/workflows#sync-inventory-nodes) mit einem **Sync inventory**-Node vor dem Task. Der Task startet erst, nachdem jede Quelle des Inventory synchronisiert wurde, und startet nicht, wenn eine Quelle fehlschlägt.
+
 ## Importierte Hosts und Gruppen {#imported}
 
 Unter dem Namen eines importierten Hosts oder einer importierten Gruppe sehen Sie den Namen ihrer Quelle. Manuelle haben keine Beschriftung, und Sie können die Listen nach **Source** filtern.
