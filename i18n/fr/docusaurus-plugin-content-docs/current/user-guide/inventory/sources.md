@@ -37,6 +37,10 @@ Pour garder l'inventaire à jour sans cliquer sur **Sync**, modifiez la source, 
 - Une synchronisation planifiée qui a modifié l'inventaire est inscrite dans le journal d'audit avec le système comme acteur.
 - Pour suspendre la planification, décochez la case. L'intervalle est conservé.
 
+## Synchroniser avant une tâche {#sync-before-a-task}
+
+Pour qu'une tâche s'exécute sur des hôtes à jour, lancez-la depuis un [workflow](/user-guide/workflows#sync-inventory-nodes) avec un nœud **Sync inventory** placé avant la tâche. La tâche ne démarre qu'une fois toutes les sources de l'inventaire synchronisées, et ne démarre pas si une source échoue.
+
 ## Hôtes et groupes importés {#imported}
 
 Sous le nom d’un hôte ou d’un groupe importé, vous voyez le nom de sa source. Les éléments manuels n’ont pas de légende, et vous pouvez filtrer les listes par **Source**.
