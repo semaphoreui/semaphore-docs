@@ -87,12 +87,6 @@ Una nuova esecuzione dei soli nodi falliti non sincronizza di nuovo l'Inventory 
 è già terminato con successo in precedenza. Eseguire di nuovo tutti i nodi per
 sincronizzarlo di nuovo.
 
-:::warning
-Quando si aggiorna un cluster un server alla volta, aggiungere nodi Sync inventory solo
-dopo che ogni server esegue la nuova versione. Un server con una versione precedente non
-può proseguire un'esecuzione che ha raggiunto un nodo di questo tipo.
-:::
-
 ### Nodi Approval {#approval-nodes}
 
 Quando l'esecuzione raggiunge un nodo di approvazione, lo stato passa a **approval** fino a quando

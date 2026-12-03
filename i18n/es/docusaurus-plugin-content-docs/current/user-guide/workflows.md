@@ -88,12 +88,6 @@ Al volver a ejecutar solo los nodos fallidos, el inventario no se sincroniza de 
 nodo ya terminó correctamente antes. Vuelva a ejecutar todos los nodos para sincronizarlo de
 nuevo.
 
-:::warning
-Al actualizar un clúster servidor por servidor, añada nodos de sincronización de inventario
-solo cuando todos los servidores ejecuten la nueva versión. Un servidor con una versión
-anterior no puede continuar una ejecución que ha llegado a un nodo de este tipo.
-:::
-
 ### Nodos de aprobación {#approval-nodes}
 
 Cuando la ejecución llega a un nodo de aprobación, el estado cambia a **approval** hasta que

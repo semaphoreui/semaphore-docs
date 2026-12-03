@@ -89,13 +89,6 @@ Si une source échoue, le nœud échoue et affiche la source et son erreur. Reli
 Relancer uniquement les nœuds en échec ne synchronise pas de nouveau l'inventaire si le
 nœud a déjà réussi auparavant. Relancez tous les nœuds pour le synchroniser de nouveau.
 
-:::warning
-Lorsque vous mettez à niveau un cluster serveur par serveur, n'ajoutez des nœuds de
-synchronisation d'inventaire qu'une fois la nouvelle version en service sur chaque serveur.
-Un serveur d'une version antérieure ne peut pas poursuivre une exécution qui a atteint un
-tel nœud.
-:::
-
 ### Nœuds d'approbation {#approval-nodes}
 
 Lorsque l'exécution atteint un nœud d'approbation, le statut passe à **approval**

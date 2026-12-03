@@ -87,12 +87,6 @@ Se uma fonte falhar, o nó falha e mostra a fonte e o erro dela. Conecte uma are
 Uma nova execução apenas dos nós que falharam não sincroniza o inventário novamente se o
 nó já teve sucesso antes. Execute novamente todos os nós para sincronizá-lo de novo.
 
-:::warning
-Ao atualizar um cluster um servidor por vez, adicione nós de sincronização de inventário
-somente depois que todos os servidores estiverem na nova versão. Um servidor com uma versão
-anterior não consegue continuar uma execução que chegou a um nó desse tipo.
-:::
-
 ### Nós de aprovação {#approval-nodes}
 
 Quando a execução chega a um nó de aprovação, o status muda para **approval** até que

@@ -87,12 +87,6 @@ Ako izvor ne uspe, čvor ne uspeva i prikazuje izvor i njegovu grešku. Povežit
 Ponovno pokretanje samo neuspelih čvorova ne sinhronizuje inventar ponovo ako je čvor
 ranije uspeo. Ponovo pokrenite sve čvorove da ga opet sinhronizujete.
 
-:::warning
-Kada klaster nadograđujete server po server, čvorove sinhronizacije inventara dodajte tek
-kada svaki server radi na novoj verziji. Server sa starijom verzijom ne može da nastavi
-izvršavanje koje je stiglo do takvog čvora.
-:::
-
 ### Čvorovi odobrenja {#approval-nodes}
 
 Kada izvršavanje stigne do čvora odobrenja, status se menja u **approval** dok neko ne
