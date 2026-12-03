@@ -88,12 +88,6 @@ Werden nur die fehlgeschlagenen Nodes erneut ausgeführt, wird das Inventory nic
 synchronisiert, wenn der Node zuvor erfolgreich war. Führen Sie alle Nodes erneut aus, um es
 erneut zu synchronisieren.
 
-:::warning
-Wenn Sie einen Cluster Server für Server aktualisieren, fügen Sie Sync-inventory-Nodes erst
-dann hinzu, wenn auf jedem Server die neue Version läuft. Ein Server mit einer älteren
-Version kann einen Durchlauf, der einen solchen Node erreicht hat, nicht fortsetzen.
-:::
-
 ### Approval-Nodes {#approval-nodes}
 
 Wenn der Durchlauf einen Approval-Node erreicht, wechselt der Status zu **approval**, bis

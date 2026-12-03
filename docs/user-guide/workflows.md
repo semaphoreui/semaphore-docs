@@ -87,12 +87,6 @@ If a source fails, the node fails and shows the source and its error. Connect an
 A re-run of the failed nodes only does not sync the inventory again if the node
 succeeded before. Re-run all nodes to sync it again.
 
-:::warning
-When you upgrade a cluster one server at a time, add sync inventory nodes only after
-every server runs the new version. An older server cannot continue a run that has
-reached such a node.
-:::
-
 ### Approval nodes {#approval-nodes}
 
 When the run reaches an approval node, status changes to **approval** until
