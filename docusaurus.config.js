@@ -37,7 +37,6 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/docs/',
-  //trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
@@ -85,6 +84,14 @@ const config = {
             'https://github.com/semaphoreui/semaphore-docs/edit/main/',
         },
         blog: false,
+        sitemap: {
+          async createSitemapItems({defaultCreateSitemapItems, ...params}) {
+            const items = await defaultCreateSitemapItems(params);
+            // Production redirects trailing slashes. Keep Docusaurus's default
+            // index.html file layout, which the hosting and embedded docs use.
+            return items.map((item) => ({...item, url: item.url.replace(/\/$/, '')}));
+          },
+        },
         theme: {
           customCss: './src/css/custom.css',
         },
