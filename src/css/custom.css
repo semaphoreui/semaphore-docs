@@ -840,9 +840,10 @@ hr {
 }
 
 /* Center the complete docs layout, including its sticky sidebar, on the
-   same content edges as the navbar and footer. */
+   same content edges as the navbar and footer. Match the rendered content
+   so the width stays stable when Docusaurus updates its HTML classes. */
 @media (min-width: 997px) {
-  .docs-doc-page .main-wrapper {
+  .main-wrapper:has(.theme-doc-sidebar-container, .theme-doc-markdown) {
     width: calc(100% - 2 * var(--ifm-spacing-horizontal));
     max-width: calc(var(--sem-layout-width) - 2 * var(--ifm-spacing-horizontal));
     margin-inline: auto;
