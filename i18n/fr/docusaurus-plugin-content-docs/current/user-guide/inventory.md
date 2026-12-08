@@ -23,6 +23,8 @@ Vous trouverez des informations sur les identifiants dans la section [Magasin de
 | `managed` | Les hôtes et les variables sont gérés comme des enregistrements dans l'interface web. Voir [Inventaire géré](#managed-inventory). |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Il ne s'agit pas d'un inventaire Ansible : c'est un espace de travail pour les modèles [Terraform/OpenTofu](./apps/terraform/workspaces) et [Terragrunt](./apps/terragrunt). |
 
+Cliquez sur le nom d'un inventaire statique ou fichier pour voir les hôtes atteints par ses tâches sur la page [Hosts](/user-guide/hosts) <Pro />.
+
 ## Créer un inventaire {#creating-an-inventory}
 1. Cliquez sur l'onglet Magasin de clés et vérifiez que vous disposez d'une clé de type login_password ou ssh
 2. Cliquez sur l'onglet Inventaire, puis sur Nouvel inventaire

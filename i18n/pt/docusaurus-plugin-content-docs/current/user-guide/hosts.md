@@ -29,6 +29,7 @@ histórico.
 - **Failing now** mostra hosts cuja última execução falhou. **Unreachable** mostra hosts aos quais o Ansible não
   conseguiu se conectar. **Not seen 30 days** mostra hosts em que nenhuma tarefa tocou durante um mês.
 - **Template** restringe a lista aos hosts de um template.
+- **Inventory** restringe a lista aos hosts que as tarefas de um inventário alcançaram.
 
 A coluna **Inventories** mostra os inventários gerenciados do projeto em que o host está declarado. Clique em um inventário para abrir a aba **Hosts** dele.
 

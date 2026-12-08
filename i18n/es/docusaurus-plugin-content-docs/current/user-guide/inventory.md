@@ -23,6 +23,8 @@ Encontrará información sobre las credenciales en la sección [Almacén de clav
 | `managed` | Hosts y variables se mantienen como registros en la interfaz web. Consulte [Inventario administrado](#managed-inventory). |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | No es un inventario de Ansible: es un espacio de trabajo para las plantillas de [Terraform/OpenTofu](./apps/terraform/workspaces) y [Terragrunt](./apps/terragrunt). |
 
+Haga clic en el nombre de un inventario estático o de archivo para ver los hosts a los que han llegado sus tareas en la página [Hosts](/user-guide/hosts) <Pro />.
+
 ## Crear un inventario {#creating-an-inventory}
 1. Haga clic en la pestaña Almacén de claves y confirme que dispone de una clave de tipo login_password o ssh
 2. Haga clic en la pestaña Inventario y haga clic en Nuevo inventario

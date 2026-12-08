@@ -31,6 +31,7 @@ después de salir de su inventario.
   los que Ansible no pudo conectarse. **Not seen 30 days** muestra los hosts a los que no ha llegado
   ninguna tarea en un mes.
 - **Template** limita la lista a los hosts de una plantilla.
+- **Inventory** limita la lista a los hosts a los que llegaron las tareas de un inventario.
 
 La columna **Inventories** muestra los inventarios gestionados del proyecto en los que se declara el host. Haga clic en un inventario para abrir su pestaña **Hosts**.
 
