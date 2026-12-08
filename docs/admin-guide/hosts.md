@@ -17,8 +17,8 @@ projects, and its card lists the projects and the tasks that reached it.
 
 ## License count {#license-count}
 
-Your license includes a number of hosts. The **Nodes** row of **Subscription & Billing** shows how
-many are in use, for example `42 / 50`. A host is in use when an Ansible task reached it in the last
+The **Hosts** page shows how many hosts are in use. You can see this number before you buy a
+license, to choose the right plan. A host is in use when an Ansible task reached it in the last
 month and nobody has decommissioned it. A host that was only ever unreachable is not in use.
 
 Hosts that are not in use show **Not counted** in the list. They come back into the count by
