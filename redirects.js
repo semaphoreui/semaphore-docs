@@ -30,6 +30,8 @@ const redirects = [
   {to: '/admin-guide/notifications', from: ['/category/notifications']},
   {to: '/admin-guide', from: ['/category/admin-guide']},
   {to: '/user-guide', from: ['/category/user-guide']},
+  {to: '/user-guide/projects/runners', from: ['/user-guide/admin/runners']},
+  {to: '/user-guide/tasks', from: ['/user-guide/admin/tasks']},
 
   // The CLI and the REST API describe exact commands, flags and endpoints, so
   // they belong in Reference next to the generated pages rather than in the
