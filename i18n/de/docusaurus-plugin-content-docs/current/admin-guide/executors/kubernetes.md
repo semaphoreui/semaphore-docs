@@ -35,7 +35,7 @@ Für einen Task mit der ID `42` erstellt der Runner in seinem Namespace:
 | Secret | `<pod>-vault` | Ansible-Vault-Passwörter. |
 | Secret | `<pod>-extra-vars` | `values.json` mit den Extra-Variablen. |
 | Secret | `<pod>-env` | Secrets der Variable Group vom Typ *Umgebungsvariable* und `SEMAPHORE_JWT`, eingebunden mit `envFrom`. |
-| ConfigMap | `<pod>-inventory` | Ein statisches Inventar. |
+| ConfigMap | `<pod>-inventory` | Ein statisches Inventar. Ein Inventar über 1 MiB passt nicht in eine ConfigMap, daher schreibt der Runner es über `pods/exec` in den Pod. |
 
 Es werden nur die Objekte erstellt, die der Task benötigt. Alle tragen das Label
 `semaphoreui.com/runner=semaphore`; der Pod hat zusätzlich `semaphoreui.com/task-id=42`.
@@ -81,6 +81,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -288,8 +291,9 @@ Die Image-Pull-Policy folgt dem Kubernetes-Standard: `Always` für `:latest`, so
 - **Kein API-Zugriff für Tasks.** Mit dem Standard `service_account: default` erhält der
   Task-Pod das Token des Default-Accounts des Namespace. Verwenden Sie einen dedizierten
   Account mit `automountServiceAccountToken: false`.
-- **Ein Namespace nur für Semaphore.** Der Runner kann nichts lesen, aber dort Pods und
-  Secrets erstellen und löschen; teilen Sie den Namespace nicht mit anderen Workloads.
+- **Ein Namespace nur für Semaphore.** Der Runner kann keine Secrets lesen. Er kann dort
+  Pods und Secrets erstellen und löschen sowie Befehle in Pods ausführen. Teilen Sie den
+  Namespace nicht mit anderen Workloads.
 - **Secrets** sind separate Kubernetes-Secrets pro Task, schreibgeschützt eingebunden
   (Umgebungs-Secrets über `envFrom`, sodass ihre Werte nicht in der Pod-Spezifikation
   stehen) und werden mit dem Pod gelöscht. Wer Secrets im Namespace lesen kann, kann sie

@@ -35,7 +35,7 @@ Per un'attività con ID `42` il runner crea, nel suo namespace:
 | Secret | `<pod>-vault` | Password del vault Ansible. |
 | Secret | `<pod>-extra-vars` | `values.json` con le variabili extra. |
 | Secret | `<pod>-env` | Segreti del Variable Group di tipo *Environment variable* e `SEMAPHORE_JWT`, iniettati con `envFrom`. |
-| ConfigMap | `<pod>-inventory` | Un inventario statico. |
+| ConfigMap | `<pod>-inventory` | Un inventario statico. Un inventario più grande di 1 MiB non entra in un ConfigMap, quindi il runner lo scrive nel Pod tramite `pods/exec`. |
 
 Vengono creati solo gli oggetti di cui l'attività ha bisogno. Tutti portano l'etichetta
 `semaphoreui.com/runner=semaphore`; il Pod ha anche `semaphoreui.com/task-id=42`. Il
@@ -81,6 +81,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -284,8 +287,9 @@ La pull policy delle immagini segue il default di Kubernetes: `Always` per `:lat
 - **Nessun accesso API per le attività.** Con il valore predefinito `service_account: default` il
   Pod dell'attività riceve il token dell'account predefinito del namespace. Usare un account dedicato con
   `automountServiceAccountToken: false`.
-- **Un namespace solo per Semaphore.** Il runner non può leggere nulla, ma può creare ed
-  eliminare Pod e Secret al suo interno; non condividere il namespace con altri carichi di lavoro.
+- **Un namespace solo per Semaphore.** Il runner non può leggere i Secret. Può creare ed
+  eliminare Pod e Secret al suo interno ed eseguire comandi nei Pod. Non condividere il
+  namespace con altri carichi di lavoro.
 - **I segreti** sono Secret Kubernetes separati per attività, montati in sola lettura (i
   segreti d'ambiente tramite `envFrom`, così i loro valori non compaiono nella spec del Pod) ed
   eliminati insieme al Pod. Chi può leggere i Secret nel namespace può leggerli mentre l'attività è

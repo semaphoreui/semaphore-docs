@@ -35,7 +35,7 @@ ID가 `42`인 작업에 대해 러너는 자신의 네임스페이스에 다음�
 | Secret | `<pod>-vault` | Ansible vault 비밀번호. |
 | Secret | `<pod>-extra-vars` | 추가 변수가 담긴 `values.json`. |
 | Secret | `<pod>-env` | 유형이 *환경 변수*인 변수 그룹 비밀과 `SEMAPHORE_JWT`로, `envFrom`으로 주입됩니다. |
-| ConfigMap | `<pod>-inventory` | 정적 인벤토리. |
+| ConfigMap | `<pod>-inventory` | 정적 인벤토리. 1 MiB보다 큰 인벤토리는 ConfigMap에 들어가지 않으므로 러너가 `pods/exec`를 통해 Pod에 씁니다. |
 
 작업에 필요한 객체만 만들어집니다. 모든 객체에는 `semaphoreui.com/runner=semaphore` 레이블이
 붙고, Pod에는 `semaphoreui.com/task-id=42`도 붙습니다. 러너는 작업이 끝나면 실패나 **Stop** 후에도
@@ -80,6 +80,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -282,8 +285,8 @@ spec:
 - **작업에는 API 접근을 주지 마십시오.** 기본값 `service_account: default`에서는 작업 Pod가
   네임스페이스 default 계정의 토큰을 받습니다. `automountServiceAccountToken: false`가 설정된
   전용 계정을 사용하십시오.
-- **Semaphore 전용 네임스페이스.** 러너는 아무것도 읽을 수 없지만 그곳에서 Pod와 Secret을
-  만들고 삭제할 수 있습니다. 네임스페이스를 다른 워크로드와 공유하지 마십시오.
+- **Semaphore 전용 네임스페이스.** 러너는 Secret을 읽을 수 없습니다. 그곳에서 Pod와 Secret을 만들고 삭제하며 Pod에서 명령을 실행할
+  수 있습니다. 네임스페이스를 다른 워크로드와 공유하지 마십시오.
 - **비밀 정보**는 작업마다 별도의 Kubernetes Secret으로 만들어져 읽기 전용으로 마운트되고
   (환경 변수 비밀은 `envFrom`을 사용하므로 값이 Pod spec에 포함되지 않음) Pod와 함께 삭제됩니다.
   네임스페이스의 Secret을 읽을 수 있는 사람은 작업이 실행되는 동안 이를 읽을 수 있습니다.
