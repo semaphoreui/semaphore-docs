@@ -31,6 +31,7 @@ er Ihr Inventar verlassen hat.
   zu denen Ansible keine Verbindung herstellen konnte. **Not seen 30 days** zeigt Hosts, die seit
   einem Monat kein Task berührt hat.
 - **Template** schränkt die Liste auf die Hosts einer Vorlage ein.
+- **Inventory** schränkt die Liste auf die Hosts ein, die Aufgaben eines Inventars erreicht haben.
 
 Die Spalte **Inventories** zeigt die verwalteten Inventare des Projekts, in denen der Host deklariert ist. Klicken Sie auf ein Inventar, um dessen Tab **Hosts** zu öffnen.
 

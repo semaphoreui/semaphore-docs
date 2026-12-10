@@ -30,6 +30,7 @@ projekta. Host ostaje na listi i nakon što izađe iz vašeg inventara, zajedno 
   hostove sa kojima Ansible nije mogao da uspostavi vezu. **Not seen 30 days** prikazuje hostove koje
   nijedan zadatak nije dotakao mesec dana.
 - **Template** sužava listu na hostove jednog šablona.
+- **Inventory** sužava listu na hostove do kojih su stigli zadaci jednog inventara.
 
 Kolona **Inventories** prikazuje upravljane inventare projekta u kojima je host deklarisan. Kliknite na inventar da otvorite njegovu karticu **Hosts**.
 
