@@ -37,6 +37,10 @@ Para mantener el inventario al día sin pulsar **Sync**, edite la fuente, active
 - Una sincronización programada que cambió el inventario se registra en el registro de auditoría con el sistema como actor.
 - Para pausar la programación, desactive la casilla. El intervalo se conserva.
 
+## Sincronizar antes de una tarea {#sync-before-a-task}
+
+Para asegurarse de que una tarea se ejecute sobre hosts actualizados, iníciela desde un [flujo de trabajo](/user-guide/workflows#sync-inventory-nodes) con un nodo **Sincronizar inventario** antes de la tarea. La tarea se inicia solo después de que todas las fuentes del inventario se hayan sincronizado, y no se inicia si una fuente falla.
+
 ## Hosts y grupos importados {#imported}
 
 Bajo el nombre de un host o grupo importado verá el nombre de su fuente. Los manuales no tienen etiqueta, y puede filtrar las listas por **Source**.
