@@ -17,9 +17,9 @@ projetos, e o seu cartão lista os projetos e as tarefas que o alcançaram.
 
 ## Contagem da licença {#license-count}
 
-Sua licença inclui um número de hosts. A linha **Nodes** de **Assinatura e Cobrança** mostra quantos
-estão em uso, por exemplo `42 / 50`. Um host está em uso quando uma tarefa Ansible o alcançou no último
-mês e ninguém o desativou. Um host que só esteve inalcançável nunca está em uso.
+A página **Hosts** mostra quantos hosts estão em uso. Você pode ver esse número antes de comprar uma
+licença, para escolher o plano certo. Um host está em uso quando uma tarefa Ansible o alcançou no
+último mês e ninguém o desativou. Um host que só esteve inalcançável nunca está em uso.
 
 Os hosts que não estão em uso mostram **Not counted** na lista. Eles voltam para a contagem
 automaticamente na próxima vez que uma tarefa os alcançar.

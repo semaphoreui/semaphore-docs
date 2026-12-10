@@ -18,10 +18,10 @@ l'ont atteint.
 
 ## Décompte de la licence {#license-count}
 
-Votre licence inclut un certain nombre d'hôtes. La ligne **Nodes** de **Abonnement et facturation**
-indique combien sont utilisés, par exemple `42 / 50`. Un hôte est utilisé lorsqu'une tâche Ansible
-l'a atteint au cours du dernier mois et que personne ne l'a désactivé. Un hôte qui n'a toujours été
-qu'injoignable n'est pas utilisé.
+La page **Hosts** indique combien d'hôtes sont utilisés. Vous pouvez voir ce nombre avant d'acheter
+une licence, pour choisir le bon plan. Un hôte est utilisé lorsqu'une tâche Ansible l'a atteint au
+cours du dernier mois et que personne ne l'a désactivé. Un hôte qui n'a toujours été qu'injoignable
+n'est pas utilisé.
 
 Les hôtes non utilisés affichent **Not counted** dans la liste. Ils reviennent d'eux-mêmes dans le
 décompte la prochaine fois qu'une tâche les atteint.
