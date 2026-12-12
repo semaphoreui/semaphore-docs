@@ -25,7 +25,8 @@ Dodajte Active Directory kao izvor [upravljanog inventara](/user-guide/inventory
    - **Nalog**: ključ sa servisnim nalogom.
    - **Fascikle**: fascikle koje se čitaju, na primer `OU=Servers,DC=corp,DC=example,DC=com`. Prazno znači ceo domen.
    - **Povezivanje sa Windows serverima**: WinRM (5985), SSH ili **Ne podešavaj**.
-4. Kliknite na **Sync**.
+4. Kliknite na **Check connection** da vidite koliko hostova i grupa će izvor doneti. Ništa se ne čuva.
+5. Kliknite na **Sync**.
 
 U odeljku **Napredno**:
 

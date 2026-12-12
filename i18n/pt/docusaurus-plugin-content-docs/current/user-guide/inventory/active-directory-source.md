@@ -25,7 +25,8 @@ Adicione o Active Directory como origem de um [inventário gerido](/user-guide/i
    - **Conta**: a chave com a conta de serviço.
    - **Pastas**: as pastas a ler, por exemplo `OU=Servers,DC=corp,DC=example,DC=com`. Vazio significa todo o domínio.
    - **Ligação aos servidores Windows**: WinRM (5985), SSH ou **Não definir**.
-4. Clique em **Sync**.
+4. Clique em **Check connection** para ver quantos hosts e grupos a origem vai trazer. Nada é guardado.
+5. Clique em **Sync**.
 
 Em **Avançado**:
 
