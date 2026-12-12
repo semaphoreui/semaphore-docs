@@ -50,5 +50,20 @@ Under **Advanced**:
 ## Notes {#notes}
 
 - Domain controllers are tried in the order of the list. The next one is used when the previous one does not answer.
-- If the sync fails with "folder … had N computers and now has none", Semaphore did not see the computers that it saw before. Check the rights of the account on that folder, or remove the folder from the source. The inventory stays as it was.
+- If the sync fails with "folder … had N computers and now has none", Semaphore did not see the computers that it saw before. Check the rights of the account on that folder, or remove the folder from the source. The inventory stays as it was. If the computers are really gone, delete the source: its hosts are removed with it.
 - If the domain refuses the user name or password, scheduled syncs of the source stop, so that the account is not locked out. Fix the key, then click **Sync**. The schedule continues after that.
+
+## Troubleshooting {#troubleshooting}
+
+The error of a sync names the symptom. The full answer of the domain controller is in the server log.
+
+| Error | What to do |
+| --- | --- |
+| `the account is not allowed to sign in` | The account is restricted: the Protected Users group, logon hours, or a list of allowed computers. Use an ordinary service account. |
+| `the account is disabled`, `the account is locked out`, `the account has expired`, `the password of the account has expired`, `the account must change its password` | Fix the account in the domain. |
+| `the certificate is not trusted` | Paste the root certificate of the domain certificate authority into **CA certificate (PEM)**. On a domain machine, `certutil -ca.cert root.cer` saves it and `certutil -encode root.cer root.pem` turns it into PEM. |
+| `the certificate is issued for …`, `the certificate has no IP address` | Put the full name of the domain controller in **Domain controllers**, not the domain name or an IP address. |
+| `the certificate has expired or is not valid yet` | Check the certificate of the domain controller and the clock of the Semaphore server. |
+| `the domain controller does not accept TLS` | The domain controller has no certificate. Install one: the source works only over TLS. |
+| `folder …: not found` | Check the path of the folder. |
+| `no computers found` | Check the folders, the filter, and the rights of the account. If the computers are really gone, delete the source: its hosts are removed with it. |

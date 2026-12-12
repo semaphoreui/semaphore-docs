@@ -50,5 +50,20 @@ En **Avanzado**:
 ## Notas {#notes}
 
 - Los controladores de dominio se prueban en el orden de la lista. Si uno no responde, se usa el siguiente.
-- Si la sincronización falla con «folder … had N computers and now has none», Semaphore no vio equipos que sí veía antes. Compruebe los derechos de la cuenta sobre esa carpeta o quite la carpeta de la fuente. El inventario se queda como estaba.
+- Si la sincronización falla con «folder … had N computers and now has none», Semaphore no vio equipos que sí veía antes. Compruebe los derechos de la cuenta sobre esa carpeta o quite la carpeta de la fuente. El inventario se queda como estaba. Si los equipos ya no existen de verdad, elimine el origen: sus hosts se eliminan con él.
 - Si el dominio rechaza el nombre de usuario o la contraseña, las sincronizaciones programadas del origen se detienen para que la cuenta no se bloquee. Corrija la clave y haga clic en **Sync**. Después la programación continúa.
+
+## Solución de problemas {#troubleshooting}
+
+El error de una sincronización indica el síntoma. La respuesta completa del controlador de dominio está en el registro del servidor.
+
+| Error | Qué hacer |
+| --- | --- |
+| `the account is not allowed to sign in` | La cuenta está restringida: grupo Protected Users, horas de inicio de sesión o una lista de equipos permitidos. Use una cuenta de servicio normal. |
+| `the account is disabled`, `the account is locked out`, `the account has expired`, `the password of the account has expired`, `the account must change its password` | Corrija la cuenta en el dominio. |
+| `the certificate is not trusted` | Pegue el certificado raíz de la autoridad de certificación del dominio en **CA certificate (PEM)**. En un equipo del dominio, `certutil -ca.cert root.cer` lo guarda y `certutil -encode root.cer root.pem` lo convierte a PEM. |
+| `the certificate is issued for …`, `the certificate has no IP address` | Escriba en **Domain controllers** el nombre completo del controlador de dominio, no el nombre del dominio ni una dirección IP. |
+| `the certificate has expired or is not valid yet` | Compruebe el certificado del controlador de dominio y el reloj del servidor de Semaphore. |
+| `the domain controller does not accept TLS` | El controlador de dominio no tiene certificado. Instale uno: el origen solo funciona sobre TLS. |
+| `folder …: not found` | Compruebe la ruta de la carpeta. |
+| `no computers found` | Compruebe las carpetas, el filtro y los permisos de la cuenta. Si los equipos ya no existen de verdad, elimine el origen: sus hosts se eliminan con él. |

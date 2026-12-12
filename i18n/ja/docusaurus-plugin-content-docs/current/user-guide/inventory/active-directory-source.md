@@ -50,5 +50,20 @@ Active Directory を[管理インベントリ](/user-guide/inventory#managed-inv
 ## 補足 {#notes}
 
 - ドメインコントローラーは、リストの順に試されます。前のものが応答しないと、次のものが使われます。
-- 同期が「folder … had N computers and now has none」で失敗した場合、Semaphore は以前見えていたコンピューターを見つけられませんでした。そのフォルダーに対するアカウントの権限を確認するか、フォルダーをソースから外してください。インベントリは変わりません。
+- 同期が「folder … had N computers and now has none」で失敗した場合、Semaphore は以前見えていたコンピューターを見つけられませんでした。そのフォルダーに対するアカウントの権限を確認するか、フォルダーをソースから外してください。インベントリは変わりません。コンピューターが本当になくなった場合は、ソースを削除してください。そのホストも一緒に削除されます。
 - ドメインがユーザー名またはパスワードを拒否すると、アカウントがロックされないように、このソースのスケジュール同期は停止します。キーを修正してから **Sync** をクリックしてください。その後、スケジュールは再開します。
+
+## トラブルシューティング {#troubleshooting}
+
+同期のエラーは症状を示します。ドメインコントローラーの応答の全文はサーバーのログにあります。
+
+| エラー | 対処 |
+| --- | --- |
+| `the account is not allowed to sign in` | アカウントに制限があります（Protected Users グループ、ログオン時間、許可されたコンピューターの一覧）。通常のサービスアカウントを使ってください。 |
+| `the account is disabled`, `the account is locked out`, `the account has expired`, `the password of the account has expired`, `the account must change its password` | ドメインでアカウントを直してください。 |
+| `the certificate is not trusted` | ドメインの証明機関のルート証明書を **CA certificate (PEM)** に貼り付けます。ドメインに参加しているマシンで `certutil -ca.cert root.cer` で保存し、`certutil -encode root.cer root.pem` で PEM に変換します。 |
+| `the certificate is issued for …`, `the certificate has no IP address` | **Domain controllers** には、ドメイン名や IP アドレスではなく、ドメインコントローラーの完全な名前を入力してください。 |
+| `the certificate has expired or is not valid yet` | ドメインコントローラーの証明書と Semaphore サーバーの時計を確認してください。 |
+| `the domain controller does not accept TLS` | ドメインコントローラーに証明書がありません。インストールしてください。ソースは TLS でのみ動作します。 |
+| `folder …: not found` | フォルダーのパスを確認してください。 |
+| `no computers found` | フォルダー、フィルター、アカウントの権限を確認してください。コンピューターが本当になくなった場合は、ソースを削除してください。そのホストも一緒に削除されます。 |

@@ -50,5 +50,20 @@ sidebar_custom_props:
 ## 说明 {#notes}
 
 - 域控制器按列表顺序尝试。前一个没有响应时，使用下一个。
-- 如果同步失败并提示 “folder … had N computers and now has none”，说明 Semaphore 没有看到之前能看到的计算机。请检查账户对该文件夹的权限，或从源中删除该文件夹。清单保持原样。
+- 如果同步失败并提示 “folder … had N computers and now has none”，说明 Semaphore 没有看到之前能看到的计算机。请检查账户对该文件夹的权限，或从源中删除该文件夹。清单保持原样。如果这些计算机确实已经不存在，请删除此来源：它的主机会一并删除。
 - 如果域拒绝了用户名或密码，该来源的定时同步会停止，以免账户被锁定。修正密钥后点击 **Sync**，之后定时同步会继续。
+
+## 故障排查 {#troubleshooting}
+
+同步错误只说明症状。域控制器的完整应答在服务器日志中。
+
+| 错误 | 处理方法 |
+| --- | --- |
+| `the account is not allowed to sign in` | 账户受到限制：Protected Users 组、登录时间或允许的计算机列表。请使用普通的服务账户。 |
+| `the account is disabled`, `the account is locked out`, `the account has expired`, `the password of the account has expired`, `the account must change its password` | 请在域中修正该账户。 |
+| `the certificate is not trusted` | 将域证书颁发机构的根证书粘贴到 **CA certificate (PEM)**。在域内的机器上，`certutil -ca.cert root.cer` 可以保存它，`certutil -encode root.cer root.pem` 将它转换为 PEM。 |
+| `the certificate is issued for …`, `the certificate has no IP address` | 在 **Domain controllers** 中填写域控制器的完整名称，而不是域名或 IP 地址。 |
+| `the certificate has expired or is not valid yet` | 检查域控制器的证书和 Semaphore 服务器的时钟。 |
+| `the domain controller does not accept TLS` | 域控制器没有证书。请安装证书：此来源只能通过 TLS 工作。 |
+| `folder …: not found` | 检查文件夹的路径。 |
+| `no computers found` | 检查文件夹、筛选器和账户的权限。如果这些计算机确实已经不存在，请删除此来源：它的主机会一并删除。 |

@@ -50,5 +50,20 @@ U odeljku **Napredno**:
 ## Napomene {#notes}
 
 - Kontroleri domena se probaju redom sa spiska. Ako jedan ne odgovori, koristi se sledeći.
-- Ako sinhronizacija ne uspe sa porukom „folder … had N computers and now has none“, Semaphore nije video računare koje je ranije video. Proverite prava naloga na toj fascikli ili uklonite fasciklu iz izvora. Inventar ostaje kakav je bio.
+- Ako sinhronizacija ne uspe sa porukom „folder … had N computers and now has none“, Semaphore nije video računare koje je ranije video. Proverite prava naloga na toj fascikli ili uklonite fasciklu iz izvora. Inventar ostaje kakav je bio. Ako računara zaista više nema, obrišite izvor: njegovi hostovi se brišu zajedno s njim.
 - Ako domen odbije korisničko ime ili lozinku, zakazane sinhronizacije izvora se zaustavljaju da nalog ne bi bio zaključan. Ispravite ključ, zatim kliknite **Sync**. Posle toga raspored nastavlja rad.
+
+## Rešavanje problema {#troubleshooting}
+
+Greška sinhronizacije navodi simptom. Ceo odgovor kontrolera domena nalazi se u dnevniku servera.
+
+| Greška | Šta uraditi |
+| --- | --- |
+| `the account is not allowed to sign in` | Nalog ima ograničenje: grupa Protected Users, vreme prijavljivanja ili lista dozvoljenih računara. Koristite običan servisni nalog. |
+| `the account is disabled`, `the account is locked out`, `the account has expired`, `the password of the account has expired`, `the account must change its password` | Ispravite nalog u domenu. |
+| `the certificate is not trusted` | Nalepite korenski sertifikat sertifikacionog tela domena u **CA certificate (PEM)**. Na računaru u domenu `certutil -ca.cert root.cer` ga čuva, a `certutil -encode root.cer root.pem` ga pretvara u PEM. |
+| `the certificate is issued for …`, `the certificate has no IP address` | U polje **Domain controllers** upišite puno ime kontrolera domena, a ne ime domena ili IP adresu. |
+| `the certificate has expired or is not valid yet` | Proverite sertifikat kontrolera domena i sat Semaphore servera. |
+| `the domain controller does not accept TLS` | Kontroler domena nema sertifikat. Instalirajte ga: izvor radi samo preko TLS-a. |
+| `folder …: not found` | Proverite putanju foldera. |
+| `no computers found` | Proverite foldere, filter i prava naloga. Ako računara zaista više nema, obrišite izvor: njegovi hostovi se brišu zajedno s njim. |

@@ -50,5 +50,20 @@ Unter **Erweitert**:
 ## Hinweise {#notes}
 
 - Die Domänencontroller werden in der Reihenfolge der Liste versucht. Antwortet einer nicht, wird der nächste verwendet.
-- Wenn die Synchronisierung mit „folder … had N computers and now has none“ fehlschlägt, hat Semaphore Computer nicht gesehen, die es vorher gesehen hat. Prüfen Sie die Rechte des Kontos auf diesen Ordner oder entfernen Sie den Ordner aus der Quelle. Das Inventar bleibt unverändert.
+- Wenn die Synchronisierung mit „folder … had N computers and now has none“ fehlschlägt, hat Semaphore Computer nicht gesehen, die es vorher gesehen hat. Prüfen Sie die Rechte des Kontos auf diesen Ordner oder entfernen Sie den Ordner aus der Quelle. Das Inventar bleibt unverändert. Wenn die Computer wirklich nicht mehr da sind, löschen Sie die Quelle: Ihre Hosts werden mit ihr entfernt.
 - Wenn die Domäne den Benutzernamen oder das Kennwort ablehnt, werden die geplanten Synchronisierungen der Quelle angehalten, damit das Konto nicht gesperrt wird. Korrigieren Sie den Schlüssel und klicken Sie auf **Sync**. Danach läuft der Zeitplan weiter.
+
+## Fehlerbehebung {#troubleshooting}
+
+Der Fehler einer Synchronisierung nennt das Symptom. Die vollständige Antwort des Domänencontrollers steht im Serverprotokoll.
+
+| Fehler | Was zu tun ist |
+| --- | --- |
+| `the account is not allowed to sign in` | Das Konto ist eingeschränkt: Gruppe Protected Users, Anmeldezeiten oder eine Liste erlaubter Computer. Verwenden Sie ein gewöhnliches Dienstkonto. |
+| `the account is disabled`, `the account is locked out`, `the account has expired`, `the password of the account has expired`, `the account must change its password` | Korrigieren Sie das Konto in der Domäne. |
+| `the certificate is not trusted` | Fügen Sie das Stammzertifikat der Zertifizierungsstelle der Domäne in **CA certificate (PEM)** ein. Auf einem Domänenrechner speichert `certutil -ca.cert root.cer` es, und `certutil -encode root.cer root.pem` wandelt es in PEM um. |
+| `the certificate is issued for …`, `the certificate has no IP address` | Tragen Sie in **Domain controllers** den vollständigen Namen des Domänencontrollers ein, nicht den Domänennamen oder eine IP-Adresse. |
+| `the certificate has expired or is not valid yet` | Prüfen Sie das Zertifikat des Domänencontrollers und die Uhr des Semaphore-Servers. |
+| `the domain controller does not accept TLS` | Der Domänencontroller hat kein Zertifikat. Installieren Sie eines: Die Quelle arbeitet nur über TLS. |
+| `folder …: not found` | Prüfen Sie den Pfad des Ordners. |
+| `no computers found` | Prüfen Sie die Ordner, den Filter und die Rechte des Kontos. Wenn die Computer wirklich nicht mehr da sind, löschen Sie die Quelle: Ihre Hosts werden mit ihr entfernt. |
