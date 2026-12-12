@@ -7,6 +7,8 @@ description: Füllen Sie ein Managed Inventory mit Hosts, Gruppen und Variablen 
 
 Wenn Ihre Hosts bereits in einer Ansible-Inventory-Datei beschrieben sind, fügen Sie diese Datei als Quelle eines [Managed Inventory](/user-guide/inventory#managed-inventory) hinzu. Semaphore liest die Datei und hält Hosts, Gruppen und Variablen des Inventory mit ihr synchron, sodass Sie sie nicht von Hand kopieren müssen.
 
+Um Hosts aus Active Directory zu lesen, siehe [Hosts aus Active Directory importieren](/user-guide/inventory/active-directory-source).
+
 ## Voraussetzungen {#before-you-begin}
 
 - Ein Managed Inventory und ein Repository des Projekts, das die Inventory-Datei enthält. Branch und Zugriffsschlüssel des Repositorys werden verwendet.

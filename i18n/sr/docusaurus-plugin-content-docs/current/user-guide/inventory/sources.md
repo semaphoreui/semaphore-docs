@@ -7,6 +7,8 @@ description: Popunite upravljani inventar hostovima, grupama i promenljivama iz 
 
 Ako su vaši hostovi već opisani u Ansible inventar fajlu, dodajte taj fajl kao izvor [upravljanog inventara](/user-guide/inventory#managed-inventory). Semaphore čita fajl i drži hostove, grupe i promenljive inventara usklađenim sa njim, pa ih ne morate kopirati ručno.
 
+Da biste čitali hostove iz Active Directory-ja, pogledajte [Uvoz hostova iz Active Directory-ja](/user-guide/inventory/active-directory-source).
+
 ## Pre nego što počnete {#before-you-begin}
 
 - Upravljani inventar i repozitorijum projekta koji sadrži inventar fajl. Koriste se grana i pristupni ključ repozitorijuma.

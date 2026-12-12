@@ -258,6 +258,7 @@ const sidebars = {
           link: { type: 'doc', id: 'user-guide/inventory' },
           items: [
             'user-guide/inventory/sources',
+            { type: 'doc', id: 'user-guide/inventory/active-directory-source', customProps: { edition: 'pro' } },
             'user-guide/inventory/kerberos',
             'user-guide/inventory/netbox-dynamic-inventory',
             'user-guide/inventory/consul-dynamic-inventory',
