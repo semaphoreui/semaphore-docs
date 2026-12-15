@@ -68,3 +68,4 @@ Greška sinhronizacije navodi simptom. Ceo odgovor kontrolera domena nalazi se u
 | `the domain controller does not accept TLS` | Kontroler domena nema sertifikat. Instalirajte ga: izvor radi samo preko TLS-a. |
 | `folder …: not found` | Proverite putanju foldera. |
 | `no computers found` | Proverite foldere, filter i prava naloga. Ako računara zaista više nema, obrišite izvor: njegovi hostovi se brišu zajedno s njim. |
+| `folders … and … give one group …` | Dva foldera daju isto ime grupe, na primer `Web Servers` i `Web_Servers`. Preimenujte jedan od njih u domenu ili u izvoru navedite samo foldere čija se imena ne poklapaju. |

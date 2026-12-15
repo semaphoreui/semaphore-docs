@@ -68,3 +68,4 @@ L'erreur d'une synchronisation indique le symptôme. La réponse complète du co
 | `the domain controller does not accept TLS` | Le contrôleur de domaine n'a pas de certificat. Installez-en un : la source ne fonctionne que sur TLS. |
 | `folder …: not found` | Vérifiez le chemin du dossier. |
 | `no computers found` | Vérifiez les dossiers, le filtre et les droits du compte. Si les ordinateurs n'existent vraiment plus, supprimez la source : ses hôtes sont supprimés avec elle. |
+| `folders … and … give one group …` | Deux dossiers donnent le même nom de groupe, par exemple `Web Servers` et `Web_Servers`. Renommez l'un d'eux dans le domaine ou n'indiquez dans la source que des dossiers dont les noms ne se recoupent pas. |

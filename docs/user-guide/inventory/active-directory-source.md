@@ -68,3 +68,4 @@ The error of a sync names the symptom. The full answer of the domain controller 
 | `the domain controller does not accept TLS` | The domain controller has no certificate. Install one: the source works only over TLS. |
 | `folder …: not found` | Check the path of the folder. |
 | `no computers found` | Check the folders, the filter, and the rights of the account. If the computers are really gone, delete the source: its hosts are removed with it. |
+| `folders … and … give one group …` | Two folders give the same group name, for example `Web Servers` and `Web_Servers`. Rename one of them in the domain, or list in the source only the folders that do not clash. |

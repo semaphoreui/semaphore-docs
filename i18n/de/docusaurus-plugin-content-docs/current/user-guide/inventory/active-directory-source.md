@@ -68,3 +68,4 @@ Der Fehler einer Synchronisierung nennt das Symptom. Die vollständige Antwort d
 | `the domain controller does not accept TLS` | Der Domänencontroller hat kein Zertifikat. Installieren Sie eines: Die Quelle arbeitet nur über TLS. |
 | `folder …: not found` | Prüfen Sie den Pfad des Ordners. |
 | `no computers found` | Prüfen Sie die Ordner, den Filter und die Rechte des Kontos. Wenn die Computer wirklich nicht mehr da sind, löschen Sie die Quelle: Ihre Hosts werden mit ihr entfernt. |
+| `folders … and … give one group …` | Zwei Ordner ergeben denselben Gruppennamen, zum Beispiel `Web Servers` und `Web_Servers`. Benennen Sie einen davon in der Domäne um oder tragen Sie in der Quelle nur Ordner ein, deren Namen sich nicht überschneiden. |

@@ -68,3 +68,4 @@ sidebar_custom_props:
 | `the domain controller does not accept TLS` | 域控制器没有证书。请安装证书：此来源只能通过 TLS 工作。 |
 | `folder …: not found` | 检查文件夹的路径。 |
 | `no computers found` | 检查文件夹、筛选器和账户的权限。如果这些计算机确实已经不存在，请删除此来源：它的主机会一并删除。 |
+| `folders … and … give one group …` | 两个文件夹得到相同的组名，例如 `Web Servers` 和 `Web_Servers`。请在域中重命名其中一个，或者在来源中只填写名称不冲突的文件夹。 |
