@@ -67,3 +67,4 @@ El error de una sincronización indica el síntoma. La respuesta completa del co
 | `the domain controller does not accept TLS` | El controlador de dominio no tiene certificado. Instale uno: el origen solo funciona sobre TLS. |
 | `folder …: not found` | Compruebe la ruta de la carpeta. |
 | `no computers found` | Compruebe las carpetas, el filtro y los permisos de la cuenta. Si los equipos ya no existen de verdad, elimine el origen: sus hosts se eliminan con él. |
+| `folders … and … give one group …` | Dos carpetas dan el mismo nombre de grupo, por ejemplo `Web Servers` y `Web_Servers`. Cambie el nombre de una de ellas en el dominio o indique en el origen solo las carpetas cuyos nombres no coinciden. |

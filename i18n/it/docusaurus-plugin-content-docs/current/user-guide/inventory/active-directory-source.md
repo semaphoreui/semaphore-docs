@@ -67,3 +67,4 @@ L'errore di una sincronizzazione indica il sintomo. La risposta completa del con
 | `the domain controller does not accept TLS` | Il controller di dominio non ha un certificato. Installane uno: la sorgente funziona solo su TLS. |
 | `folder …: not found` | Controlla il percorso della cartella. |
 | `no computers found` | Controlla le cartelle, il filtro e i diritti dell'account. Se i computer non ci sono davvero più, elimina la sorgente: i suoi host vengono rimossi con essa. |
+| `folders … and … give one group …` | Due cartelle danno lo stesso nome di gruppo, per esempio `Web Servers` e `Web_Servers`. Rinomina una delle due nel dominio oppure indica nella sorgente solo le cartelle i cui nomi non coincidono. |

@@ -67,3 +67,4 @@ Active Directory를 [관리형 인벤토리](/user-guide/inventory#managed-inven
 | `the domain controller does not accept TLS` | 도메인 컨트롤러에 인증서가 없습니다. 인증서를 설치하세요. 소스는 TLS로만 동작합니다. |
 | `folder …: not found` | 폴더 경로를 확인하세요. |
 | `no computers found` | 폴더, 필터, 계정 권한을 확인하세요. 컴퓨터가 정말로 없어졌다면 소스를 삭제하세요. 그 호스트도 함께 삭제됩니다. |
+| `folders … and … give one group …` | 두 폴더가 같은 그룹 이름이 됩니다(예: `Web Servers` 와 `Web_Servers`). 도메인에서 둘 중 하나의 이름을 바꾸거나, 이름이 겹치지 않는 폴더만 소스에 지정하세요. |

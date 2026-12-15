@@ -67,3 +67,4 @@ O erro de uma sincronização indica o sintoma. A resposta completa do controlad
 | `the domain controller does not accept TLS` | O controlador de domínio não tem certificado. Instale um: a origem só funciona sobre TLS. |
 | `folder …: not found` | Verifique o caminho da pasta. |
 | `no computers found` | Verifique as pastas, o filtro e as permissões da conta. Se os computadores já não existem de facto, elimine a origem: os hosts dela são removidos com ela. |
+| `folders … and … give one group …` | Duas pastas dão o mesmo nome de grupo, por exemplo `Web Servers` e `Web_Servers`. Mude o nome de uma delas no domínio ou indique na origem apenas as pastas cujos nomes não coincidem. |

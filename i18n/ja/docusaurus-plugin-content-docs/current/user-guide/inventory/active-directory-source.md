@@ -67,3 +67,4 @@ Active Directory を[管理インベントリ](/user-guide/inventory#managed-inv
 | `the domain controller does not accept TLS` | ドメインコントローラーに証明書がありません。インストールしてください。ソースは TLS でのみ動作します。 |
 | `folder …: not found` | フォルダーのパスを確認してください。 |
 | `no computers found` | フォルダー、フィルター、アカウントの権限を確認してください。コンピューターが本当になくなった場合は、ソースを削除してください。そのホストも一緒に削除されます。 |
+| `folders … and … give one group …` | 2 つのフォルダーが同じグループ名になります（例: `Web Servers` と `Web_Servers`）。ドメインでどちらかの名前を変えるか、名前が重ならないフォルダーだけをソースに指定してください。 |
