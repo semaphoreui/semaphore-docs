@@ -435,6 +435,19 @@ const config = {
       };
     },
     ] : []),
+    // The persistent cache takes about 375 MB per language, 4 GB for the whole
+    // site: more than the Semaphore runner's disk holds. deploy/build.sh turns it
+    // off there. Listed after the plugin above so that this setting wins.
+    ...(process.env.SEMAPHORE_DOCS_WEBPACK_CACHE === 'false' ? [
+    function noWebpackCache() {
+      return {
+        name: 'no-webpack-cache',
+        configureWebpack() {
+          return {cache: false};
+        },
+      };
+    },
+    ] : []),
     ...(process.env.SEMAPHORE_DOCS_DEV_PROXY === 'true' ? [
     function localizedDevSocket(context) {
       const socketPath = `${context.baseUrl}__webpack_hmr`;
