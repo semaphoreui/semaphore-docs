@@ -406,6 +406,7 @@ const config = {
     }),
 
   plugins: [
+    require('./plugins/google-tag-manager'),
     // Redirects from old URLs of moved or removed pages. See redirects.js.
     [
       '@docusaurus/plugin-client-redirects',

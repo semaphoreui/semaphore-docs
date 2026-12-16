@@ -1438,8 +1438,8 @@ html:root {
   --sem-sidebar-guide-gap: 9px;
 }
 
-/* Same specificity as html:root above, so the dark values win by order */
-html[data-theme='dark'] {
+/* Dark overrides must beat light defaults even after CSS rule merging. */
+html:root[data-theme='dark'] {
   --ifm-menu-color: #e9ecef;
   --ifm-menu-color-background-active: rgba(0, 184, 204, 0.15);
   --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
@@ -1544,7 +1544,7 @@ html:root {
   --sem-sidebar-icon-color: #868e96;
 }
 
-html[data-theme='dark'] {
+html:root[data-theme='dark'] {
   --sem-sidebar-icon-color: #909296;
 }
 
