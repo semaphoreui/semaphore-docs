@@ -34,6 +34,10 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
+# A failed run keeps its directory so that its logs can be read. Holding the lock
+# means none of them is in use any more, so drop them before they pile up.
+rm -rf "$work_root"/run.*
+
 run_dir="$(mktemp -d "$work_root/run.XXXXXX")"
 mkdir -p "$run_dir/logs" "$run_dir/output" "$run_dir/merged"
 
@@ -108,6 +112,8 @@ done
 # Each worker produces the normal locale layout: English at /, others at /<lang>/.
 for locale in "${locales[@]}"; do
   cp -R "$run_dir/output/$locale/." "$run_dir/merged/"
+  # Drop each copied language at once, so the merge never holds the site twice.
+  rm -rf "$run_dir/output/$locale"
 done
 
 # Replace the published directory only after every worker and the merge succeed.

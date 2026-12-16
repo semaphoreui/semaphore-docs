@@ -13,6 +13,18 @@ STAGE_DIR="/tmp/docs-dist"
 
 cd "$ROOT"
 
+# The runner's disk is small, and a build that fills it fails in ways that do not name
+# the disk (every page of a language fails to render). Webpack's persistent cache is the
+# bulk of it, about 4 GB for all languages, so it stays off unless asked for, and one
+# left by an earlier run is removed.
+export SEMAPHORE_DOCS_WEBPACK_CACHE="${SEMAPHORE_DOCS_WEBPACK_CACHE:-false}"
+if [[ "$SEMAPHORE_DOCS_WEBPACK_CACHE" == false ]]; then
+  rm -rf "$ROOT/.docusaurus-build/webpack-cache"
+fi
+
+printf '\033[32mFree disk space:\033[0m\n'
+df -h "$ROOT" "$(dirname "$STAGE_DIR")"
+
 printf '\033[32mInstalling dependencies...\033[0m\n'
 
 # npm ci, not npm install: the runner keeps this working copy between runs (git pull),
