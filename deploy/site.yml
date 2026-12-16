@@ -1,0 +1,21 @@
+---
+- name: Build and deploy documentation
+  hosts: site
+  gather_facts: false
+  vars:
+    website_dist_dir: build
+  pre_tasks:
+    - name: Install documentation dependencies
+      ansible.builtin.command: npm ci --no-audit --no-fund
+      args:
+        chdir: "{{ playbook_dir }}/.."
+
+    - name: Build documentation for all languages
+      ansible.builtin.command: npm run build:parallel
+      args:
+        chdir: "{{ playbook_dir }}/.."
+      environment:
+        JOBS: "2"
+
+  roles:
+    - deploy
