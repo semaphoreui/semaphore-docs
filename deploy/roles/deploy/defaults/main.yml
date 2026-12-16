@@ -1,0 +1,3 @@
+# Where deploy/build.sh stages the built site (STAGE_DIR there). The build and the deploy
+# run in different working copies on Semaphore, so the site is not read from ../build.
+website_dist_path: /tmp/docs-dist

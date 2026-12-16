@@ -7,7 +7,6 @@
 - name: set facts
   set_fact:
     website_bucket_endpoint: "{{ website_bucket_endpoint | default('https://s3.' + aws_region + '.amazonaws.com') }}"
-    website_dist_path: "{{ playbook_dir }}/../{{ website_dist_dir }}/"
 
 
 - name: Upload assets to S3 bucket (non-HTML)
