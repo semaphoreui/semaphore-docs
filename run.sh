@@ -1,8 +1,7 @@
-cd scripts
+# Builds all languages (deploy/build.sh stages them in /tmp/docs-dist) and uploads them.
+JOBS="${JOBS:-5}" ./deploy/build.sh || exit 1
 
-./build-parallel.sh
-
-cd ../deploy
+cd deploy
 if [ -f ~/venv/bin/activate ]; then
     echo "Activating virtual environment"
     source ~/venv/bin/activate
