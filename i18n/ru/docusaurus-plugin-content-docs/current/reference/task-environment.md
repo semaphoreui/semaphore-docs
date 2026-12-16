@@ -29,8 +29,8 @@ Semaphore собирает окружение в следующем порядк
 4. Переменные `SEMAPHORE_*`, которые идентифицируют задачу, рабочий процесс и тип шаблона.
 
 Поэтому запись группы переменных переопределяет `env_vars`, `HOME`, `PWD` и значения по умолчанию
-для Ansible (задайте `ANSIBLE_HOST_KEY_CHECKING=True` в группе переменных, чтобы снова включить
-проверку ключей хостов), но не переменные, которые Semaphore добавляет после неё.
+для Ansible (так снова включают
+[проверку SSH-ключей хостов](/user-guide/apps/ansible#ssh-host-key-checking)), но не переменные, которые Semaphore добавляет после неё.
 
 ## Каждая задача {#every-task}
 
@@ -120,7 +120,7 @@ Terraform, OpenTofu и Terragrunt не получают ни того, ни др
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`, чтобы вывод попадал в лог задачи по мере записи. | Всегда |
 | `ANSIBLE_FORCE_COLOR` | `True`, чтобы лог сохранял цвета без терминала. | Всегда |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Переопределите её в группе переменных, чтобы включить проверку ключей хостов. | Всегда |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Как включить проверку — в разделе [Проверка SSH-ключей хостов](/user-guide/apps/ansible#ssh-host-key-checking). | Всегда |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, чтобы параллельные задачи не делили один `.ansible/`. | `home_dir_mode` равен `template_dir` (по умолчанию) |
 | `ANSIBLE_CALLBACK_PLUGINS` | См. [Рабочие процессы](#workflows). | Задача Ansible в запуске рабочего процесса |
 

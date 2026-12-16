@@ -29,7 +29,7 @@ Semaphore는 다음 순서로 환경을 조립하며, 같은 이름이 반복되
 4. 작업, 워크플로, 템플릿 유형을 식별하는 `SEMAPHORE_*` 변수.
 
 따라서 변수 그룹의 항목은 `env_vars`, `HOME`, `PWD`, Ansible 기본값을 재정의하지만
-(호스트 키 검사를 다시 켜려면 변수 그룹에 `ANSIBLE_HOST_KEY_CHECKING=True`를 설정하세요),
+([SSH 호스트 키 검사](/user-guide/apps/ansible#ssh-host-key-checking)를 다시 켤 때 이 방식을 사용합니다),
 Semaphore가 그 뒤에 추가하는 변수는 재정의하지 못합니다.
 
 ## 모든 작업 {#every-task}
@@ -120,7 +120,7 @@ Terraform이 입력 변수로 읽어야 하는 변수 그룹 시크릿과 설문
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`. 출력이 기록되는 즉시 작업 로그에 전달됩니다. | 항상 |
 | `ANSIBLE_FORCE_COLOR` | `True`. 터미널이 없어도 로그의 색상이 유지됩니다. | 항상 |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. 호스트 키 검사를 켜려면 변수 그룹에서 재정의하세요. | 항상 |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. 검사를 켜는 방법은 [SSH 호스트 키 검사](/user-guide/apps/ansible#ssh-host-key-checking)를 참고하세요. | 항상 |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`. 병렬 작업이 `.ansible/`을 공유하지 않게 합니다. | `home_dir_mode`가 `template_dir`(기본값)임 |
 | `ANSIBLE_CALLBACK_PLUGINS` | [워크플로](#workflows)를 참고하세요. | 워크플로 실행에 속한 Ansible 작업 |
 

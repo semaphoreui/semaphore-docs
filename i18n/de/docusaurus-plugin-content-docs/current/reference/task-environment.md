@@ -31,7 +31,7 @@ Semaphore stellt die Umgebung in dieser Reihenfolge zusammen; wiederholt sich ei
 4. Die `SEMAPHORE_*`-Variablen, die den Task, den Workflow und den Template-Typ kennzeichnen.
 
 Ein Eintrag einer Variablengruppe überschreibt daher `env_vars`, `HOME`, `PWD` und die Ansible-Standardwerte
-(setzen Sie `ANSIBLE_HOST_KEY_CHECKING=True` in einer Variablengruppe, um die Prüfung der Hostschlüssel wieder einzuschalten),
+(so wird die [Prüfung der SSH-Hostschlüssel](/user-guide/apps/ansible#ssh-host-key-checking) wieder eingeschaltet),
 nicht aber die Variablen, die Semaphore danach hinzufügt.
 
 ## Jeder Task {#every-task}
@@ -123,7 +123,7 @@ brauchen das Präfix `TF_VAR_` im Namen; siehe [Variablengruppen](/user-guide/en
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`, damit die Ausgabe das Task-Protokoll erreicht, sobald sie geschrieben wird. | Immer |
 | `ANSIBLE_FORCE_COLOR` | `True`, damit das Protokoll auch ohne Terminal seine Farben behält. | Immer |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Überschreiben Sie den Wert in einer Variablengruppe, um die Prüfung der Hostschlüssel einzuschalten. | Immer |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Wie Sie die Prüfung einschalten, steht unter [Prüfung der SSH-Hostschlüssel](/user-guide/apps/ansible#ssh-host-key-checking). | Immer |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, damit sich parallele Tasks `.ansible/` nicht teilen. | `home_dir_mode` ist `template_dir` (Standard) |
 | `ANSIBLE_CALLBACK_PLUGINS` | Siehe [Workflows](#workflows). | Ansible-Task in einem Workflow-Lauf |
 

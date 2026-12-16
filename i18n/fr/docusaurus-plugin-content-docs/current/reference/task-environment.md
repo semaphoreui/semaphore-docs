@@ -32,8 +32,8 @@ valeur l'emporte :
 4. Les variables `SEMAPHORE_*` qui identifient la tâche, le workflow et le type de modèle.
 
 Une entrée d'un groupe de variables remplace donc `env_vars`, `HOME`, `PWD` et les valeurs par
-défaut d'Ansible (définissez `ANSIBLE_HOST_KEY_CHECKING=True` dans un groupe de variables pour
-réactiver la vérification des clés d'hôte), mais pas les variables que Semaphore ajoute après elle.
+défaut d'Ansible (c'est ainsi que l'on réactive la
+[vérification des clés d'hôte SSH](/user-guide/apps/ansible#ssh-host-key-checking)), mais pas les variables que Semaphore ajoute après elle.
 
 ## Toutes les tâches {#every-task}
 
@@ -127,7 +127,7 @@ comme variables d'entrée doivent porter le préfixe `TF_VAR_` dans leur nom ; v
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`, afin que la sortie parvienne au journal de la tâche au fur et à mesure qu'elle est écrite. | Toujours |
 | `ANSIBLE_FORCE_COLOR` | `True`, afin que le journal conserve ses couleurs sans terminal. | Toujours |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Remplacez-la dans un groupe de variables pour activer la vérification des clés d'hôte. | Toujours |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Pour activer la vérification, voir [Vérification des clés d'hôte SSH](/user-guide/apps/ansible#ssh-host-key-checking). | Toujours |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, afin que les tâches parallèles ne partagent pas `.ansible/`. | `home_dir_mode` vaut `template_dir` (par défaut) |
 | `ANSIBLE_CALLBACK_PLUGINS` | Voir [Workflows](#workflows). | Tâche Ansible dans une exécution de workflow |
 

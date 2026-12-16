@@ -146,3 +146,120 @@ playbook 中主机的身份验证通过清单上引用的密钥库（Key Store�
 ### 详细程度 {#verbosity-level}
 
 您可以在模板/任务表单中调整任务的 Ansible 详细程度（例如 `-v`、`-vvv`），以便排查问题。
+
+## SSH 主机密钥检查 {#ssh-host-key-checking}
+
+默认情况下，Semaphore 在关闭 SSH 主机密钥检查的状态下运行 Ansible：任务会连接到在清单地址上应答的任何机器，无论它出示什么主机密钥。新主机无需准备即可使用，但任务无法防范冒充您主机的机器。要让 Ansible 拒绝密钥未知或已变更的主机，请开启检查，并为 Semaphore 提供包含您主机密钥的 `known_hosts` 文件。
+
+本节适用于在服务器上或在使用本地执行器的 runner 上运行的任务。[Docker 和 Kubernetes 执行器](/admin-guide/executors#limitations)不检查主机密钥。git 服务器的主机密钥是另一项设置：请参阅[配置参考](/reference/configuration#git)中的 `ssh.strict_host_key_checking` 和 `ssh.known_hosts_file`。
+
+### 开启检查 {#turn-host-key-checking-on}
+
+为 Ansible 进程设置两个环境变量：
+
+| 变量 | 值 | 原因 |
+| --- | --- | --- |
+| `ANSIBLE_HOST_KEY_CHECKING` | `True` | Semaphore 将其设为 `False`，此时 Ansible 会让 ssh 接受任何密钥。 |
+| `ANSIBLE_SSH_COMMON_ARGS` | `-o StrictHostKeyChecking=yes` | 官方 Docker 镜像在系统 ssh 配置中也关闭了检查。此选项会覆盖该配置。 |
+
+两者缺一不可：只设置其中一个时，任务仍会连接到密钥未知的主机。
+
+可在以下两处之一设置：
+
+- **对所有项目**：在服务器和每个 runner 的配置文件的 `env_vars` 中。
+
+  ```json
+  {
+    "env_vars": {
+      "ANSIBLE_HOST_KEY_CHECKING": "True",
+      "ANSIBLE_SSH_COMMON_ARGS": "-o StrictHostKeyChecking=yes"
+    }
+  }
+  ```
+
+  用服务器或 runner 的环境变量实现同样的设置：
+
+  ```bash
+  export SEMAPHORE_ENV_VARS='{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+  ```
+
+- **对单个模板**：在模板[变量组](/user-guide/environment)的 **Environment** 中。
+
+:::warning
+变量组会覆盖 `env_vars`（参阅[环境的构建方式](/reference/task-environment#how-the-environment-is-built)）。任何能编辑项目变量组的人，都可以为使用该变量组的模板重新关闭检查。
+:::
+
+### 配置 known_hosts {#set-up-known-hosts}
+
+ssh 在系统级文件 `/etc/ssh/ssh_known_hosts` 中查找主机的密钥。Semaphore 服务器以及每个运行 Ansible 任务的 runner 上都必须有该文件：在高可用部署中，每个节点上都要有。
+
+1. 收集主机的密钥：
+
+   ```bash
+   ssh-keyscan -t ed25519 web1.example.com web2.example.com 10.0.0.15 > known_hosts
+   ```
+
+   请使用 Ansible 连接时所用的地址：`ansible_host` 的值；未设置 `ansible_host` 时，则为清单中的主机名。在清单中以 IP 地址列出的主机需要一条对应该 IP 地址的记录。对于使用非标准 SSH 端口的主机，请加上 `-p <端口>`；此时记录会写成 `[host]:port` 的形式。
+
+2. 核对密钥。`ssh-keyscan` 会接受网络返回的任何密钥，因此请将所收集密钥的指纹：
+
+   ```bash
+   ssh-keygen -lf known_hosts
+   ```
+
+   与通过您信任的渠道（例如主机的控制台）在每台主机上直接输出的指纹进行比较：
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+3. 安装文件。
+
+   - **通过软件包或二进制文件安装**：将其复制到 `/etc/ssh/ssh_known_hosts`，所有者为 `root`，权限为 `644`。运行 Semaphore 的用户可以读取但不能修改它，因此任务无法添加自己的密钥。
+   - **Docker**：以只读方式将其挂载到容器中。
+
+     ```yaml
+     services:
+       semaphore:
+         image: semaphoreui/semaphore:latest
+         environment:
+           SEMAPHORE_ENV_VARS: '{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+         volumes:
+           - ./known_hosts:/etc/ssh/ssh_known_hosts:ro
+     ```
+
+4. 运行一个任务并检查结果：
+
+   | 主机密钥 | 结果 |
+   | --- | --- |
+   | 在文件中且一致 | 任务照常运行。 |
+   | 不在文件中 | 主机为 `UNREACHABLE`：`No ED25519 host key is known for <host> and you have requested strict checking.` |
+   | 与文件中的不同 | 主机为 `UNREACHABLE`：`WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` |
+
+### 保持 known_hosts 最新 {#keep-known-hosts-up-to-date}
+
+- **新主机**：按上述方法收集并核对其密钥，然后将该行追加到文件中。
+- **重装的主机或轮换的密钥**：用 `ssh-keygen -R web1.example.com -f known_hosts` 删除旧记录，然后添加新密钥。
+- **主机数量多或生命周期短**：用 SSH 证书颁发机构为主机密钥签名，并用一行记录信任该机构，而不必逐一列出每台主机：`@cert-authority *.example.com ssh-ed25519 AAAA...`。
+
+请在服务器和每个 runner 上更新该文件。
+
+### 使用其他文件或首次连接时信任 {#another-known-hosts-file}
+
+要将密钥保存在其他文件中，请在 ssh 选项中加入该文件的路径：
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/semaphore/known_hosts
+```
+
+要让 ssh 在首次连接时记录主机的密钥，并且仅在密钥之后发生变化时才拒绝，请使用 `accept-new`，并指定一个 Semaphore 用户可写且重启后仍然保留的文件（在 Docker 中为卷上的文件）：
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/var/lib/semaphore/known_hosts
+```
+
+在此模式下，对主机的首次连接不会被验证，并且服务器和每个 runner 各自维护自己的文件。
+
+:::note
+在使用[主机配置](/user-guide/host-config)的项目中，Semaphore 会向 Ansible 传递自己的 `--ssh-common-args`，它会取代 `ANSIBLE_SSH_COMMON_ARGS`。使用 `/etc/ssh/ssh_known_hosts` 的配置仍然有效：此时 ssh 会回退到默认行为，而默认行为同样会拒绝密钥未知的主机。若使用其他文件或 `accept-new`，请同时在 `ANSIBLE_SSH_EXTRA_ARGS` 中设置相同的选项。
+:::

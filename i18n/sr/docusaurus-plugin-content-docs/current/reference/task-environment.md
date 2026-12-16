@@ -29,7 +29,7 @@ Semaphore sastavlja okruženje ovim redosledom; kada se naziv ponovi, važi posl
 4. Promenljive `SEMAPHORE_*` koje identifikuju zadatak, tok rada i tip šablona.
 
 Stavka grupe promenljivih zato ima prednost nad `env_vars`, `HOME`, `PWD` i podrazumevanim vrednostima za Ansible
-(postavite `ANSIBLE_HOST_KEY_CHECKING=True` u grupi promenljivih da biste ponovo uključili proveru ključa hosta),
+(tako se ponovo uključuje [provera SSH ključa hosta](/user-guide/apps/ansible#ssh-host-key-checking)),
 ali ne i nad promenljivama koje Semaphore dodaje posle nje.
 
 ## Svaki zadatak {#every-task}
@@ -120,7 +120,7 @@ imati prefiks `TF_VAR_` u nazivu; pogledajte [Grupe promenljivih](/user-guide/en
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`, da bi izlaz stizao u log zadatka čim se ispiše. | Uvek |
 | `ANSIBLE_FORCE_COLOR` | `True`, da bi log zadržao boje i bez terminala. | Uvek |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Zamenite je u grupi promenljivih da biste uključili proveru ključa hosta. | Uvek |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Kako se provera uključuje, pogledajte u odeljku [Provera SSH ključa hosta](/user-guide/apps/ansible#ssh-host-key-checking). | Uvek |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, da paralelni zadaci ne bi delili `.ansible/`. | `home_dir_mode` je `template_dir` (podrazumevano) |
 | `ANSIBLE_CALLBACK_PLUGINS` | Pogledajte [Tokovi rada](#workflows). | Ansible zadatak u izvršavanju toka rada |
 

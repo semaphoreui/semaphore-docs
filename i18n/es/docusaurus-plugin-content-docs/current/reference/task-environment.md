@@ -29,8 +29,8 @@ Semaphore compone el entorno en este orden; cuando un nombre se repite, prevalec
 4. Las variables `SEMAPHORE_*` que identifican la tarea, el flujo de trabajo y el tipo de plantilla.
 
 Por tanto, una entrada de un grupo de variables sobrescribe `env_vars`, `HOME`, `PWD` y los valores
-predeterminados de Ansible (defina `ANSIBLE_HOST_KEY_CHECKING=True` en un grupo de variables para volver
-a activar la comprobación de claves de host), pero no las variables que Semaphore añade después.
+predeterminados de Ansible (así se vuelve a activar la
+[comprobación de claves de host SSH](/user-guide/apps/ansible#ssh-host-key-checking)), pero no las variables que Semaphore añade después.
 
 ## Todas las tareas {#every-task}
 
@@ -120,7 +120,7 @@ entrada necesitan el prefijo `TF_VAR_` en su nombre; consulte [Grupos de variabl
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`, para que la salida llegue al registro de la tarea a medida que se escribe. | Siempre |
 | `ANSIBLE_FORCE_COLOR` | `True`, para que el registro conserve sus colores sin una terminal. | Siempre |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Sobrescríbala en un grupo de variables para activar la comprobación de claves de host. | Siempre |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Para activar la comprobación, consulte [Comprobación de claves de host SSH](/user-guide/apps/ansible#ssh-host-key-checking). | Siempre |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, para que las tareas paralelas no compartan `.ansible/`. | `home_dir_mode` es `template_dir` (predeterminado) |
 | `ANSIBLE_CALLBACK_PLUGINS` | Consulte [Flujos de trabajo](#workflows). | Tarea de Ansible en una ejecución de flujo de trabajo |
 

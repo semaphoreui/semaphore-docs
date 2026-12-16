@@ -148,3 +148,120 @@ Você pode anexar várias senhas de Vault do Armazenamento de Chaves a um modelo
 ### Nível de verbosidade {#verbosity-level}
 
 Você pode ajustar a verbosidade do Ansible para uma tarefa (por exemplo, `-v`, `-vvv`) no formulário do modelo/tarefa para ajudar na solução de problemas.
+
+## Verificação da chave de host SSH {#ssh-host-key-checking}
+
+Por padrão, o Semaphore executa o Ansible com a verificação da chave de host SSH desativada: uma tarefa se conecta a qualquer máquina que responda no endereço do inventário, com qualquer chave de host. Hosts novos funcionam sem preparação, mas a tarefa não fica protegida contra uma máquina que se faça passar por um dos seus hosts. Para que o Ansible recuse um host cuja chave é desconhecida ou mudou, ative a verificação e forneça ao Semaphore um arquivo `known_hosts` com as chaves dos seus hosts.
+
+Esta seção se aplica a tarefas executadas no servidor ou em um runner com o executor local. Os [executores Docker e Kubernetes](/admin-guide/executors#limitations) não verificam chaves de host. As chaves de host dos servidores git são uma configuração separada: consulte `ssh.strict_host_key_checking` e `ssh.known_hosts_file` na [referência de configuração](/reference/configuration#git).
+
+### Ativar a verificação {#turn-host-key-checking-on}
+
+Defina duas variáveis de ambiente para o processo do Ansible:
+
+| Variável | Valor | Por quê |
+| --- | --- | --- |
+| `ANSIBLE_HOST_KEY_CHECKING` | `True` | O Semaphore a define como `False`, e o Ansible então manda o ssh aceitar qualquer chave. |
+| `ANSIBLE_SSH_COMMON_ARGS` | `-o StrictHostKeyChecking=yes` | As imagens Docker oficiais desativam a verificação também na configuração de ssh do sistema. Esta opção a sobrescreve. |
+
+As duas são necessárias: com apenas uma delas, a tarefa continua se conectando a um host com chave desconhecida.
+
+Defina-as em um destes dois lugares:
+
+- **Para todos os projetos**: em `env_vars` do arquivo de configuração do servidor e de cada runner.
+
+  ```json
+  {
+    "env_vars": {
+      "ANSIBLE_HOST_KEY_CHECKING": "True",
+      "ANSIBLE_SSH_COMMON_ARGS": "-o StrictHostKeyChecking=yes"
+    }
+  }
+  ```
+
+  O mesmo como variável de ambiente do servidor ou do runner:
+
+  ```bash
+  export SEMAPHORE_ENV_VARS='{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+  ```
+
+- **Para um modelo**: no **Environment** do [Grupo de Variáveis](/user-guide/environment) do modelo.
+
+:::warning
+Um Grupo de Variáveis sobrescreve `env_vars` (consulte [como o ambiente é montado](/reference/task-environment#how-the-environment-is-built)). Qualquer pessoa que possa editar um Grupo de Variáveis de um projeto pode desativar a verificação novamente para os modelos que o utilizam.
+:::
+
+### Configurar o known_hosts {#set-up-known-hosts}
+
+O ssh procura a chave de um host no arquivo do sistema `/etc/ssh/ssh_known_hosts`. O arquivo precisa existir no servidor do Semaphore e em cada runner que executa tarefas do Ansible: em uma instalação de alta disponibilidade, em cada nó.
+
+1. Colete as chaves dos hosts:
+
+   ```bash
+   ssh-keyscan -t ed25519 web1.example.com web2.example.com 10.0.0.15 > known_hosts
+   ```
+
+   Use o endereço ao qual o Ansible se conecta: o valor de `ansible_host` ou, quando `ansible_host` não está definido, o nome do host no inventário. Um host listado no inventário pelo endereço IP precisa de uma entrada para o endereço IP. Para um host com porta SSH fora do padrão, adicione `-p <porta>`; a entrada é então escrita como `[host]:port`.
+
+2. Confira as chaves. O `ssh-keyscan` aceita a chave que a rede devolver, portanto compare as impressões digitais das chaves coletadas:
+
+   ```bash
+   ssh-keygen -lf known_hosts
+   ```
+
+   com a impressão digital exibida no próprio host, por um canal em que você confia (por exemplo, o console dele):
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+3. Instale o arquivo.
+
+   - **Instalação por pacote ou binário**: copie-o para `/etc/ssh/ssh_known_hosts`, com proprietário `root` e modo `644`. O usuário com o qual o Semaphore é executado pode lê-lo, mas não alterá-lo; assim, uma tarefa não consegue adicionar uma chave própria.
+   - **Docker**: monte-o no contêiner como somente leitura.
+
+     ```yaml
+     services:
+       semaphore:
+         image: semaphoreui/semaphore:latest
+         environment:
+           SEMAPHORE_ENV_VARS: '{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+         volumes:
+           - ./known_hosts:/etc/ssh/ssh_known_hosts:ro
+     ```
+
+4. Execute uma tarefa e confira o resultado:
+
+   | Chave de host | Resultado |
+   | --- | --- |
+   | Está no arquivo e confere | A tarefa é executada como antes. |
+   | Não está no arquivo | O host fica `UNREACHABLE`: `No ED25519 host key is known for <host> and you have requested strict checking.` |
+   | É diferente da que está no arquivo | O host fica `UNREACHABLE`: `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` |
+
+### Manter o known_hosts atualizado {#keep-known-hosts-up-to-date}
+
+- **Host novo**: colete e confira a chave dele como descrito acima e acrescente a linha ao arquivo.
+- **Host reinstalado ou chave trocada**: remova a entrada antiga com `ssh-keygen -R web1.example.com -f known_hosts` e depois adicione a chave nova.
+- **Muitos hosts ou hosts de vida curta**: assine as chaves de host com uma autoridade certificadora SSH e confie nela em uma única linha, em vez de listar cada host: `@cert-authority *.example.com ssh-ed25519 AAAA...`.
+
+Atualize o arquivo no servidor e em cada runner.
+
+### Outro arquivo ou confiança na primeira conexão {#another-known-hosts-file}
+
+Para manter as chaves em outro arquivo, adicione o caminho dele às opções do ssh:
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/semaphore/known_hosts
+```
+
+Para que o ssh registre a chave de um host na primeira conexão e a recuse somente se ela mudar depois, use `accept-new` com um arquivo no qual o usuário do Semaphore possa escrever e que sobreviva a uma reinicialização (no Docker, um arquivo em um volume):
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/var/lib/semaphore/known_hosts
+```
+
+Nesse modo a primeira conexão a um host não é verificada, e o servidor e cada runner mantêm o próprio arquivo.
+
+:::note
+Em um projeto que usa a [configuração de hosts](/user-guide/host-config), o Semaphore passa seus próprios `--ssh-common-args` ao Ansible, e eles substituem `ANSIBLE_SSH_COMMON_ARGS`. A configuração com `/etc/ssh/ssh_known_hosts` continua funcionando: o ssh volta então ao comportamento padrão, que também recusa um host com chave desconhecida. Para outro arquivo ou `accept-new`, defina as mesmas opções também em `ANSIBLE_SSH_EXTRA_ARGS`.
+:::

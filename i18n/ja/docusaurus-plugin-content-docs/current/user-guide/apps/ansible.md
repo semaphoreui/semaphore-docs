@@ -148,3 +148,120 @@ playbook 内のホストに対する認証は、インベントリのキース�
 ### 詳細度レベル {#verbosity-level}
 
 トラブルシューティングに役立てるため、テンプレートやタスクのフォームからタスクごとに Ansible の詳細度（たとえば `-v`、`-vvv`）を調整できます。
+
+## SSH ホストキーの検証 {#ssh-host-key-checking}
+
+デフォルトでは、Semaphore は SSH ホストキーの検証を無効にして Ansible を実行します。タスクは、インベントリのアドレスで応答するマシンであれば、ホストキーが何であっても接続します。新しいホストは準備なしで使えますが、あなたのホストになりすましたマシンからタスクは保護されません。キーが未知のホストやキーが変わったホストを Ansible に拒否させるには、検証を有効にし、ホストのキーを収めた `known_hosts` ファイルを Semaphore に与えます。
+
+このセクションは、サーバー上、またはローカルエグゼキューターを使うランナー上で実行されるタスクに適用されます。[Docker エグゼキューターと Kubernetes エグゼキューター](/admin-guide/executors#limitations)はホストキーを検証しません。git サーバーのホストキーは別の設定です。[設定リファレンス](/reference/configuration#git)の `ssh.strict_host_key_checking` と `ssh.known_hosts_file` を参照してください。
+
+### 検証を有効にする {#turn-host-key-checking-on}
+
+Ansible のプロセスに 2 つの環境変数を設定します。
+
+| 変数 | 値 | 理由 |
+| --- | --- | --- |
+| `ANSIBLE_HOST_KEY_CHECKING` | `True` | Semaphore はこれを `False` に設定しており、その場合 Ansible は ssh にどのキーでも受け入れるよう指示します。 |
+| `ANSIBLE_SSH_COMMON_ARGS` | `-o StrictHostKeyChecking=yes` | 公式の Docker イメージは、システムの ssh 設定でも検証を無効にしています。このオプションがそれを上書きします。 |
+
+両方が必要です。片方だけでは、タスクはキーが未知のホストにも引き続き接続します。
+
+次の 2 か所のどちらかで設定します。
+
+- **すべてのプロジェクト**: サーバーと各ランナーの設定ファイルの `env_vars`。
+
+  ```json
+  {
+    "env_vars": {
+      "ANSIBLE_HOST_KEY_CHECKING": "True",
+      "ANSIBLE_SSH_COMMON_ARGS": "-o StrictHostKeyChecking=yes"
+    }
+  }
+  ```
+
+  サーバーまたはランナーの環境変数で同じ設定をする場合:
+
+  ```bash
+  export SEMAPHORE_ENV_VARS='{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+  ```
+
+- **1 つのテンプレート**: テンプレートの[変数グループ](/user-guide/environment)の **Environment**。
+
+:::warning
+変数グループは `env_vars` を上書きします ([環境が組み立てられる仕組み](/reference/task-environment#how-the-environment-is-built)を参照)。プロジェクトの変数グループを編集できる人は誰でも、それを使うテンプレートの検証を再び無効にできます。
+:::
+
+### known_hosts を設定する {#set-up-known-hosts}
+
+ssh は、システム全体のファイル `/etc/ssh/ssh_known_hosts` でホストのキーを探します。このファイルは、Semaphore サーバーと、Ansible タスクを実行するすべてのランナーに必要です。高可用性構成では、すべてのノードに必要です。
+
+1. ホストのキーを収集します。
+
+   ```bash
+   ssh-keyscan -t ed25519 web1.example.com web2.example.com 10.0.0.15 > known_hosts
+   ```
+
+   Ansible が接続するアドレスを使います。`ansible_host` の値、または `ansible_host` が設定されていない場合はインベントリ内のホスト名です。インベントリに IP アドレスで記載されているホストには、IP アドレスのエントリが必要です。標準以外の SSH ポートを使うホストには `-p <ポート>` を追加します。その場合、エントリは `[host]:port` の形式で書き込まれます。
+
+2. キーを確認します。`ssh-keyscan` はネットワークが返したキーをそのまま受け取るため、収集したキーのフィンガープリントを比較します。
+
+   ```bash
+   ssh-keygen -lf known_hosts
+   ```
+
+   これを、信頼できる経路 (たとえばホストのコンソール) を使って各ホスト自身で出力したフィンガープリントと比較します。
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+3. ファイルを配置します。
+
+   - **パッケージまたはバイナリでのインストール**: `/etc/ssh/ssh_known_hosts` にコピーし、所有者を `root`、モードを `644` にします。Semaphore を実行するユーザーはファイルを読めますが変更はできないため、タスクが独自のキーを追加することはできません。
+   - **Docker**: 読み取り専用でコンテナにマウントします。
+
+     ```yaml
+     services:
+       semaphore:
+         image: semaphoreui/semaphore:latest
+         environment:
+           SEMAPHORE_ENV_VARS: '{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+         volumes:
+           - ./known_hosts:/etc/ssh/ssh_known_hosts:ro
+     ```
+
+4. タスクを実行して結果を確認します。
+
+   | ホストキー | 結果 |
+   | --- | --- |
+   | ファイルにあり、一致する | タスクはこれまでどおり実行されます。 |
+   | ファイルにない | ホストは `UNREACHABLE` になります: `No ED25519 host key is known for <host> and you have requested strict checking.` |
+   | ファイルの内容と異なる | ホストは `UNREACHABLE` になります: `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` |
+
+### known_hosts を最新に保つ {#keep-known-hosts-up-to-date}
+
+- **新しいホスト**: 上記の手順でキーを収集して確認し、その行をファイルに追記します。
+- **再インストールしたホスト、またはキーを交換したホスト**: `ssh-keygen -R web1.example.com -f known_hosts` で古いエントリを削除してから、新しいキーを追加します。
+- **多数のホスト、または短命なホスト**: SSH 認証局でホストキーに署名し、ホストを 1 つずつ列挙する代わりに、1 行で認証局を信頼します: `@cert-authority *.example.com ssh-ed25519 AAAA...`。
+
+ファイルは、サーバーとすべてのランナーで更新してください。
+
+### 別のファイル、または初回接続時の信頼 {#another-known-hosts-file}
+
+キーを別のファイルで管理するには、そのパスを ssh のオプションに追加します。
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/semaphore/known_hosts
+```
+
+初回接続時に ssh がホストのキーを記録し、あとで変わった場合にだけ拒否するようにするには、`accept-new` を使い、Semaphore のユーザーが書き込めて再起動後も残るファイル (Docker ではボリューム上のファイル) を指定します。
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/var/lib/semaphore/known_hosts
+```
+
+このモードでは、ホストへの初回接続は検証されません。また、サーバーと各ランナーはそれぞれ自分のファイルを持ちます。
+
+:::note
+[ホスト設定](/user-guide/host-config)を使うプロジェクトでは、Semaphore が独自の `--ssh-common-args` を Ansible に渡し、それが `ANSIBLE_SSH_COMMON_ARGS` を置き換えます。`/etc/ssh/ssh_known_hosts` を使う構成は引き続き動作します。その場合 ssh はデフォルトの動作に戻り、キーが未知のホストをやはり拒否するためです。別のファイルや `accept-new` を使う場合は、同じオプションを `ANSIBLE_SSH_EXTRA_ARGS` にも設定してください。
+:::

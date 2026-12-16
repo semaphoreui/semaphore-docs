@@ -29,7 +29,7 @@ Semaphore assembles the environment in this order; when a name repeats, the last
 4. The `SEMAPHORE_*` variables that identify the task, the workflow and the template type.
 
 A Variable Group entry therefore overrides `env_vars`, `HOME`, `PWD` and the Ansible defaults
-(set `ANSIBLE_HOST_KEY_CHECKING=True` in a Variable Group to turn host key checking back on),
+(this is how [SSH host key checking](/user-guide/apps/ansible#ssh-host-key-checking) is turned back on),
 but not the variables Semaphore adds after it.
 
 ## Every task {#every-task}
@@ -120,7 +120,7 @@ the `TF_VAR_` prefix in their name; see [Variable Groups](/user-guide/environmen
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`, so the output reaches the task log as it is written. | Always |
 | `ANSIBLE_FORCE_COLOR` | `True`, so the log keeps its colors without a terminal. | Always |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`. Override it in a Variable Group to turn host key checking on. | Always |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`. To turn the checking on, see [SSH host key checking](/user-guide/apps/ansible#ssh-host-key-checking). | Always |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, so parallel tasks do not share `.ansible/`. | `home_dir_mode` is `template_dir` (default) |
 | `ANSIBLE_CALLBACK_PLUGINS` | See [Workflows](#workflows). | Ansible task in a workflow run |
 

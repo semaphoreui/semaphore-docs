@@ -28,7 +28,7 @@ Semaphore 按以下顺序组装环境；名称重复时，以最后一个值为�
 4. 标识任务、工作流和模板类型的 `SEMAPHORE_*` 变量。
 
 因此，变量组中的条目会覆盖 `env_vars`、`HOME`、`PWD` 和 Ansible 默认值
-（在变量组中设置 `ANSIBLE_HOST_KEY_CHECKING=True` 即可重新开启主机密钥检查），
+（重新开启 [SSH 主机密钥检查](/user-guide/apps/ansible#ssh-host-key-checking)就是利用这一点），
 但不会覆盖 Semaphore 在它之后添加的变量。
 
 ## 所有任务 {#every-task}
@@ -118,7 +118,7 @@ Terraform、OpenTofu 和 Terragrunt 两者都得不到。
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`，使输出一经写出就进入任务日志。 | 始终 |
 | `ANSIBLE_FORCE_COLOR` | `True`，使日志在没有终端的情况下也保留颜色。 | 始终 |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`。在变量组中覆盖它即可开启主机密钥检查。 | 始终 |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`。如何开启检查，请参阅 [SSH 主机密钥检查](/user-guide/apps/ansible#ssh-host-key-checking)。 | 始终 |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`，使并行任务不共用 `.ansible/`。 | `home_dir_mode` 为 `template_dir`（默认） |
 | `ANSIBLE_CALLBACK_PLUGINS` | 参阅[工作流](#workflows)。 | 工作流运行中的 Ansible 任务 |
 

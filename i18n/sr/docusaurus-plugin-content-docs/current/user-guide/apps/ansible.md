@@ -148,3 +148,120 @@ Autentifikacija hostova u playbook-u obavlja se pomoću referenci na korisnike i
 ### Nivo detaljnosti {#verbosity-level}
 
 Detaljnost Ansible izlaza za zadatak (na primer `-v`, `-vvv`) možete podesiti u formi šablona/zadatka radi lakšeg rešavanja problema.
+
+## Provera SSH ključa hosta {#ssh-host-key-checking}
+
+Semaphore podrazumevano pokreće Ansible sa isključenom proverom SSH ključa hosta: zadatak se povezuje sa bilo kojom mašinom koja odgovara na adresi iz inventara, sa bilo kojim ključem hosta. Novi hostovi rade bez pripreme, ali zadatak nije zaštićen od mašine koja se predstavlja kao jedan od vaših hostova. Da bi Ansible odbio host čiji je ključ nepoznat ili se promenio, uključite proveru i dajte Semaphore-u datoteku `known_hosts` sa ključevima vaših hostova.
+
+Ovaj odeljak važi za zadatke koji se izvršavaju na serveru ili na runneru sa lokalnim executorom. [Docker i Kubernetes executori](/admin-guide/executors#limitations) ne proveravaju ključeve hostova. Ključevi hostova git servera su zasebno podešavanje: pogledajte `ssh.strict_host_key_checking` i `ssh.known_hosts_file` u [referenci konfiguracije](/reference/configuration#git).
+
+### Uključivanje provere {#turn-host-key-checking-on}
+
+Postavite dve promenljive okruženja za Ansible proces:
+
+| Promenljiva | Vrednost | Zašto |
+| --- | --- | --- |
+| `ANSIBLE_HOST_KEY_CHECKING` | `True` | Semaphore je postavlja na `False`, pa Ansible tada nalaže ssh-u da prihvati bilo koji ključ. |
+| `ANSIBLE_SSH_COMMON_ARGS` | `-o StrictHostKeyChecking=yes` | Zvanične Docker slike isključuju proveru i u sistemskoj ssh konfiguraciji. Ova opcija je nadjačava. |
+
+Potrebne su obe: sa samo jednom od njih zadatak se i dalje povezuje sa hostom čiji je ključ nepoznat.
+
+Postavite ih na jednom od dva mesta:
+
+- **Za sve projekte**: u `env_vars` konfiguracione datoteke servera i svakog runnera.
+
+  ```json
+  {
+    "env_vars": {
+      "ANSIBLE_HOST_KEY_CHECKING": "True",
+      "ANSIBLE_SSH_COMMON_ARGS": "-o StrictHostKeyChecking=yes"
+    }
+  }
+  ```
+
+  Isto to kao promenljiva okruženja servera ili runnera:
+
+  ```bash
+  export SEMAPHORE_ENV_VARS='{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+  ```
+
+- **Za jedan šablon**: u **Environment** [grupe promenljivih](/user-guide/environment) šablona.
+
+:::warning
+Grupa promenljivih nadjačava `env_vars` (pogledajte [kako se gradi okruženje](/reference/task-environment#how-the-environment-is-built)). Svako ko može da menja grupu promenljivih projekta može ponovo da isključi proveru za šablone koji je koriste.
+:::
+
+### Podešavanje known_hosts {#set-up-known-hosts}
+
+ssh traži ključ hosta u sistemskoj datoteci `/etc/ssh/ssh_known_hosts`. Datoteka mora da postoji na Semaphore serveru i na svakom runneru koji izvršava Ansible zadatke: u postavci visoke dostupnosti, na svakom čvoru.
+
+1. Prikupite ključeve hostova:
+
+   ```bash
+   ssh-keyscan -t ed25519 web1.example.com web2.example.com 10.0.0.15 > known_hosts
+   ```
+
+   Koristite adresu sa kojom se Ansible povezuje: vrednost `ansible_host` ili, kada `ansible_host` nije postavljen, ime hosta u inventaru. Hostu koji je u inventaru naveden IP adresom potreban je unos za IP adresu. Za host sa nestandardnim SSH portom dodajte `-p <port>`; unos se tada zapisuje kao `[host]:port`.
+
+2. Proverite ključeve. `ssh-keyscan` uzima ključ koji mreža vrati, zato uporedite otiske prikupljenih ključeva:
+
+   ```bash
+   ssh-keygen -lf known_hosts
+   ```
+
+   sa otiskom ispisanim na samom hostu, preko kanala kojem verujete (na primer preko njegove konzole):
+
+   ```bash
+   ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+   ```
+
+3. Instalirajte datoteku.
+
+   - **Instalacija iz paketa ili binarne datoteke**: kopirajte je u `/etc/ssh/ssh_known_hosts`, sa vlasnikom `root` i dozvolama `644`. Korisnik pod kojim Semaphore radi može da je čita, ali ne i da je menja, pa zadatak ne može da doda sopstveni ključ.
+   - **Docker**: montirajte je u kontejner samo za čitanje.
+
+     ```yaml
+     services:
+       semaphore:
+         image: semaphoreui/semaphore:latest
+         environment:
+           SEMAPHORE_ENV_VARS: '{"ANSIBLE_HOST_KEY_CHECKING":"True","ANSIBLE_SSH_COMMON_ARGS":"-o StrictHostKeyChecking=yes"}'
+         volumes:
+           - ./known_hosts:/etc/ssh/ssh_known_hosts:ro
+     ```
+
+4. Pokrenite zadatak i proverite rezultat:
+
+   | Ključ hosta | Rezultat |
+   | --- | --- |
+   | Nalazi se u datoteci i poklapa se | Zadatak se izvršava kao i ranije. |
+   | Nije u datoteci | Host je `UNREACHABLE`: `No ED25519 host key is known for <host> and you have requested strict checking.` |
+   | Razlikuje se od onog u datoteci | Host je `UNREACHABLE`: `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` |
+
+### Održavanje known_hosts {#keep-known-hosts-up-to-date}
+
+- **Novi host**: prikupite i proverite njegov ključ kao što je gore opisano i dodajte red u datoteku.
+- **Ponovo instaliran host ili zamenjen ključ**: uklonite stari unos komandom `ssh-keygen -R web1.example.com -f known_hosts`, a zatim dodajte novi ključ.
+- **Mnogo hostova ili kratkotrajni hostovi**: potpišite ključeve hostova SSH sertifikacionim telom i verujte mu u jednom redu umesto da navodite svaki host: `@cert-authority *.example.com ssh-ed25519 AAAA...`.
+
+Ažurirajte datoteku na serveru i na svakom runneru.
+
+### Druga datoteka ili poverenje pri prvom povezivanju {#another-known-hosts-file}
+
+Da biste ključeve čuvali u drugoj datoteci, dodajte njenu putanju u ssh opcije:
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/semaphore/known_hosts
+```
+
+Da bi ssh zapamtio ključ hosta pri prvom povezivanju i odbio ga samo ako se kasnije promeni, koristite `accept-new` sa datotekom u koju Semaphore korisnik može da piše i koja preživljava ponovno pokretanje (u Docker-u, datoteka na volumenu):
+
+```
+ANSIBLE_SSH_COMMON_ARGS=-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/var/lib/semaphore/known_hosts
+```
+
+U ovom režimu prvo povezivanje sa hostom se ne proverava, a server i svaki runner vode sopstvenu datoteku.
+
+:::note
+U projektu koji koristi [konfiguraciju hostova](/user-guide/host-config), Semaphore prosleđuje Ansible-u sopstvene `--ssh-common-args`, i oni zamenjuju `ANSIBLE_SSH_COMMON_ARGS`. Postavka sa `/etc/ssh/ssh_known_hosts` nastavlja da radi: ssh se tada vraća na podrazumevano ponašanje, koje takođe odbija host sa nepoznatim ključem. Za drugu datoteku ili `accept-new`, postavite iste opcije i u `ANSIBLE_SSH_EXTRA_ARGS`.
+:::

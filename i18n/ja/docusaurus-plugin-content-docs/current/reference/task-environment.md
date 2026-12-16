@@ -16,7 +16,7 @@ description: Semaphore がタスクのプロセス (Ansible、Terraform、Bash�
 3. タスクの変数: テンプレートの[変数グループ](/user-guide/environment)の**環境変数** (Environment)、種類が*環境変数*のシークレット、`SEMAPHORE_JWT`、ターゲットが*環境変数*の[サーベイ変数](/user-guide/task-templates/survey-vars#pass-variable-as-target)、続いて、以下に示すアプリ固有の変数と認証情報の変数。
 4. タスク、ワークフロー、テンプレートの種類を識別する `SEMAPHORE_*` 変数。
 
-したがって、変数グループの項目は `env_vars`、`HOME`、`PWD`、Ansible のデフォルト値を上書きします (ホストキーの検証を再び有効にするには、変数グループで `ANSIBLE_HOST_KEY_CHECKING=True` を設定します)。ただし、Semaphore がそのあとに追加する変数は上書きできません。
+したがって、変数グループの項目は `env_vars`、`HOME`、`PWD`、Ansible のデフォルト値を上書きします ([SSH ホストキーの検証](/user-guide/apps/ansible#ssh-host-key-checking)を再び有効にするときは、この仕組みを使います)。ただし、Semaphore がそのあとに追加する変数は上書きできません。
 
 ## すべてのタスク {#every-task}
 
@@ -97,7 +97,7 @@ Terraform が入力変数として読み込む必要がある変数グループ�
 | --- | --- | --- |
 | `PYTHONUNBUFFERED` | `1`。出力が書き込まれると同時にタスクログに届くようにします。 | 常に |
 | `ANSIBLE_FORCE_COLOR` | `True`。ターミナルがなくてもログの色が保たれるようにします。 | 常に |
-| `ANSIBLE_HOST_KEY_CHECKING` | `False`。ホストキーの検証を有効にするには、変数グループで上書きします。 | 常に |
+| `ANSIBLE_HOST_KEY_CHECKING` | `False`。検証を有効にする方法は [SSH ホストキーの検証](/user-guide/apps/ansible#ssh-host-key-checking)を参照してください。 | 常に |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`。並列に実行されるタスクが `.ansible/` を共有しないようにします。 | `home_dir_mode` が `template_dir` (デフォルト) |
 | `ANSIBLE_CALLBACK_PLUGINS` | [ワークフロー](#workflows)を参照してください。 | ワークフローの実行に属する Ansible タスク |
 
