@@ -7,7 +7,7 @@ description: Git 저장소의 Ansible 인벤토리 파일에서 호스트, 그�
 
 호스트가 이미 Ansible 인벤토리 파일에 정의되어 있다면, 그 파일을 [관리형 인벤토리](/user-guide/inventory#managed-inventory)의 소스로 추가하세요. Semaphore가 파일을 읽어 인벤토리의 호스트, 그룹, 변수를 파일과 같은 상태로 유지하므로 직접 복사할 필요가 없습니다.
 
-Active Directory에서 호스트를 읽으려면 [Active Directory에서 호스트 가져오기](/user-guide/inventory/active-directory-source)를 참조하세요.
+Active Directory에서 호스트를 읽으려면 [Active Directory에서 호스트 가져오기](/user-guide/inventory/active-directory-source)를 참조하세요. NetBox의 경우 [NetBox에서 호스트 가져오기](/user-guide/inventory/netbox-source)를 참조하세요.
 
 ## 시작하기 전에 {#before-you-begin}
 
