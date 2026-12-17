@@ -7,7 +7,7 @@ description: Наполните управляемый инвентарь хос
 
 Если ваши хосты уже описаны в файле инвентаря Ansible, добавьте этот файл как источник [управляемого инвентаря](/user-guide/inventory#managed-inventory). Semaphore читает файл и приводит хосты, группы и переменные инвентаря в соответствие с ним, поэтому копировать их вручную не нужно.
 
-Чтобы читать хосты из Active Directory, см. [Импорт хостов из Active Directory](/user-guide/inventory/active-directory-source).
+Чтобы читать хосты из Active Directory, см. [Импорт хостов из Active Directory](/user-guide/inventory/active-directory-source). Для NetBox см. [Импорт хостов из NetBox](/user-guide/inventory/netbox-source).
 
 ## Прежде чем начать {#before-you-begin}
 
