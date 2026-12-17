@@ -25,7 +25,8 @@ Add Active Directory as a source of a [managed inventory](/user-guide/inventory#
    - **Account**: the key with the service account.
    - **Folders**: the folders to read, for example `OU=Servers,DC=corp,DC=example,DC=com`. Empty means the whole domain.
    - **Connection to Windows servers**: WinRM (5985), SSH, or **Do not set**.
-4. Click **Sync**.
+4. Click **Check connection** to see how many hosts and groups the source will bring. Nothing is saved.
+5. Click **Sync**.
 
 Under **Advanced**:
 

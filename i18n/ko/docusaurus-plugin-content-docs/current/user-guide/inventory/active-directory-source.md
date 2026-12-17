@@ -25,7 +25,8 @@ Active Directory를 [관리형 인벤토리](/user-guide/inventory#managed-inven
    - **계정**: 서비스 계정이 들어 있는 키.
    - **폴더**: 읽을 폴더. 예: `OU=Servers,DC=corp,DC=example,DC=com`. 비어 있으면 도메인 전체입니다.
    - **Windows 서버 연결**: WinRM (5985), SSH 또는 **설정 안 함**.
-4. **Sync**를 클릭합니다.
+4. **Check connection**을 클릭하면 소스가 가져올 호스트와 그룹 수를 볼 수 있습니다. 아무것도 저장되지 않습니다.
+5. **Sync**를 클릭합니다.
 
 **고급** 항목:
 
