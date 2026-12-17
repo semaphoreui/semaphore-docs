@@ -35,7 +35,7 @@ Para uma tarefa com ID `42`, o runner cria, no namespace dele:
 | Secret | `<pod>-vault` | Senhas do Ansible vault. |
 | Secret | `<pod>-extra-vars` | `values.json` com as variáveis extras. |
 | Secret | `<pod>-env` | Segredos do Variable Group do tipo *Environment variable* e `SEMAPHORE_JWT`, injetados com `envFrom`. |
-| ConfigMap | `<pod>-inventory` | Um inventário estático. |
+| ConfigMap | `<pod>-inventory` | Um inventário estático. Um inventário maior que 1 MiB não cabe em um ConfigMap, então o runner o grava no Pod por meio de `pods/exec`. |
 
 Somente os objetos de que a tarefa precisa são criados. Todos levam o rótulo
 `semaphoreui.com/runner=semaphore`; o Pod também tem `semaphoreui.com/task-id=42`. O
@@ -81,6 +81,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -284,8 +287,9 @@ contrário, `IfNotPresent`.
 - **Sem acesso à API para as tarefas.** Com o padrão `service_account: default`, o Pod da
   tarefa recebe o token da conta default do namespace. Use uma conta dedicada com
   `automountServiceAccountToken: false`.
-- **Um namespace só para o Semaphore.** O runner não consegue ler nada, mas pode criar
-  e excluir Pods e Secrets nele; não compartilhe o namespace com outras cargas de trabalho.
+- **Um namespace só para o Semaphore.** O runner não consegue ler Secrets. Ele pode criar
+  e excluir Pods e Secrets nele e executar comandos nos Pods. Não compartilhe o namespace
+  com outras cargas de trabalho.
 - **Segredos** são Secrets do Kubernetes separados por tarefa, montados somente leitura
   (segredos de ambiente via `envFrom`, então os valores não ficam na spec do Pod) e
   excluídos com o Pod. Quem pode ler Secrets no namespace pode lê-los enquanto a tarefa

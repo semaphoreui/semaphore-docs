@@ -35,7 +35,7 @@ sidebar_custom_props:
 | Secret | `<pod>-vault` | Пароли Ansible vault. |
 | Secret | `<pod>-extra-vars` | `values.json` с дополнительными переменными. |
 | Secret | `<pod>-env` | Секреты Variable Group типа *Environment variable* и `SEMAPHORE_JWT`, подключаются через `envFrom`. |
-| ConfigMap | `<pod>-inventory` | Статический инвентарь. |
+| ConfigMap | `<pod>-inventory` | Статический инвентарь. Инвентарь больше 1 MiB не помещается в ConfigMap, поэтому раннер записывает его в Pod через `pods/exec`. |
 
 Создаются только объекты, нужные задаче. Все они помечены меткой
 `semaphoreui.com/runner=semaphore`; у Pod'а также есть `semaphoreui.com/task-id=42`.
@@ -80,6 +80,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -286,9 +289,9 @@ spec:
 - **Никакого доступа к API для задач.** С `service_account: default` по умолчанию Pod
   задачи получает токен аккаунта default пространства имён. Используйте отдельный аккаунт
   с `automountServiceAccountToken: false`.
-- **Пространство имён только для Semaphore.** Раннер ничего не может читать, но может
-  создавать и удалять там Pod'ы и Secrets; не делите это пространство имён с другими
-  нагрузками.
+- **Пространство имён только для Semaphore.** Раннер не может читать Secrets. Он может
+  создавать и удалять там Pod'ы и Secrets и выполнять команды в Pod'ах. Не делите это
+  пространство имён с другими нагрузками.
 - **Секреты** — это отдельные Secrets Kubernetes для каждой задачи, смонтированные только
   для чтения (секреты окружения — через `envFrom`, поэтому их значений нет в спецификации
   Pod'а) и удаляемые вместе с Pod'ом. Тот, кто может читать Secrets в пространстве имён,
