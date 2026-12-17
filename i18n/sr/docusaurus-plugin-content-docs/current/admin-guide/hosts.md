@@ -17,10 +17,9 @@ projekte, a njegova kartica navodi projekte i zadatke koji su stigli do njega.
 
 ## Broj iz licence {#license-count}
 
-Vaša licenca uključuje određen broj hostova. Red **Nodes** u dijalogu **Pretplata i naplata**
-prikazuje koliko ih je u upotrebi, na primer `42 / 50`. Host je u upotrebi kada je Ansible zadatak
-stigao do njega u poslednjih mesec dana i niko ga nije ukinuo. Host koji je oduvek bio nedostupan nije
-u upotrebi.
+Stranica **Hosts** prikazuje koliko je hostova u upotrebi. Ovaj broj možete videti pre kupovine
+licence, da biste izabrali pravi plan. Host je u upotrebi kada je Ansible zadatak stigao do njega u
+poslednjih mesec dana i niko ga nije ukinuo. Host koji je oduvek bio nedostupan nije u upotrebi.
 
 Hostovi koji nisu u upotrebi na listi prikazuju **Not counted**. U broj se vraćaju sami čim zadatak
 sledeći put stigne do njih.

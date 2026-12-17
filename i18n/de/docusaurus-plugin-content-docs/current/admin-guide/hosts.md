@@ -18,8 +18,8 @@ haben.
 
 ## Lizenzzählung {#license-count}
 
-Ihre Lizenz enthält eine Anzahl von Hosts. Die Zeile **Nodes** unter **Abonnement & Abrechnung** zeigt,
-wie viele in Verwendung sind, zum Beispiel `42 / 50`. Ein Host ist in Verwendung, wenn ihn ein
+Die Seite **Hosts** zeigt, wie viele Hosts in Verwendung sind. Diese Zahl können Sie schon vor dem
+Kauf einer Lizenz sehen, um den passenden Plan zu wählen. Ein Host ist in Verwendung, wenn ihn ein
 Ansible-Task im letzten Monat erreicht hat und ihn niemand außer Betrieb genommen hat. Ein Host, der
 immer nur nicht erreichbar war, ist nicht in Verwendung.
 
