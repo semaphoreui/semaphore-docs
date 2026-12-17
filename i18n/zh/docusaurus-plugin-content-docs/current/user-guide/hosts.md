@@ -20,6 +20,7 @@ sidebar_custom_props:
 - **Search** 按名称查找主机。
 - **Failing now** 显示最近一次运行失败的主机。**Unreachable** 显示 Ansible 无法连接的主机。**Not seen 30 days** 显示一个月内没有任务触达的主机。
 - **Template** 将列表缩小到某个模板的主机。
+- **Inventory** 将列表缩小到某个清单的任务所到达的主机。
 
 **Inventories** 列显示项目中声明了该主机的托管清单。点击某个清单可打开其 **Hosts** 标签页。
 

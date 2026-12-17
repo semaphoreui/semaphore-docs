@@ -23,6 +23,8 @@ Semaphore UI 既可以从服务器上 Semaphore 用户拥有读取权限的文�
 | `managed` | 在 Web UI 中以记录的形式管理主机和变量。参见 [托管清单](#managed-inventory)。 |
 | `terraform-workspace`、`tofu-workspace`、`terragrunt-workspace` | 不是 Ansible 清单：供 [Terraform/OpenTofu](./apps/terraform/workspaces) 和 [Terragrunt](./apps/terragrunt) 模板使用的工作区。 |
 
+点击静态清单或文件清单的名称，可在 [Hosts](/user-guide/hosts) 页面查看其任务触达的主机 <Pro />。
+
 ## 创建清单 {#creating-an-inventory}
 1. 点击 Key Store 选项卡，确认你已拥有 login_password 或 ssh 类型的密钥
 2. 点击 Inventory 选项卡，然后点击 New Inventory

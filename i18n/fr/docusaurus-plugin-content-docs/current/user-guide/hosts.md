@@ -31,6 +31,7 @@ avoir quitté votre inventaire, avec son historique.
   hôtes auxquels Ansible n'a pas pu se connecter. **Not seen 30 days** affiche les hôtes qu'aucune
   tâche n'a touchés depuis un mois.
 - **Template** restreint la liste aux hôtes d'un seul modèle.
+- **Inventory** restreint la liste aux hôtes atteints par les tâches d'un inventaire.
 
 La colonne **Inventories** affiche les inventaires gérés du projet dans lesquels l'hôte est déclaré. Cliquez sur un inventaire pour ouvrir son onglet **Hosts**.
 

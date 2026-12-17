@@ -23,6 +23,8 @@ Le informazioni sulle credenziali sono disponibili nella sezione [Key Store](key
 | `managed` | Host e variabili sono gestiti come record nell'interfaccia web. Vedere [Inventory gestito](#managed-inventory). |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Non è un Inventory di Ansible: è un workspace per i Task Template [Terraform/OpenTofu](./apps/terraform/workspaces) e [Terragrunt](./apps/terragrunt). |
 
+Fare clic sul nome di un Inventory statico o di tipo file per vedere gli host raggiunti dai suoi Task nella pagina [Hosts](/user-guide/hosts) <Pro />.
+
 ## Creazione di un Inventory {#creating-an-inventory}
 1. Fare clic sulla scheda Key Store e verificare di disporre di una chiave di tipo login_password o ssh
 2. Fare clic sulla scheda Inventory e poi su Nuovo Inventory

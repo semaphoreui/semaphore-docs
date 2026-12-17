@@ -23,6 +23,8 @@ Managed 인벤토리는 호스트와 변수를 레코드로 보관하며, 웹 GU
 | `managed` | 호스트와 변수를 웹 UI에서 레코드로 관리합니다. [Managed 인벤토리](#managed-inventory)를 참조하십시오. |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Ansible 인벤토리가 아니라 [Terraform/OpenTofu](./apps/terraform/workspaces) 및 [Terragrunt](./apps/terragrunt) 템플릿을 위한 워크스페이스입니다. |
 
+정적 인벤토리 또는 파일 인벤토리의 이름을 클릭하면 해당 인벤토리의 작업이 도달한 호스트를 [Hosts](/user-guide/hosts) 페이지에서 볼 수 있습니다 <Pro />.
+
 ## 인벤토리 생성 {#creating-an-inventory}
 1. 키 저장소 탭을 클릭하고 login_password 또는 ssh 유형의 키가 있는지 확인합니다
 2. 인벤토리 탭을 클릭하고 새 인벤토리를 클릭합니다

@@ -23,6 +23,8 @@ Managed インベントリは、ホストと変数をレコードとして保持
 | `managed` | ホストと変数を Web UI でレコードとして管理します。[Managed インベントリ](#managed-inventory) を参照してください。 |
 | `terraform-workspace`、`tofu-workspace`、`terragrunt-workspace` | Ansible のインベントリではなく、[Terraform/OpenTofu](./apps/terraform/workspaces) と [Terragrunt](./apps/terragrunt) テンプレート用のワークスペースです。 |
 
+静的インベントリまたはファイルインベントリの名前をクリックすると、そのインベントリのタスクが到達したホストが [Hosts](/user-guide/hosts) ページに表示されます <Pro />。
+
 ## インベントリの作成 {#creating-an-inventory}
 1. キーストアタブをクリックし、login_password または ssh タイプのキーがあることを確認します
 2. インベントリタブをクリックし、「新しいインベントリ」をクリックします

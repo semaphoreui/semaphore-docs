@@ -23,6 +23,8 @@ Semaphore UI может читать инвентарь либо из файла
 | `managed` | Хосты и переменные хранятся как записи и редактируются в веб-интерфейсе. См. [Управляемый инвентарь](#managed-inventory). |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Не инвентарь Ansible: рабочее пространство для шаблонов [Terraform/OpenTofu](./apps/terraform/workspaces) и [Terragrunt](./apps/terragrunt). |
 
+Нажмите на имя статического или файлового инвентаря, чтобы увидеть хосты, до которых дошли его задачи, на странице [Hosts](/user-guide/hosts) <Pro />.
+
 ## Создание инвентаря {#creating-an-inventory}
 1. Откройте вкладку Key Store и убедитесь, что у вас есть ключ типа login_password или ssh
 2. Откройте вкладку Inventory и нажмите New Inventory
