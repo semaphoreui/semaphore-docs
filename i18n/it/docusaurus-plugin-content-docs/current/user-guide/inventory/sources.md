@@ -7,6 +7,8 @@ description: Riempi un inventario gestito con host, gruppi e variabili da un fil
 
 Se i tuoi host sono già descritti in un file di inventario Ansible, aggiungi quel file come sorgente di un [inventario gestito](/user-guide/inventory#managed-inventory). Semaphore legge il file e mantiene host, gruppi e variabili dell’inventario allineati ad esso, senza copiarli a mano.
 
+Per leggere gli host da Active Directory, vedi [Importare host da Active Directory](/user-guide/inventory/active-directory-source).
+
 ## Prima di iniziare {#before-you-begin}
 
 - Un inventario gestito e un repository del progetto che contiene il file di inventario. Vengono usati il branch e la chiave di accesso del repository.
