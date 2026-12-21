@@ -87,6 +87,12 @@ Na aba **Tasks** de um modelo, cada linha tem um botão de **reexecução**. Ele
 
 ![Tarefas do modelo com os botões de reexecução](/assets/template-tasks.webp)
 
+### Somente nos hosts com falha {#only-on-the-failed-hosts}
+
+Quando uma tarefa Ansible falhou em alguns hosts ou não conseguiu se conectar a eles, a janela tem a caixa **Somente nos hosts com falha** com o número desses hosts. Marque-a para executar o playbook somente nesses hosts. Em um inventário grande isso economiza tempo: uma tarefa que falhou em 100 hosts de 30.000 é repetida nesses 100.
+
+Os hosts vêm da tarefa que você executa novamente, não da última tarefa do modelo. Os hosts que estão somente em plays aos quais essa tarefa não chegou não estão entre eles; por isso, execute a tarefa inteira novamente se o playbook parou antes do último play. A aba **Details** da nova tarefa mostra qual tarefa ela repete.
+
 ## Onde as tarefas são listadas {#where-tasks-are-listed}
 
 - **Dashboard → History**: todas as tarefas do projeto, consulte [Histórico](./projects/history).

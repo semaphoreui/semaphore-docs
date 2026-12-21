@@ -93,6 +93,12 @@ On the **Tasks** tab of a template every row has a **rerun** button. It opens th
 
 ![Template tasks with rerun buttons](/assets/template-tasks.webp)
 
+### Only on the failed hosts {#only-on-the-failed-hosts}
+
+When an Ansible task failed on some hosts or could not reach them, the dialog has the checkbox **Only on the failed hosts** with the number of such hosts. Tick it to run the playbook on those hosts only. On a large inventory this saves time: a task that failed on 100 hosts out of 30,000 is repeated on the 100.
+
+The hosts are taken from the task you run again, not from the latest task of the template. Hosts that are only in plays that task did not get to are not among them, so run the whole task again when the playbook stopped before its last play. The **Details** tab of the new task shows which task it repeats.
+
 ## Where tasks are listed {#where-tasks-are-listed}
 
 - **Dashboard → History**: all tasks of the project, see [History](./projects/history).

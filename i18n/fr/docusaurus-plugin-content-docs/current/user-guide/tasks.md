@@ -87,6 +87,12 @@ Dans l'onglet **Tâches** d'un modèle, chaque ligne possède un bouton de **rel
 
 ![Tâches du modèle avec les boutons de relance](/assets/template-tasks.webp)
 
+### Uniquement sur les hôtes en échec {#only-on-the-failed-hosts}
+
+Lorsqu'une tâche Ansible a échoué sur certains hôtes ou n'a pas pu les joindre, la boîte de dialogue contient la case **Uniquement sur les hôtes en échec** avec le nombre de ces hôtes. Cochez-la pour exécuter le playbook sur ces hôtes seulement. Sur un grand inventaire, cela fait gagner du temps : une tâche qui a échoué sur 100 hôtes parmi 30 000 est relancée sur ces 100.
+
+Les hôtes proviennent de la tâche que vous relancez, et non de la dernière tâche du modèle. Les hôtes présents uniquement dans des plays que cette tâche n'a pas atteints n'en font pas partie : relancez donc la tâche entière si le playbook s'est arrêté avant son dernier play. L'onglet **Détails** de la nouvelle tâche indique quelle tâche elle répète.
+
 ## Où les tâches sont listées {#where-tasks-are-listed}
 
 - **Tableau de bord → Historique** : toutes les tâches du projet, voir [Historique](./projects/history).
