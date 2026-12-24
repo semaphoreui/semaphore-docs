@@ -87,6 +87,12 @@ Na kartici **Zadaci** (Tasks) šablona svaki red ima dugme **ponovo pokreni** (r
 
 ![Zadaci šablona sa dugmadima za ponovno pokretanje](/assets/template-tasks.webp)
 
+### Samo na hostovima sa greškom {#only-on-the-failed-hosts}
+
+Kada Ansible zadatak nije uspeo na nekim hostovima ili nije mogao da se poveže sa njima, dijalog sadrži polje za potvrdu **Only on the failed hosts** (samo na hostovima sa greškom) sa brojem takvih hostova. Označite ga da biste pokrenuli playbook samo na tim hostovima. Na velikom inventaru to štedi vreme: zadatak koji nije uspeo na 100 od 30.000 hostova ponavlja se na tih 100.
+
+Hostovi se uzimaju iz zadatka koji ponovo pokrećete, a ne iz poslednjeg zadatka šablona. Hostovi koji su samo u delovima playbook-a (plays) do kojih taj zadatak nije stigao nisu među njima, pa ponovo pokrenite ceo zadatak ako se playbook zaustavio pre poslednjeg dela. Kartica **Detalji** (Details) novog zadatka pokazuje koji zadatak se ponavlja.
+
 ## Gde su zadaci navedeni {#where-tasks-are-listed}
 
 - **Kontrolna tabla → Istorija** (Dashboard → History): svi zadaci projekta, pogledajte [Istorija](./projects/history).

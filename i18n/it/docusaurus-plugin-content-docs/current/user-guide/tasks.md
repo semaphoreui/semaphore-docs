@@ -87,6 +87,12 @@ Nella scheda **Tasks** di un Task Template ogni riga dispone di un pulsante di *
 
 ![Task del Task Template con i pulsanti di riesecuzione](/assets/template-tasks.webp)
 
+### Solo sugli host non riusciti {#only-on-the-failed-hosts}
+
+Quando un task Ansible non è riuscito su alcuni host o non è riuscito a raggiungerli, la finestra di dialogo contiene la casella **Solo sugli host non riusciti** con il numero di tali host. Selezionatela per eseguire il playbook solo su quegli host. Su un inventario grande questo fa risparmiare tempo: un task non riuscito su 100 host su 30.000 viene ripetuto su quei 100.
+
+Gli host sono presi dal task che rieseguite, non dall'ultimo task del Task Template. Gli host presenti solo nei play a cui quel task non è arrivato non sono inclusi, quindi rieseguite l'intero task se il playbook si è fermato prima dell'ultimo play. La scheda **Details** del nuovo task mostra quale task ripete.
+
 ## Dove sono elencati i Task {#where-tasks-are-listed}
 
 - **Dashboard → History**: tutti i Task del Project, vedere [Cronologia](./projects/history).

@@ -87,6 +87,12 @@ En la pestaña **Tareas** de una plantilla, cada fila tiene un botón de **reeje
 
 ![Tareas de la plantilla con botones de reejecución](/assets/template-tasks.webp)
 
+### Solo en los hosts con errores {#only-on-the-failed-hosts}
+
+Cuando una tarea de Ansible ha fallado en algunos hosts o no ha podido conectarse a ellos, el cuadro de diálogo tiene la casilla **Solo en los hosts con errores** con el número de esos hosts. Márquela para ejecutar el playbook solo en esos hosts. En un inventario grande esto ahorra tiempo: una tarea que falló en 100 hosts de 30 000 se repite en esos 100.
+
+Los hosts se toman de la tarea que vuelve a ejecutar, no de la última tarea de la plantilla. Los hosts que solo están en plays a los que esa tarea no llegó no están entre ellos, así que ejecute la tarea completa de nuevo si el playbook se detuvo antes de su último play. La pestaña **Detalles** de la nueva tarea muestra qué tarea repite.
+
 ## Dónde se listan las tareas {#where-tasks-are-listed}
 
 - **Panel de control → Historial**: todas las tareas del proyecto; consulte [Historial](./projects/history).
