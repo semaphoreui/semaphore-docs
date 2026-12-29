@@ -60,8 +60,8 @@ Semaphore собирает окружение в следующем порядк
 | `SEMAPHORE_WORKFLOW_ID` | ID рабочего процесса. | Задача принадлежит запуску рабочего процесса |
 | `SEMAPHORE_WORKFLOW_VERSION` | Версия запуска рабочего процесса. | У запуска есть версия |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | Задан `web_host` |
-| `SEMAPHORE_OUTPUTS_FILE` | Путь к файлу, в который задача записывает свои [выходные данные](/user-guide/workflows#producing-outputs). | Задача принадлежит запуску рабочего процесса; исполнители Docker и Kubernetes её не задают |
-| `ANSIBLE_CALLBACK_PLUGINS` | Значение, которое было бы у задачи и так (из группы переменных или `env_vars`, иначе путь Ansible по умолчанию, в режиме `template_dir` — с `.ansible` отдельного шаблона), плюс каталог callback-плагина, который превращает `set_stats` в выходные данные. | Задача Ansible, принадлежащая запуску рабочего процесса |
+| `SEMAPHORE_OUTPUTS_FILE` | Путь к файлу, в который задача записывает свои [выходные данные](/user-guide/workflows#producing-outputs). | Локальный исполнитель, запуск в рабочем процессе или шаблон с объявленными выходными данными |
+| `ANSIBLE_CALLBACK_PLUGINS` | Значение, которое было бы у задачи и так (из группы переменных или `env_vars`, иначе путь Ansible по умолчанию, в режиме `template_dir` — с `.ansible` отдельного шаблона), плюс каталог callback-плагина, который превращает `set_stats` в выходные данные. | Локальный исполнитель, запуск в рабочем процессе или шаблон с объявленными выходными данными |
 
 ## Шаблоны сборки и развёртывания {#build-and-deploy-templates}
 
@@ -122,7 +122,7 @@ Terraform, OpenTofu и Terragrunt не получают ни того, ни др
 | `ANSIBLE_FORCE_COLOR` | `True`, чтобы лог сохранял цвета без терминала. | Всегда |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. Как включить проверку — в разделе [Проверка SSH-ключей хостов](/user-guide/apps/ansible#ssh-host-key-checking). | Всегда |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, чтобы параллельные задачи не делили один `.ansible/`. | `home_dir_mode` равен `template_dir` (по умолчанию) |
-| `ANSIBLE_CALLBACK_PLUGINS` | См. [Рабочие процессы](#workflows). | Задача Ansible в запуске рабочего процесса |
+| `ANSIBLE_CALLBACK_PLUGINS` | См. [Рабочие процессы](#workflows). | Локальный исполнитель, запуск в рабочем процессе или шаблон с объявленными выходными данными |
 
 Переменные группы переменных также передаются `ansible-galaxy`, когда он устанавливает
 зависимости репозитория.

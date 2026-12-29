@@ -117,9 +117,9 @@ Template di quel nodo con gli output del nodo precedente. Non vengono passati fi
 
 ### Produzione degli output {#producing-outputs}
 
-Ogni Task avviato da un'esecuzione del Workflow riceve la variabile d'ambiente `SEMAPHORE_OUTPUTS_FILE`:
-il percorso di un file vuoto creato solo per quel Task. Tutto ciò che il Task vi scrive come oggetto
-JSON diventa il suo output.
+In **Output** del modello di task, inserisci fino a 100 nomi distinti e premi Invio dopo ciascuno. L’editor li suggerisce prima della prima esecuzione. Solo i valori selezionati appaiono in **Dettagli → Output** in caso di successo, anche per i task autonomi. Se la lista è vuota, i workflow raccolgono tutti gli output e i task autonomi nessuno.
+
+L’executor locale fornisce a questi task il percorso di un file vuoto dedicato in `SEMAPHORE_OUTPUTS_FILE`. Scrivi nel file un oggetto JSON. Semaphore convalida l’intero oggetto prima di selezionare le chiavi.
 
 | Applicazione | Come vengono prodotti gli output |
 |-----|--------------------------|

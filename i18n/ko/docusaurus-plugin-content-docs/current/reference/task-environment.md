@@ -60,8 +60,8 @@ Semaphore가 그 뒤에 추가하는 변수는 재정의하지 못합니다.
 | `SEMAPHORE_WORKFLOW_ID` | 워크플로의 ID. | 작업이 워크플로 실행에 속함 |
 | `SEMAPHORE_WORKFLOW_VERSION` | 워크플로 실행의 버전. | 실행에 버전이 있음 |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | `web_host`가 설정됨 |
-| `SEMAPHORE_OUTPUTS_FILE` | 작업이 [출력](/user-guide/workflows#producing-outputs)을 기록하는 파일의 경로. | 작업이 워크플로 실행에 속함. Docker 및 Kubernetes 익스큐터는 설정하지 않음 |
-| `ANSIBLE_CALLBACK_PLUGINS` | 작업이 원래 가졌을 값(변수 그룹 또는 `env_vars`의 값, 없으면 Ansible의 기본 경로이며 `template_dir` 모드에서는 템플릿별 `.ansible`을 사용)에 `set_stats`를 출력으로 바꿔 주는 콜백 플러그인의 디렉터리를 더한 값. | 워크플로 실행에 속한 Ansible 작업 |
+| `SEMAPHORE_OUTPUTS_FILE` | 작업이 [출력](/user-guide/workflows#producing-outputs)을 기록하는 파일의 경로. | 로컬 실행기에서 워크플로 실행 또는 템플릿에 출력이 선언된 경우 |
+| `ANSIBLE_CALLBACK_PLUGINS` | 작업이 원래 가졌을 값(변수 그룹 또는 `env_vars`의 값, 없으면 Ansible의 기본 경로이며 `template_dir` 모드에서는 템플릿별 `.ansible`을 사용)에 `set_stats`를 출력으로 바꿔 주는 콜백 플러그인의 디렉터리를 더한 값. | 로컬 실행기에서 워크플로 실행 또는 템플릿에 출력이 선언된 경우 |
 
 ## 빌드 및 배포 템플릿 {#build-and-deploy-templates}
 
@@ -122,7 +122,7 @@ Terraform이 입력 변수로 읽어야 하는 변수 그룹 시크릿과 설문
 | `ANSIBLE_FORCE_COLOR` | `True`. 터미널이 없어도 로그의 색상이 유지됩니다. | 항상 |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. 검사를 켜는 방법은 [SSH 호스트 키 검사](/user-guide/apps/ansible#ssh-host-key-checking)를 참고하세요. | 항상 |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`. 병렬 작업이 `.ansible/`을 공유하지 않게 합니다. | `home_dir_mode`가 `template_dir`(기본값)임 |
-| `ANSIBLE_CALLBACK_PLUGINS` | [워크플로](#workflows)를 참고하세요. | 워크플로 실행에 속한 Ansible 작업 |
+| `ANSIBLE_CALLBACK_PLUGINS` | [워크플로](#workflows)를 참고하세요. | 로컬 실행기에서 워크플로 실행 또는 템플릿에 출력이 선언된 경우 |
 
 변수 그룹의 변수는 `ansible-galaxy`가 리포지토리의 요구 사항을 설치할 때에도
 전달됩니다.

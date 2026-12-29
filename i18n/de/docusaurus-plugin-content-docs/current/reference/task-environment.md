@@ -62,8 +62,8 @@ Ein Task, der von einem Workflow-Lauf gestartet wurde, erhält außerdem:
 | `SEMAPHORE_WORKFLOW_ID` | ID des Workflows. | Task gehört zu einem Workflow-Lauf |
 | `SEMAPHORE_WORKFLOW_VERSION` | Version des Workflow-Laufs. | Der Lauf hat eine Version |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | `web_host` ist gesetzt |
-| `SEMAPHORE_OUTPUTS_FILE` | Pfad der Datei, in die der Task seine [Outputs](/user-guide/workflows#producing-outputs) schreibt. | Task gehört zu einem Workflow-Lauf; wird von den Docker- und Kubernetes-Executoren nicht gesetzt |
-| `ANSIBLE_CALLBACK_PLUGINS` | Der Wert, den der Task ohnehin gehabt hätte (aus einer Variablengruppe oder `env_vars`, sonst der Standardpfad von Ansible, im Modus `template_dir` mit dem `.ansible` des jeweiligen Templates), plus das Verzeichnis des Callback-Plugins, das `set_stats` in Outputs umwandelt. | Ansible-Task, der zu einem Workflow-Lauf gehört |
+| `SEMAPHORE_OUTPUTS_FILE` | Pfad der Datei, in die der Task seine [Outputs](/user-guide/workflows#producing-outputs) schreibt. | Lokaler Executor mit Workflow oder im Template deklarierten Outputs |
+| `ANSIBLE_CALLBACK_PLUGINS` | Der Wert, den der Task ohnehin gehabt hätte (aus einer Variablengruppe oder `env_vars`, sonst der Standardpfad von Ansible, im Modus `template_dir` mit dem `.ansible` des jeweiligen Templates), plus das Verzeichnis des Callback-Plugins, das `set_stats` in Outputs umwandelt. | Lokaler Executor mit Workflow oder im Template deklarierten Outputs |
 
 ## Build- und Deploy-Templates {#build-and-deploy-templates}
 
@@ -125,7 +125,7 @@ brauchen das Präfix `TF_VAR_` im Namen; siehe [Variablengruppen](/user-guide/en
 | `ANSIBLE_FORCE_COLOR` | `True`, damit das Protokoll auch ohne Terminal seine Farben behält. | Immer |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. Wie Sie die Prüfung einschalten, steht unter [Prüfung der SSH-Hostschlüssel](/user-guide/apps/ansible#ssh-host-key-checking). | Immer |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, damit sich parallele Tasks `.ansible/` nicht teilen. | `home_dir_mode` ist `template_dir` (Standard) |
-| `ANSIBLE_CALLBACK_PLUGINS` | Siehe [Workflows](#workflows). | Ansible-Task in einem Workflow-Lauf |
+| `ANSIBLE_CALLBACK_PLUGINS` | Siehe [Workflows](#workflows). | Lokaler Executor mit Workflow oder im Template deklarierten Outputs |
 
 Die Variablen der Variablengruppe werden auch an `ansible-galaxy` exportiert, wenn es die
 Requirements des Repositorys installiert.

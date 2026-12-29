@@ -46,8 +46,8 @@ description: Semaphore がタスクのプロセス (Ansible、Terraform、Bash�
 | `SEMAPHORE_WORKFLOW_ID` | ワークフローの ID。 | タスクがワークフローの実行に属している |
 | `SEMAPHORE_WORKFLOW_VERSION` | ワークフローの実行のバージョン。 | 実行にバージョンがある |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`。 | `web_host` が設定されている |
-| `SEMAPHORE_OUTPUTS_FILE` | タスクが[出力](/user-guide/workflows#producing-outputs)を書き込むファイルのパス。 | タスクがワークフローの実行に属している。Docker エグゼキューターと Kubernetes エグゼキューターでは設定されません |
-| `ANSIBLE_CALLBACK_PLUGINS` | タスクが本来持つはずだった値 (変数グループまたは `env_vars` の値、なければ Ansible のデフォルトパス。`template_dir` モードではテンプレートごとの `.ansible` を含みます) に、`set_stats` を出力に変換するコールバックプラグインのディレクトリを加えたもの。 | ワークフローの実行に属する Ansible タスク |
+| `SEMAPHORE_OUTPUTS_FILE` | タスクが[出力](/user-guide/workflows#producing-outputs)を書き込むファイルのパス。 | ローカル実行で、ワークフロー内のタスクまたは出力を宣言したテンプレートの場合 |
+| `ANSIBLE_CALLBACK_PLUGINS` | タスクが本来持つはずだった値 (変数グループまたは `env_vars` の値、なければ Ansible のデフォルトパス。`template_dir` モードではテンプレートごとの `.ansible` を含みます) に、`set_stats` を出力に変換するコールバックプラグインのディレクトリを加えたもの。 | ローカル実行で、ワークフロー内のタスクまたは出力を宣言したテンプレートの場合 |
 
 ## ビルドテンプレートとデプロイテンプレート {#build-and-deploy-templates}
 
@@ -99,7 +99,7 @@ Terraform が入力変数として読み込む必要がある変数グループ�
 | `ANSIBLE_FORCE_COLOR` | `True`。ターミナルがなくてもログの色が保たれるようにします。 | 常に |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`。検証を有効にする方法は [SSH ホストキーの検証](/user-guide/apps/ansible#ssh-host-key-checking)を参照してください。 | 常に |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`。並列に実行されるタスクが `.ansible/` を共有しないようにします。 | `home_dir_mode` が `template_dir` (デフォルト) |
-| `ANSIBLE_CALLBACK_PLUGINS` | [ワークフロー](#workflows)を参照してください。 | ワークフローの実行に属する Ansible タスク |
+| `ANSIBLE_CALLBACK_PLUGINS` | [ワークフロー](#workflows)を参照してください。 | ローカル実行で、ワークフロー内のタスクまたは出力を宣言したテンプレートの場合 |
 
 変数グループの変数は、`ansible-galaxy` がリポジトリの requirements をインストールする際にもエクスポートされます。
 

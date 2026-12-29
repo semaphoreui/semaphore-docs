@@ -118,9 +118,9 @@ No se pasan archivos, solo valores.
 
 ### Producir salidas {#producing-outputs}
 
-Cada tarea iniciada por una ejecución de flujo de trabajo recibe la variable de entorno
-`SEMAPHORE_OUTPUTS_FILE`: la ruta de un archivo vacío creado solo para esa tarea. Lo que la tarea
-escriba allí como objeto JSON se convierte en sus salidas.
+En **Salidas** de la plantilla, introduce hasta 100 nombres únicos y pulsa Intro después de cada uno. El editor los sugiere antes de la primera ejecución. Solo los valores seleccionados aparecen en **Detalles → Salidas** al finalizar con éxito, incluso en tareas independientes. Con la lista vacía, los flujos de trabajo capturan todas las salidas y las tareas independientes ninguna.
+
+El ejecutor local proporciona a estas tareas la ruta de un archivo vacío propio en `SEMAPHORE_OUTPUTS_FILE`. Escribe un objeto JSON en él. Semaphore valida el objeto completo antes de seleccionar las claves.
 
 | Aplicación | Cómo se producen las salidas |
 |-----|--------------------------|

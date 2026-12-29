@@ -120,9 +120,9 @@ des vorherigen Nodes. Es werden keine Dateien übergeben, nur Werte.
 
 ### Outputs erzeugen {#producing-outputs}
 
-Jeder von einem Workflow-Durchlauf gestartete Task erhält die Umgebungsvariable
-`SEMAPHORE_OUTPUTS_FILE`: den Pfad einer leeren Datei, die nur für diesen Task angelegt wird.
-Was der Task dort als JSON-Objekt hineinschreibt, wird zu seinen Outputs.
+Trage im Task-Template unter **Outputs** bis zu 100 eindeutige Namen ein und bestätige jeden mit der Eingabetaste. Der Workflow-Editor schlägt sie bereits vor dem ersten Lauf vor. Nur die ausgewählten Werte erscheinen nach erfolgreichem Abschluss unter **Details → Outputs**, auch bei einzelnen Tasks. Bei leerer Liste erfassen Workflows alle Outputs und einzelne Tasks keine.
+
+Der lokale Executor stellt diesen Tasks in `SEMAPHORE_OUTPUTS_FILE` den Pfad zu einer eigenen leeren Datei bereit. Schreibe ein JSON-Objekt hinein. Semaphore prüft das gesamte Objekt vor der Auswahl der Schlüssel.
 
 | App | Wie Outputs erzeugt werden |
 |-----|--------------------------|

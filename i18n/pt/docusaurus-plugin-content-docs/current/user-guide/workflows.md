@@ -118,9 +118,9 @@ nó a partir das saídas do nó anterior. Nenhum arquivo é passado, apenas valo
 
 ### Produzindo saídas {#producing-outputs}
 
-Toda tarefa iniciada por uma execução de workflow recebe a variável de ambiente `SEMAPHORE_OUTPUTS_FILE`:
-o caminho de um arquivo vazio criado somente para essa tarefa. Tudo o que a tarefa grava nele como um
-objeto JSON se torna as suas saídas.
+Em **Saídas** do modelo de tarefa, insira até 100 nomes distintos e pressione Enter após cada um. O editor sugere esses nomes antes da primeira execução. Apenas os valores selecionados aparecem em **Detalhes → Saídas** após o sucesso, inclusive em tarefas avulsas. Com a lista vazia, os workflows capturam todas as saídas e as tarefas avulsas nenhuma.
+
+O executor local fornece a essas tarefas o caminho de um arquivo vazio exclusivo em `SEMAPHORE_OUTPUTS_FILE`. Grave um objeto JSON no arquivo. O Semaphore valida o objeto inteiro antes de selecionar as chaves.
 
 | Aplicação | Como as saídas são produzidas |
 |-----|--------------------------|

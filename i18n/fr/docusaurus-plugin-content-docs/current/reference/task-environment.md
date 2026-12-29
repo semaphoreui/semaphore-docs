@@ -63,8 +63,8 @@ Une tâche démarrée par une exécution de workflow reçoit en outre :
 | `SEMAPHORE_WORKFLOW_ID` | ID du workflow. | La tâche appartient à une exécution de workflow |
 | `SEMAPHORE_WORKFLOW_VERSION` | Version de l'exécution du workflow. | L'exécution a une version |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | `web_host` est défini |
-| `SEMAPHORE_OUTPUTS_FILE` | Chemin du fichier dans lequel la tâche écrit ses [sorties](/user-guide/workflows#producing-outputs). | La tâche appartient à une exécution de workflow ; non définie par les exécuteurs Docker et Kubernetes |
-| `ANSIBLE_CALLBACK_PLUGINS` | La valeur que la tâche aurait eue (issue d'un groupe de variables ou de `env_vars`, sinon le chemin par défaut d'Ansible, avec le `.ansible` propre au modèle en mode `template_dir`), à laquelle s'ajoute le répertoire du plugin de callback qui transforme `set_stats` en sorties. | Tâche Ansible appartenant à une exécution de workflow |
+| `SEMAPHORE_OUTPUTS_FILE` | Chemin du fichier dans lequel la tâche écrit ses [sorties](/user-guide/workflows#producing-outputs). | Exécuteur local avec un workflow ou des sorties déclarées dans le modèle |
+| `ANSIBLE_CALLBACK_PLUGINS` | La valeur que la tâche aurait eue (issue d'un groupe de variables ou de `env_vars`, sinon le chemin par défaut d'Ansible, avec le `.ansible` propre au modèle en mode `template_dir`), à laquelle s'ajoute le répertoire du plugin de callback qui transforme `set_stats` en sorties. | Exécuteur local avec un workflow ou des sorties déclarées dans le modèle |
 
 ## Modèles de build et de déploiement {#build-and-deploy-templates}
 
@@ -129,7 +129,7 @@ comme variables d'entrée doivent porter le préfixe `TF_VAR_` dans leur nom ; v
 | `ANSIBLE_FORCE_COLOR` | `True`, afin que le journal conserve ses couleurs sans terminal. | Toujours |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. Pour activer la vérification, voir [Vérification des clés d'hôte SSH](/user-guide/apps/ansible#ssh-host-key-checking). | Toujours |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, afin que les tâches parallèles ne partagent pas `.ansible/`. | `home_dir_mode` vaut `template_dir` (par défaut) |
-| `ANSIBLE_CALLBACK_PLUGINS` | Voir [Workflows](#workflows). | Tâche Ansible dans une exécution de workflow |
+| `ANSIBLE_CALLBACK_PLUGINS` | Voir [Workflows](#workflows). | Exécuteur local avec un workflow ou des sorties déclarées dans le modèle |
 
 Les variables du groupe de variables sont également exportées vers `ansible-galaxy` lorsqu'il
 installe les dépendances du dépôt.

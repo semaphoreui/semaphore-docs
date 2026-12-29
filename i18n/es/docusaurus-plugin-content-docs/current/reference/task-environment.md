@@ -60,8 +60,8 @@ Una tarea iniciada por una ejecución de flujo de trabajo recibe además:
 | `SEMAPHORE_WORKFLOW_ID` | ID del flujo de trabajo. | La tarea pertenece a una ejecución de flujo de trabajo |
 | `SEMAPHORE_WORKFLOW_VERSION` | Versión de la ejecución del flujo de trabajo. | La ejecución tiene una versión |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | `web_host` está definido |
-| `SEMAPHORE_OUTPUTS_FILE` | Ruta del archivo en el que la tarea escribe sus [salidas](/user-guide/workflows#producing-outputs). | La tarea pertenece a una ejecución de flujo de trabajo; los ejecutores de Docker y Kubernetes no la establecen |
-| `ANSIBLE_CALLBACK_PLUGINS` | El valor que habría tenido la tarea (de un grupo de variables o de `env_vars`; si no, la ruta predeterminada de Ansible, con el `.ansible` propio de la plantilla en el modo `template_dir`) más el directorio del plugin de callback que convierte `set_stats` en salidas. | Tarea de Ansible que pertenece a una ejecución de flujo de trabajo |
+| `SEMAPHORE_OUTPUTS_FILE` | Ruta del archivo en el que la tarea escribe sus [salidas](/user-guide/workflows#producing-outputs). | Ejecutor local con flujo de trabajo o salidas declaradas en la plantilla |
+| `ANSIBLE_CALLBACK_PLUGINS` | El valor que habría tenido la tarea (de un grupo de variables o de `env_vars`; si no, la ruta predeterminada de Ansible, con el `.ansible` propio de la plantilla en el modo `template_dir`) más el directorio del plugin de callback que convierte `set_stats` en salidas. | Ejecutor local con flujo de trabajo o salidas declaradas en la plantilla |
 
 ## Plantillas de compilación y despliegue {#build-and-deploy-templates}
 
@@ -122,7 +122,7 @@ entrada necesitan el prefijo `TF_VAR_` en su nombre; consulte [Grupos de variabl
 | `ANSIBLE_FORCE_COLOR` | `True`, para que el registro conserve sus colores sin una terminal. | Siempre |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. Para activar la comprobación, consulte [Comprobación de claves de host SSH](/user-guide/apps/ansible#ssh-host-key-checking). | Siempre |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, para que las tareas paralelas no compartan `.ansible/`. | `home_dir_mode` es `template_dir` (predeterminado) |
-| `ANSIBLE_CALLBACK_PLUGINS` | Consulte [Flujos de trabajo](#workflows). | Tarea de Ansible en una ejecución de flujo de trabajo |
+| `ANSIBLE_CALLBACK_PLUGINS` | Consulte [Flujos de trabajo](#workflows). | Ejecutor local con flujo de trabajo o salidas declaradas en la plantilla |
 
 Las variables del grupo de variables también se exportan a `ansible-galaxy` cuando instala
 los requisitos del repositorio.

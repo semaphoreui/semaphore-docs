@@ -107,7 +107,7 @@ Todas las tareas, independientemente de su aplicación (Ansible, Terraform, Bash
 | `SEMAPHORE_WORKFLOW_URL` | Enlace a la página de la ejecución del flujo de trabajo (requiere `web_host` en la configuración del servidor) |
 | `SEMAPHORE_OUTPUTS_FILE` | Ruta del archivo en el que una tarea de flujo de trabajo escribe sus [salidas](./workflows#producing-outputs) |
 
-Las variables del flujo de trabajo no están presentes si la tarea no se inició mediante un flujo de trabajo.
+Las variables del flujo de trabajo no están presentes si la tarea no se inició mediante un flujo de trabajo. Fuera de un flujo de trabajo, solo las plantillas con salidas declaradas reciben `SEMAPHORE_OUTPUTS_FILE`.
 
 La lista completa, incluidas las variables que solo se establecen para una app y las variables auxiliares para git y SSH, está en la referencia: [Variables de entorno de la tarea](/reference/task-environment).
 

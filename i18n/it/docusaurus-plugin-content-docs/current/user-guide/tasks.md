@@ -107,7 +107,7 @@ Ogni Task, indipendentemente dall'applicazione (Ansible, Terraform, Bash, PowerS
 | `SEMAPHORE_WORKFLOW_URL` | Link alla pagina dell'esecuzione del workflow (richiede `web_host` nella configurazione del server) |
 | `SEMAPHORE_OUTPUTS_FILE` | Percorso del file in cui un Task del workflow scrive i propri [output](./workflows#producing-outputs) |
 
-Le variabili del workflow non sono presenti se il Task non è stato avviato da un workflow.
+Le variabili del workflow non sono presenti se il Task non è stato avviato da un workflow. Fuori da un workflow, solo i modelli con output dichiarati ricevono `SEMAPHORE_OUTPUTS_FILE`.
 
 L'elenco completo, incluse le variabili impostate per una sola app e le variabili ausiliarie per git e SSH, è nel riferimento: [Variabili d'ambiente delle attività](/reference/task-environment).
 

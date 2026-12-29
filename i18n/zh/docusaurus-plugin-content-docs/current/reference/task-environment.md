@@ -59,8 +59,8 @@ Semaphore 按以下顺序组装环境；名称重复时，以最后一个值为�
 | `SEMAPHORE_WORKFLOW_ID` | 工作流的 ID。 | 任务属于某次工作流运行 |
 | `SEMAPHORE_WORKFLOW_VERSION` | 工作流运行的版本。 | 该运行带有版本 |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`。 | 已设置 `web_host` |
-| `SEMAPHORE_OUTPUTS_FILE` | 任务写入其[输出](/user-guide/workflows#producing-outputs)的文件的路径。 | 任务属于某次工作流运行；Docker 和 Kubernetes 执行器不设置它 |
-| `ANSIBLE_CALLBACK_PLUGINS` | 任务原本会得到的值（来自变量组或 `env_vars`，否则为 Ansible 的默认路径；在 `template_dir` 模式下还包含每个模板各自的 `.ansible`），再加上将 `set_stats` 转换为输出的回调插件所在的目录。 | 属于某次工作流运行的 Ansible 任务 |
+| `SEMAPHORE_OUTPUTS_FILE` | 任务写入其[输出](/user-guide/workflows#producing-outputs)的文件的路径。 | 本地执行器上的工作流任务或已在模板中声明输出的任务 |
+| `ANSIBLE_CALLBACK_PLUGINS` | 任务原本会得到的值（来自变量组或 `env_vars`，否则为 Ansible 的默认路径；在 `template_dir` 模式下还包含每个模板各自的 `.ansible`），再加上将 `set_stats` 转换为输出的回调插件所在的目录。 | 本地执行器上的工作流任务或已在模板中声明输出的任务 |
 
 ## 构建与部署模板 {#build-and-deploy-templates}
 
@@ -120,7 +120,7 @@ Terraform、OpenTofu 和 Terragrunt 两者都得不到。
 | `ANSIBLE_FORCE_COLOR` | `True`，使日志在没有终端的情况下也保留颜色。 | 始终 |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`。如何开启检查，请参阅 [SSH 主机密钥检查](/user-guide/apps/ansible#ssh-host-key-checking)。 | 始终 |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`，使并行任务不共用 `.ansible/`。 | `home_dir_mode` 为 `template_dir`（默认） |
-| `ANSIBLE_CALLBACK_PLUGINS` | 参阅[工作流](#workflows)。 | 工作流运行中的 Ansible 任务 |
+| `ANSIBLE_CALLBACK_PLUGINS` | 参阅[工作流](#workflows)。 | 本地执行器上的工作流任务或已在模板中声明输出的任务 |
 
 `ansible-galaxy` 安装仓库的依赖时，变量组中的变量也会导出给它。
 

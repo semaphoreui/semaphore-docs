@@ -107,7 +107,7 @@ Chaque tâche, quelle que soit son application (Ansible, Terraform, Bash, PowerS
 | `SEMAPHORE_WORKFLOW_URL` | Lien vers la page de l'exécution du workflow (nécessite `web_host` dans la configuration du serveur) |
 | `SEMAPHORE_OUTPUTS_FILE` | Chemin du fichier dans lequel une tâche de workflow écrit ses [sorties](./workflows#producing-outputs) |
 
-Les variables de workflow sont absentes si la tâche n'a pas été démarrée par un workflow.
+Les variables de workflow sont absentes si la tâche n'a pas été démarrée par un workflow. Hors workflow, seuls les modèles qui déclarent des sorties reçoivent `SEMAPHORE_OUTPUTS_FILE`.
 
 La liste complète, y compris les variables définies pour une seule app et les variables auxiliaires pour git et SSH, se trouve dans la référence : [Variables d'environnement des tâches](/reference/task-environment).
 

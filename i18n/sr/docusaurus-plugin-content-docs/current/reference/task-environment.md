@@ -60,8 +60,8 @@ Zadatak koji pokrene izvršavanje toka rada dobija i:
 | `SEMAPHORE_WORKFLOW_ID` | ID toka rada. | Zadatak pripada izvršavanju toka rada |
 | `SEMAPHORE_WORKFLOW_VERSION` | Verzija izvršavanja toka rada. | Izvršavanje ima verziju |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | `web_host` je zadat |
-| `SEMAPHORE_OUTPUTS_FILE` | Putanja fajla u koji zadatak upisuje svoje [izlaze](/user-guide/workflows#producing-outputs). | Zadatak pripada izvršavanju toka rada; Docker i Kubernetes executori je ne postavljaju |
-| `ANSIBLE_CALLBACK_PLUGINS` | Vrednost koju bi zadatak inače imao (iz grupe promenljivih ili `env_vars`, a u suprotnom podrazumevana putanja Ansible-a, sa direktorijumom `.ansible` zasebnim za svaki šablon u režimu `template_dir`) plus direktorijum callback dodatka koji `set_stats` pretvara u izlaze. | Ansible zadatak koji pripada izvršavanju toka rada |
+| `SEMAPHORE_OUTPUTS_FILE` | Putanja fajla u koji zadatak upisuje svoje [izlaze](/user-guide/workflows#producing-outputs). | Lokalni executor uz workflow ili izlaze deklarisane u šablonu |
+| `ANSIBLE_CALLBACK_PLUGINS` | Vrednost koju bi zadatak inače imao (iz grupe promenljivih ili `env_vars`, a u suprotnom podrazumevana putanja Ansible-a, sa direktorijumom `.ansible` zasebnim za svaki šablon u režimu `template_dir`) plus direktorijum callback dodatka koji `set_stats` pretvara u izlaze. | Lokalni executor uz workflow ili izlaze deklarisane u šablonu |
 
 ## Build i deploy šabloni {#build-and-deploy-templates}
 
@@ -122,7 +122,7 @@ imati prefiks `TF_VAR_` u nazivu; pogledajte [Grupe promenljivih](/user-guide/en
 | `ANSIBLE_FORCE_COLOR` | `True`, da bi log zadržao boje i bez terminala. | Uvek |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. Kako se provera uključuje, pogledajte u odeljku [Provera SSH ključa hosta](/user-guide/apps/ansible#ssh-host-key-checking). | Uvek |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, da paralelni zadaci ne bi delili `.ansible/`. | `home_dir_mode` je `template_dir` (podrazumevano) |
-| `ANSIBLE_CALLBACK_PLUGINS` | Pogledajte [Tokovi rada](#workflows). | Ansible zadatak u izvršavanju toka rada |
+| `ANSIBLE_CALLBACK_PLUGINS` | Pogledajte [Tokovi rada](#workflows). | Lokalni executor uz workflow ili izlaze deklarisane u šablonu |
 
 Promenljive grupe promenljivih izvoze se i za `ansible-galaxy` kada instalira
 zahteve repozitorijuma.
