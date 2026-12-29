@@ -100,6 +100,8 @@ cron을 사용해 리포지토리의 새 커밋을 주기적으로 확인하고,
 
 **Skip Galaxy install**은 섹션 하단의 **Prompts** 아래에 있는 같은 이름의 체크박스를 활성화하면 작업 실행 양식에 노출할 수 있습니다. 프롬프트가 활성화되면 실행 시점에 선택한 값이 템플릿 기본값을 재정의합니다.
 
+Semaphore에 내장된 Galaxy 서버에서 컬렉션을 설치하려면 **Use the Semaphore Galaxy server**를 선택하십시오 <FeatureState feature="galaxy-server" />. 자세한 내용은 [Galaxy 서버](/admin-guide/galaxy-server)를 참고하십시오.
+
 #### 추가 Galaxy 인수 {#galaxy-extra-args}
 
 **Role install args**와 **Collection install args**(**Ansible prompts** 아래의 접을 수 있는 **Galaxy install options** 섹션에 있으며 기본적으로 접혀 있고, 옆의 카운터는 사용자 지정된 Galaxy 설정 개수를 표시함)는 각각 `ansible-galaxy role install`과 `ansible-galaxy collection install`에 플래그를 추가합니다. 두 하위 명령이 서로 다른 플래그를 허용하기 때문에 별도로 설정합니다. 예를 들어 `--pre`는 컬렉션에만 유효합니다.

@@ -139,6 +139,7 @@ Concurrency, retention, and the environment task processes run in.
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Max duration of a task in seconds.<br />**Type:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Maximum number of recent tasks stored in the database for each template.<br />**Type:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | task concurrency<br />**Type:** `integer` **Default:** `9999` |
+| `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | Galaxy server collections are downloaded from when they are neither uploaded nor cached.<br />**Default:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | JSON map which contains apps configuration.<br />**Type:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | JSON map which contains environment variables exposed to task runs.<br />**Type:** `object` |
 | `forwarded_env_vars`<br />`SEMAPHORE_FORWARDED_ENV_VARS` | Lists host environment variables copied into task runs and into the child git processes that clone and update repositories. Proxy variables are not forwarded implicitly: they reach a task only if they are named here or set in env_vars. A bare-metal (systemd) installation behind a corporate proxy therefore has to list the proxy variables explicitly, including the bypass list for internal hosts: ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"].<br />**Type:** `array` |

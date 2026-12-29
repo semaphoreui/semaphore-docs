@@ -100,6 +100,8 @@ Semaphore 不原生支持制品，它只提供任务版本管理。您需要自�
 
 通过启用该部分底部**提示**（Prompts）下的同名复选框，可以将**跳过 Galaxy 安装**显示在任务运行表单中。启用提示后，运行时选择的值会覆盖模板默认值。
 
+要从 Semaphore 内置的 Galaxy 服务器安装集合，请选择 **Use the Semaphore Galaxy server** <FeatureState feature="galaxy-server" />。更多信息请参阅 [Galaxy 服务器](/admin-guide/galaxy-server)。
+
 #### 额外的 Galaxy 参数 {#galaxy-extra-args}
 
 **角色安装参数**（Role install args）和**集合安装参数**（Collection install args）（位于 **Ansible 提示**下方可折叠的 **Galaxy 安装选项**部分；默认折叠；旁边的计数器显示已自定义的 Galaxy 设置数量）分别为 `ansible-galaxy role install` 和 `ansible-galaxy collection install` 追加参数。它们之所以分开配置，是因为这两个子命令接受的参数不同：例如 `--pre` 仅对集合有效。

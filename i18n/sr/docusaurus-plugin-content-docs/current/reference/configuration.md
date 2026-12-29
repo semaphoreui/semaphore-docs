@@ -139,6 +139,7 @@ Paralelno izvršavanje, čuvanje istorije i okruženje u kojem rade procesi zada
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Maksimalno trajanje zadatka u sekundama.<br />**Tip:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Maksimalan broj poslednjih zadataka koji se za svaki šablon čuvaju u bazi podataka.<br />**Tip:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | Maksimalan broj zadataka koji se izvršavaju istovremeno.<br />**Tip:** `integer` **Podrazumevano:** `9999` |
+| `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | Galaxy server sa kog se kolekcije preuzimaju kada nisu ni otpremljene ni keširane.<br />**Podrazumevano:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | JSON mapa sa konfiguracijom aplikacija.<br />**Tip:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | JSON mapa sa promenljivama okruženja koje se izlažu pokretanjima zadataka.<br />**Tip:** `object` |
 | `forwarded_env_vars`<br />`SEMAPHORE_FORWARDED_ENV_VARS` | Navodi promenljive okruženja hosta koje se kopiraju u pokretanja zadataka i u podređene git procese koji kloniraju i ažuriraju repozitorijume. Proksi promenljive se ne prosleđuju implicitno: do zadatka stižu samo ako su ovde navedene ili zadate u env_vars. Zato instalacija direktno na hostu (systemd) iza korporativnog proksija mora izričito da navede proksi promenljive, uključujući listu izuzetaka za interne hostove: ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"].<br />**Tip:** `array` |

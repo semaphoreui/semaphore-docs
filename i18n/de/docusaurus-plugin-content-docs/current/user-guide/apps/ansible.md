@@ -100,6 +100,8 @@ Um eine erneute Installation bei jeder Ausführung zu vermeiden, speichert Semap
 
 **Galaxy-Installation überspringen** kann im Formular zum Ausführen eines Tasks angezeigt werden, indem Sie das gleichnamige Kontrollkästchen unter **Prompts** am Ende des Bereichs aktivieren. Wenn ein Prompt aktiviert ist, überschreibt der zur Laufzeit gewählte Wert den Standardwert des Templates.
 
+Um Collections vom eingebauten Galaxy-Server von Semaphore zu installieren, wählen Sie **Use the Semaphore Galaxy server** <FeatureState feature="galaxy-server" />. Weitere Informationen finden Sie unter [Galaxy-Server](/admin-guide/galaxy-server).
+
 #### Zusätzliche Galaxy-Argumente {#galaxy-extra-args}
 
 **Argumente für die Rolleninstallation** und **Argumente für die Collection-Installation** (im ausklappbaren Bereich **Galaxy-Installationsoptionen** unterhalb von **Ansible-Prompts**; standardmäßig eingeklappt; der Zähler daneben zeigt, wie viele Galaxy-Einstellungen angepasst sind) hängen Flags an `ansible-galaxy role install` bzw. `ansible-galaxy collection install` an. Sie werden getrennt konfiguriert, weil die beiden Unterbefehle unterschiedliche Flags akzeptieren: `--pre` ist zum Beispiel nur für Collections gültig.

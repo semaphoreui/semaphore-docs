@@ -197,6 +197,8 @@ description: 감사 이벤트 형식과 모든 감사 이벤트, 그리고 각 �
 | --- | --- | --- | --- | --- | --- | --- |
 | `system.settings` | `update` | `change` | success |  | `keys` | Community |
 | `system.license` | `activate` | `change` | success, failure | `activation_failed` |  | Pro |
+| `system.galaxy_collection` | `create` | `creation` | success |  | `collection`, `version`, `source`, `sha256` | Pro |
+| `system.galaxy_collection` | `delete` | `deletion` | success |  | `collection`, `version`, `source`, `sha256` | Pro |
 | `audit.lifecycle` | `start` | `start` | success |  | `destinations` | Community |
 | `audit.retention` | `delete` | `deletion` | success |  | `deleted`, `last_seq`, `retention_days` | Community |
 | `audit.log` | `export` | `access` | success |  | `format`, `filters`, `events`, `complete` | Pro |

@@ -100,6 +100,8 @@ Da bi se izbegla ponovna instalacija pri svakom pokretanju, Semaphore čuva kont
 
 Opcija **Preskoči Galaxy instalaciju** (Skip Galaxy install) može se izložiti u formi za pokretanje zadatka uključivanjem istoimenog polja za potvrdu pod **Upiti** (Prompts) na dnu odeljka. Kada je upit uključen, vrednost izabrana pri pokretanju zamenjuje podrazumevanu vrednost šablona.
 
+Da biste instalirali kolekcije sa Galaxy servera ugrađenog u Semaphore, izaberite **Use the Semaphore Galaxy server** <FeatureState feature="galaxy-server" />. Za više informacija pogledajte [Galaxy server](/admin-guide/galaxy-server).
+
 #### Dodatni Galaxy argumenti {#galaxy-extra-args}
 
 **Argumenti za instalaciju uloga** (Role install args) i **Argumenti za instalaciju kolekcija** (Collection install args) (u sklopivom odeljku **Opcije Galaxy instalacije** (Galaxy install options) ispod **Ansible upita** (Ansible prompts); podrazumevano sklopljen; brojač pored njega pokazuje koliko je Galaxy podešavanja prilagođeno) dodaju zastavice komandama `ansible-galaxy role install` odnosno `ansible-galaxy collection install`. Konfigurišu se odvojeno jer ove dve potkomande prihvataju različite zastavice: `--pre`, na primer, važi samo za kolekcije.

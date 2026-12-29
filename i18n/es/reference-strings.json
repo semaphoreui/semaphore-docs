@@ -698,5 +698,6 @@
   "Write a backup of current access key ciphertexts to this file before re-encrypting": "Escribir en este archivo una copia de seguridad de los textos cifrados actuales de las claves de acceso antes de volver a cifrar",
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "Clave de cifrado antigua explícita (migración heredada de clave única; no es necesaria cuando la clave antigua está configurada como secundaria)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "Restaurar los textos cifrados de las claves de acceso desde un archivo de copia de seguridad en lugar de volver a cifrar",
-  "Print the version of Semaphore": "Mostrar la versión de Semaphore"
+  "Print the version of Semaphore": "Mostrar la versión de Semaphore",
+  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "Servidor Galaxy del que se descargan las colecciones cuando no están subidas ni en caché."
 }

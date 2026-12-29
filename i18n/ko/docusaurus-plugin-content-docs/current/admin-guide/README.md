@@ -44,6 +44,7 @@ MySQL 또는 PostgreSQL에 저장하고, 자격 증명은 암호화된 상태로
 | [감사 로그](/admin-guide/audit-log) | 보안 이벤트, 로컬 감사 이벤트 캡처 및 Pro의 SIEM 내보내기 기능입니다. |
 | [메트릭](/admin-guide/metrics) | Prometheus 엔드포인트와 여기서 노출되는 메트릭입니다. |
 | [알림](/admin-guide/notifications) | 알림 전달 채널입니다. 이메일, Telegram, Slack 등이 있습니다. |
+| [Galaxy 서버](/admin-guide/galaxy-server) | Semaphore에 보관하는 Ansible 컬렉션으로, 공개 컬렉션의 사본과 자체 컬렉션입니다. |
 | [라이선스](/admin-guide/license) | Pro 또는 Enterprise 구독을 활성화합니다. |
 
 ## 어디서 시작할까요 {#where-to-start}

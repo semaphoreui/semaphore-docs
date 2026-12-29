@@ -42,6 +42,7 @@ SQLite、MySQL 或 PostgreSQL 中，对凭据加密保存，并在服务器本�
 | [审计日志](/admin-guide/audit-log) | 安全事件、本地审计采集，以及 Pro 版向 SIEM 导出事件的功能。 |
 | [指标](/admin-guide/metrics) | Prometheus 端点及其暴露的指标。 |
 | [通知](/admin-guide/notifications) | 告警的投递渠道：电子邮件、Telegram、Slack 等。 |
+| [Galaxy 服务器](/admin-guide/galaxy-server) | 保存在 Semaphore 中的 Ansible 集合：公共集合的副本和你自己的集合。 |
 | [许可证](/admin-guide/license) | 激活 Pro 或 Enterprise 订阅。 |
 
 ## 从哪里开始 {#where-to-start}

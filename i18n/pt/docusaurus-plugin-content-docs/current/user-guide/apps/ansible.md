@@ -100,6 +100,8 @@ Para evitar a reinstalação a cada execução, o Semaphore armazena um checksum
 
 **Pular instalação do Galaxy** pode ser exposta no formulário de execução da tarefa habilitando a caixa de seleção de mesmo nome em **Prompts**, na parte inferior da seção. Quando um prompt está habilitado, o valor escolhido no momento da execução sobrescreve o padrão do modelo.
 
+Para instalar collections do servidor Galaxy integrado ao Semaphore, marque **Use the Semaphore Galaxy server** <FeatureState feature="galaxy-server" />. Para mais informações, veja [Servidor Galaxy](/admin-guide/galaxy-server).
+
 #### Argumentos extras do Galaxy {#galaxy-extra-args}
 
 **Argumentos de instalação de roles** e **Argumentos de instalação de collections** (na seção recolhível **Opções de instalação do Galaxy**, abaixo de **Prompts do Ansible**; recolhida por padrão; o contador ao lado mostra quantas configurações do Galaxy foram personalizadas) acrescentam flags a `ansible-galaxy role install` e `ansible-galaxy collection install`, respectivamente. Eles são configurados separadamente porque os dois subcomandos aceitam flags diferentes: `--pre`, por exemplo, é válida apenas para collections.

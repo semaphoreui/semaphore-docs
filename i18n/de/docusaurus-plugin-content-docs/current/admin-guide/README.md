@@ -47,6 +47,7 @@ Alles, was Sie auf einem bereits laufenden Server tun.
 | [Audit-Protokoll](/admin-guide/audit-log) | Sicherheitsereignisse, lokale Audit-Erfassung und Export an ein SIEM mit Pro. |
 | [Metriken](/admin-guide/metrics) | Der Prometheus-Endpunkt und die Metriken, die er bereitstellt. |
 | [Benachrichtigungen](/admin-guide/notifications) | Zustellkanäle für Alerts: E-Mail, Telegram, Slack und andere. |
+| [Galaxy-Server](/admin-guide/galaxy-server) | Ansible-Collections in Semaphore: Kopien der öffentlichen und Ihre eigenen. |
 | [Lizenz](/admin-guide/license) | Ein Pro- oder Enterprise-Abonnement aktivieren. |
 
 ## Womit Sie beginnen {#where-to-start}

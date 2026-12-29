@@ -45,6 +45,7 @@ Sve što radite na serveru koji je već pokrenut.
 | [Dnevnik revizije](/admin-guide/audit-log) | Bezbednosni događaji, lokalno beleženje revizije i Pro izvoz u SIEM. |
 | [Metrike](/admin-guide/metrics) | Prometheus endpoint i metrike koje izlaže. |
 | [Obaveštenja](/admin-guide/notifications) | Kanali za isporuku upozorenja: e-pošta, Telegram, Slack i drugi. |
+| [Galaxy server](/admin-guide/galaxy-server) | Ansible kolekcije u Semaphore-u: kopije javnih i vaše sopstvene. |
 | [Licenca](/admin-guide/license) | Aktivacija Pro ili Enterprise pretplate. |
 
 ## Odakle početi {#where-to-start}
