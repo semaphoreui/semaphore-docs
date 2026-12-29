@@ -21,6 +21,22 @@ Uma collection enviada oculta todas as versões públicas com o mesmo nome. Ning
 
 Os arquivos ficam no banco de dados do Semaphore. Todos os nós de uma instalação de alta disponibilidade fornecem as mesmas collections, e o banco de dados e seus backups crescem conforme o tamanho dos arquivos.
 
+## Ativar o servidor {#turn-on}
+
+O servidor Galaxy fica desativado por padrão. Ative-o no arquivo de configuração e reinicie o Semaphore:
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+A variável de ambiente é `SEMAPHORE_GALAXY_ENABLED`. Em uma instalação de alta disponibilidade, defina-a em todos os nós.
+
+Enquanto o servidor está desativado, a página **Galaxy server** mostra apenas como ativá-lo, e as tarefas dos modelos que o usam falham. As collections enviadas anteriormente são mantidas.
+
 ## Usar em um modelo {#use-in-a-template}
 
 1. Abra um modelo do Ansible e clique no botão de edição.
@@ -58,6 +74,7 @@ Para obter collections de outro servidor Galaxy, por exemplo na sua própria red
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

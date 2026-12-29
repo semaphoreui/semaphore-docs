@@ -699,5 +699,6 @@
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "명시적으로 지정하는 이전 암호화 키(레거시 단일 키 마이그레이션용. 이전 키가 보조 키로 설정되어 있으면 필요 없음)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "다시 암호화하는 대신 백업 파일에서 액세스 키 암호문을 복원합니다",
   "Print the version of Semaphore": "Semaphore의 버전을 출력합니다",
-  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "업로드되지도 캐시되지도 않은 컬렉션을 다운로드하는 Galaxy 서버."
+  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "업로드되지도 캐시되지도 않은 컬렉션을 다운로드하는 Galaxy 서버.",
+  "Turns the built-in Galaxy server on. It is off by default.": "내장 Galaxy 서버를 켭니다. 기본적으로 꺼져 있습니다."
 }

@@ -138,6 +138,7 @@ Semaphore 写入的目录。除数据库外，这里的一切都是可以重新�
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | 任务的最长运行时间（秒）。<br />**类型：** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | 数据库中为每个模板保留的最近任务的最大数量。<br />**类型：** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | 可同时运行的任务的最大数量。<br />**类型：** `integer` **默认值：** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | 启用内置的 Galaxy 服务器。默认关闭。<br />**类型：** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | 当集合既未上传也未缓存时，从中下载集合的 Galaxy 服务器。<br />**默认值：** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | 包含应用配置的 JSON 映射。<br />**类型：** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | 包含暴露给任务运行的环境变量的 JSON 映射。<br />**类型：** `object` |

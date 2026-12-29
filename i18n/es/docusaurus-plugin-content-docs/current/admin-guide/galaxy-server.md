@@ -21,6 +21,22 @@ Una colección subida oculta todas las versiones públicas del mismo nombre. Nad
 
 Los archivos se guardan en la base de datos de Semaphore. Todos los nodos de una instalación de alta disponibilidad entregan las mismas colecciones, y la base de datos y sus copias de seguridad crecen según el tamaño de los archivos.
 
+## Activar el servidor {#turn-on}
+
+El servidor Galaxy está desactivado de forma predeterminada. Actívelo en el archivo de configuración y reinicie Semaphore:
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+La variable de entorno es `SEMAPHORE_GALAXY_ENABLED`. En una instalación de alta disponibilidad, configúrela en todos los nodos.
+
+Mientras el servidor está desactivado, la página **Galaxy server** solo muestra cómo activarlo, y las tareas de las plantillas que lo usan fallan. Las colecciones subidas anteriormente se conservan.
+
 ## Usarlo en una plantilla {#use-in-a-template}
 
 1. Abra una plantilla de Ansible y haga clic en el botón de edición.
@@ -58,6 +74,7 @@ Para obtener las colecciones de otro servidor Galaxy, por ejemplo uno de su prop
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

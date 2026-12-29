@@ -21,6 +21,22 @@ Una collection caricata nasconde tutte le versioni pubbliche con lo stesso nome.
 
 Gli archivi sono salvati nel database di Semaphore. Tutti i nodi di un'installazione ad alta disponibilità forniscono le stesse collection, e il database e i suoi backup crescono della dimensione degli archivi.
 
+## Attivare il server {#turn-on}
+
+Il server Galaxy è disattivato per impostazione predefinita. Attivarlo nel file di configurazione e riavviare Semaphore:
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+La variabile d'ambiente è `SEMAPHORE_GALAXY_ENABLED`. In un'installazione ad alta disponibilità, impostarla su ogni nodo.
+
+Finché il server è disattivato, la pagina **Galaxy server** mostra solo come attivarlo, e i Task dei Task Template che lo usano falliscono. Le collection caricate in precedenza vengono conservate.
+
 ## Usarlo in un Task Template {#use-in-a-template}
 
 1. Aprire un Task Template Ansible e fare clic sul pulsante di modifica.
@@ -58,6 +74,7 @@ Per prendere le collection da un altro server Galaxy, ad esempio nella propria r
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

@@ -23,6 +23,22 @@ An uploaded collection hides all public versions of the same name. Nobody can re
 
 The archives are stored in the Semaphore database. All nodes of a high availability setup serve the same collections, and the database and its backups grow by the size of the archives.
 
+## Turn the server on {#turn-on}
+
+The Galaxy server is off by default. Turn it on in the configuration file and restart Semaphore:
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+The environment variable is `SEMAPHORE_GALAXY_ENABLED`. In a high availability setup, set it on every node.
+
+While the server is off, the **Galaxy server** page only shows how to turn it on, and tasks of templates that use it fail. Collections you uploaded earlier are kept.
+
 ## Use it in a template {#use-in-a-template}
 
 1. Open an Ansible template and click the edit button.
@@ -60,6 +76,7 @@ To take collections from another Galaxy server, for example one in your own netw
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

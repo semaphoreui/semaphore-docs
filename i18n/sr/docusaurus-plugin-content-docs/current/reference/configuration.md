@@ -139,6 +139,7 @@ Paralelno izvršavanje, čuvanje istorije i okruženje u kojem rade procesi zada
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Maksimalno trajanje zadatka u sekundama.<br />**Tip:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Maksimalan broj poslednjih zadataka koji se za svaki šablon čuvaju u bazi podataka.<br />**Tip:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | Maksimalan broj zadataka koji se izvršavaju istovremeno.<br />**Tip:** `integer` **Podrazumevano:** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | Uključuje ugrađeni Galaxy server. Podrazumevano je isključen.<br />**Tip:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | Galaxy server sa kog se kolekcije preuzimaju kada nisu ni otpremljene ni keširane.<br />**Podrazumevano:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | JSON mapa sa konfiguracijom aplikacija.<br />**Tip:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | JSON mapa sa promenljivama okruženja koje se izlažu pokretanjima zadataka.<br />**Tip:** `object` |

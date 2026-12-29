@@ -139,6 +139,7 @@ Semaphore が書き込むディレクトリ。データベースを除き、こ�
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | タスクの最大実行時間 (秒)。<br />**型:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | テンプレートごとにデータベースに保存される直近のタスクの最大数。<br />**型:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | 同時に実行できるタスクの最大数。<br />**型:** `integer` **デフォルト:** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | 組み込みの Galaxy サーバーを有効にします。既定では無効です。<br />**型:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | アップロードもキャッシュもされていないコレクションのダウンロード元となる Galaxy サーバー。<br />**デフォルト:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | アプリの設定を含む JSON マップ。<br />**型:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | タスクの実行に渡される環境変数を含む JSON マップ。<br />**型:** `object` |

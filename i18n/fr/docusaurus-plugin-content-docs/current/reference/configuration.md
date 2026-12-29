@@ -139,6 +139,7 @@ Simultanéité, rétention et environnement dans lequel s'exécutent les process
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Durée maximale d'une tâche, en secondes.<br />**Type :** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Nombre maximal de tâches récentes conservées dans la base de données pour chaque modèle.<br />**Type :** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | Nombre maximal de tâches exécutées en parallèle.<br />**Type :** `integer` **Par défaut :** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | Active le serveur Galaxy intégré. Il est désactivé par défaut.<br />**Type :** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | Serveur Galaxy depuis lequel les collections sont téléchargées lorsqu'elles ne sont ni envoyées ni en cache.<br />**Par défaut :** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | Objet JSON contenant la configuration des applications.<br />**Type :** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | Objet JSON contenant les variables d'environnement exposées aux exécutions de tâches.<br />**Type :** `object` |

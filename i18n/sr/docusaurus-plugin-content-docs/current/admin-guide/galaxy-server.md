@@ -21,6 +21,22 @@ Otpremljena kolekcija sakriva sve javne verzije istog imena. Niko ne može da za
 
 Arhive se čuvaju u Semaphore bazi podataka. Svi čvorovi u režimu visoke dostupnosti isporučuju iste kolekcije, a baza i njene rezervne kopije rastu za veličinu arhiva.
 
+## Uključite server {#turn-on}
+
+Galaxy server je podrazumevano isključen. Uključite ga u konfiguracionom fajlu i ponovo pokrenite Semaphore:
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+Promenljiva okruženja je `SEMAPHORE_GALAXY_ENABLED`. U režimu visoke dostupnosti podesite je na svakom čvoru.
+
+Dok je server isključen, stranica **Galaxy server** prikazuje samo kako da ga uključite, a zadaci šablona koji ga koriste završavaju se greškom. Ranije otpremljene kolekcije se čuvaju.
+
 ## Koristite ga u šablonu {#use-in-a-template}
 
 1. Otvorite Ansible šablon i kliknite dugme za izmenu.
@@ -58,6 +74,7 @@ Da biste preuzimali kolekcije sa drugog Galaxy servera, na primer iz sopstvene m
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

@@ -21,6 +21,22 @@ Semaphore には Ansible コレクション用の Galaxy サーバーが組み�
 
 アーカイブは Semaphore のデータベースに保存されます。高可用性構成のすべてのノードが同じコレクションを提供し、データベースとそのバックアップはアーカイブのサイズ分だけ大きくなります。
 
+## サーバーを有効にする {#turn-on}
+
+Galaxy サーバーは既定で無効です。設定ファイルで有効にし、Semaphore を再起動します。
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+環境変数は `SEMAPHORE_GALAXY_ENABLED` です。高可用性構成では、すべてのノードで設定してください。
+
+サーバーが無効の間、**Galaxy server** ページには有効にする方法だけが表示され、このサーバーを使うテンプレートのタスクは失敗します。以前にアップロードしたコレクションは保持されます。
+
 ## テンプレートで使用する {#use-in-a-template}
 
 1. Ansible テンプレートを開き、編集ボタンをクリックします。
@@ -58,6 +74,7 @@ Semaphore がインストールを再実行するのは、requirements ファイ
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

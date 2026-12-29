@@ -21,6 +21,22 @@ Eine hochgeladene Collection verdeckt alle öffentlichen Versionen desselben Nam
 
 Die Archive liegen in der Semaphore-Datenbank. Alle Knoten eines Hochverfügbarkeits-Setups liefern dieselben Collections aus, und die Datenbank und ihre Backups wachsen um die Größe der Archive.
 
+## Den Server einschalten {#turn-on}
+
+Der Galaxy-Server ist standardmäßig ausgeschaltet. Schalten Sie ihn in der Konfigurationsdatei ein und starten Sie Semaphore neu:
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+Die Umgebungsvariable heißt `SEMAPHORE_GALAXY_ENABLED`. In einem Hochverfügbarkeits-Setup setzen Sie sie auf jedem Knoten.
+
+Solange der Server ausgeschaltet ist, zeigt die Seite **Galaxy server** nur, wie man ihn einschaltet, und Tasks von Templates, die ihn verwenden, schlagen fehl. Bereits hochgeladene Collections bleiben erhalten.
+
 ## In einem Template verwenden {#use-in-a-template}
 
 1. Öffnen Sie ein Ansible-Template und klicken Sie auf die Schaltfläche zum Bearbeiten.
@@ -58,6 +74,7 @@ Um Collections von einem anderen Galaxy-Server zu beziehen, zum Beispiel aus Ihr
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

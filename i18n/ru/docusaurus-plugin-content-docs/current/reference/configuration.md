@@ -139,6 +139,7 @@ Semaphore сам создаёт и мигрирует свои таблицы п
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Максимальная длительность задачи в секундах.<br />**Тип:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Максимальное число последних задач, которые хранятся в базе данных для каждого шаблона.<br />**Тип:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | Максимальное число задач, выполняемых одновременно.<br />**Тип:** `integer` **По умолчанию:** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | Включает встроенный сервер Galaxy. По умолчанию он отключён.<br />**Тип:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | Сервер Galaxy, с которого скачиваются коллекции, если их не загрузили в Semaphore и нет в кеше.<br />**По умолчанию:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | JSON-объект с конфигурацией приложений.<br />**Тип:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | JSON-объект с переменными окружения, которые передаются запускам задач.<br />**Тип:** `object` |

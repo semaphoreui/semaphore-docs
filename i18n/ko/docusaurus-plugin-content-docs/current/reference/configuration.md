@@ -138,6 +138,7 @@ Semaphore가 데이터를 쓰는 디렉터리입니다. 데이터베이스를 �
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | 작업의 최대 실행 시간(초).<br />**타입:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | 템플릿별로 데이터베이스에 보관하는 최근 작업의 최대 개수.<br />**타입:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | 동시에 실행할 수 있는 작업의 최대 개수.<br />**타입:** `integer` **기본값:** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | 내장 Galaxy 서버를 켭니다. 기본적으로 꺼져 있습니다.<br />**타입:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | 업로드되지도 캐시되지도 않은 컬렉션을 다운로드하는 Galaxy 서버.<br />**기본값:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | 앱 설정을 담은 JSON 맵.<br />**타입:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | 작업 실행에 전달되는 환경 변수를 담은 JSON 맵.<br />**타입:** `object` |

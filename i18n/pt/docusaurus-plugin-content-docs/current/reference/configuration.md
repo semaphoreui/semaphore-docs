@@ -139,6 +139,7 @@ Concorrência, retenção e o ambiente em que os processos das tarefas são exec
 | `max_task_duration_sec`<br />`SEMAPHORE_MAX_TASK_DURATION_SEC` | Duração máxima de uma tarefa, em segundos.<br />**Tipo:** `integer` |
 | `max_tasks_per_template`<br />`SEMAPHORE_MAX_TASKS_PER_TEMPLATE` | Número máximo de tarefas recentes armazenadas no banco de dados para cada modelo.<br />**Tipo:** `integer` |
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | Número máximo de tarefas executadas em paralelo.<br />**Tipo:** `integer` **Padrão:** `9999` |
+| `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | Ativa o servidor Galaxy integrado. Ele fica desativado por padrão.<br />**Tipo:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | Servidor Galaxy do qual as collections são baixadas quando não foram enviadas nem estão em cache.<br />**Padrão:** `https://galaxy.ansible.com` |
 | `apps`<br />`SEMAPHORE_APPS` | Mapa JSON com a configuração dos apps.<br />**Tipo:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | Mapa JSON com as variáveis de ambiente expostas às execuções de tarefas.<br />**Tipo:** `object` |

@@ -21,6 +21,22 @@ Une collection envoyée masque toutes les versions publiques du même nom. Perso
 
 Les archives sont stockées dans la base de données de Semaphore. Tous les nœuds d'une installation haute disponibilité fournissent les mêmes collections, et la base ainsi que ses sauvegardes grossissent de la taille des archives.
 
+## Activer le serveur {#turn-on}
+
+Le serveur Galaxy est désactivé par défaut. Activez-le dans le fichier de configuration et redémarrez Semaphore :
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+La variable d'environnement est `SEMAPHORE_GALAXY_ENABLED`. Dans une installation haute disponibilité, définissez-la sur chaque nœud.
+
+Tant que le serveur est désactivé, la page **Galaxy server** indique seulement comment l'activer, et les tâches des modèles qui l'utilisent échouent. Les collections déjà envoyées sont conservées.
+
 ## Utiliser le serveur dans un modèle {#use-in-a-template}
 
 1. Ouvrez un modèle Ansible et cliquez sur le bouton de modification.
@@ -58,6 +74,7 @@ Pour prendre les collections sur un autre serveur Galaxy, par exemple dans votre
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

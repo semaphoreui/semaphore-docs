@@ -21,6 +21,22 @@ Semaphore 内置了用于 Ansible 集合的 Galaxy 服务器。它将请求转�
 
 归档文件存储在 Semaphore 数据库中。高可用部署的所有节点都提供相同的集合，数据库及其备份会随归档文件的大小而增长。
 
+## 启用服务器 {#turn-on}
+
+Galaxy 服务器默认处于关闭状态。请在配置文件中启用它，然后重启 Semaphore：
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+对应的环境变量是 `SEMAPHORE_GALAXY_ENABLED`。在高可用部署中，请在每个节点上设置。
+
+服务器关闭时，**Galaxy server** 页面仅显示启用方法，使用该服务器的模板的任务会失败。之前上传的集合会保留。
+
 ## 在模板中使用 {#use-in-a-template}
 
 1. 打开一个 Ansible 模板，点击编辑按钮。
@@ -58,6 +74,7 @@ Semaphore 内置了用于 Ansible 集合的 Galaxy 服务器。它将请求转�
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }

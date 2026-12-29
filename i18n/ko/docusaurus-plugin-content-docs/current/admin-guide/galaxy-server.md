@@ -21,6 +21,22 @@ Semaphore에는 Ansible 컬렉션용 Galaxy 서버가 내장되어 있습니다.
 
 아카이브는 Semaphore 데이터베이스에 저장됩니다. 고가용성 구성의 모든 노드가 같은 컬렉션을 제공하며, 데이터베이스와 백업은 아카이브 크기만큼 커집니다.
 
+## 서버 켜기 {#turn-on}
+
+Galaxy 서버는 기본적으로 꺼져 있습니다. 구성 파일에서 켜고 Semaphore를 다시 시작합니다.
+
+```json
+{
+  "galaxy": {
+    "enabled": true
+  }
+}
+```
+
+환경 변수는 `SEMAPHORE_GALAXY_ENABLED`입니다. 고가용성 구성에서는 모든 노드에 설정하십시오.
+
+서버가 꺼져 있는 동안 **Galaxy server** 페이지에는 켜는 방법만 표시되며, 이 서버를 사용하는 템플릿의 작업은 실패합니다. 이전에 업로드한 컬렉션은 유지됩니다.
+
 ## 템플릿에서 사용 {#use-in-a-template}
 
 1. Ansible 템플릿을 열고 편집 버튼을 클릭합니다.
@@ -58,6 +74,7 @@ Semaphore는 요구 사항 파일이나 서버 선택이 변경된 경우에만 
 ```json
 {
   "galaxy": {
+    "enabled": true,
     "upstream_url": "https://hub.example.com"
   }
 }
