@@ -82,6 +82,23 @@ Semaphore는 요구 사항 파일이나 서버 선택이 변경된 경우에만 
 
 환경 변수는 `SEMAPHORE_GALAXY_UPSTREAM_URL`입니다. 서버는 Galaxy v3 API를 지원하고 로그인 없는 다운로드를 허용해야 합니다.
 
+## 캐시 제한 {#cache}
+
+캐시된 버전은 데이터베이스에서 최대 5GB를 차지합니다. 새 버전이 들어갈 공간이 없으면 Semaphore는 가장 오래 사용되지 않은 버전부터 제거합니다. 제한을 변경하려면 구성 파일에 바이트 단위로 설정합니다. 예를 들어 10GB는 다음과 같습니다.
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+환경 변수는 `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`입니다. **Galaxy server** 페이지에서 제한 중 사용된 용량을 볼 수 있습니다.
+
+업로드된 컬렉션은 용량에 포함되지 않으며 절대 제거되지 않습니다. 최근 두 시간 이내에 사용된 버전도 제거되지 않습니다. 공간이 없어도 작업은 컬렉션을 받지만 Semaphore는 사본을 보관하지 않습니다. 공개 서버가 중단된 동안 작업에 필요한 모든 버전이 들어갈 수 있는 제한을 선택하세요.
+
 ## 제한 사항 {#limits}
 
 - 컬렉션만 제공됩니다. 역할은 계속 기존 서버에서 설치됩니다.
@@ -90,7 +107,6 @@ Semaphore는 요구 사항 파일이나 서버 선택이 변경된 경우에만 
 - [Docker 및 Kubernetes executor](/admin-guide/executors)는 `requirements.yml`을 설치하지 않습니다.
 - 옵션을 켜기 전에 원격 러너를 업데이트하십시오. 이전 버전은 이 옵션을 무시합니다.
 - 러너는 `web_host`의 주소로 연결합니다. HTTP에서는 작업 토큰이 암호화되지 않은 상태로 전송되므로 HTTPS를 사용하십시오. 사설 인증 기관을 사용하는 경우 `runner.connection.server_ca_cert_file`을 설정하십시오. `runner.connection.skip_tls_verify`는 컬렉션에 적용되지 않습니다.
-- 캐시된 버전은 자동으로 제거되지 않습니다.
 - 컬렉션 서명은 제공되지 않습니다.
 
 ## 다음 단계 {#whats-next}

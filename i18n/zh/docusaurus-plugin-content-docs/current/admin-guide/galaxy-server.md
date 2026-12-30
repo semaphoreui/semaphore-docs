@@ -82,6 +82,23 @@ Galaxy 服务器默认处于关闭状态。请在配置文件中启用它，然�
 
 对应的环境变量是 `SEMAPHORE_GALAXY_UPSTREAM_URL`。该服务器必须支持 Galaxy v3 API，并允许无需登录即可下载。
 
+## 限制缓存 {#cache}
+
+已缓存的版本在数据库中最多占用 5 GB。当新版本放不下时，Semaphore 会删除最久未使用的版本。要更改上限，请在配置文件中以字节为单位进行设置，例如 10 GB：
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+对应的环境变量是 `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`。**Galaxy server** 页面会显示上限的已用量。
+
+上传的集合不计入上限，也永远不会被删除。最近两小时内使用过的版本同样不会被删除。如果空间不足，任务仍会获得该集合，但 Semaphore 不会保留副本。请选择一个足以容纳公共服务器不可用期间任务所需全部版本的上限。
+
 ## 限制 {#limits}
 
 - 仅提供集合。角色仍从其常用服务器安装。
@@ -90,7 +107,6 @@ Galaxy 服务器默认处于关闭状态。请在配置文件中启用它，然�
 - [Docker 和 Kubernetes 执行器](/admin-guide/executors)不会安装 `requirements.yml`。
 - 启用该选项前请先更新远程运行器：旧版本会忽略它。
 - 运行器连接到 `web_host` 中的地址。请使用 HTTPS，因为通过 HTTP 发送的任务令牌未加密。如使用私有证书颁发机构，请设置 `runner.connection.server_ca_cert_file`。`runner.connection.skip_tls_verify` 不适用于集合。
-- 已缓存的版本不会自动删除。
 - 不提供集合签名。
 
 ## 下一步 {#whats-next}

@@ -82,6 +82,23 @@ Pour prendre les collections sur un autre serveur Galaxy, par exemple dans votre
 
 La variable d'environnement est `SEMAPHORE_GALAXY_UPSTREAM_URL`. Le serveur doit prendre en charge l'API Galaxy v3 et autoriser les téléchargements sans connexion.
 
+## Limiter le cache {#cache}
+
+Les versions en cache occupent au maximum 5 Go dans la base de données. Lorsqu'une nouvelle version ne tient pas, Semaphore supprime celles qui n'ont pas été utilisées depuis le plus longtemps. Pour changer la limite, indiquez-la en octets dans le fichier de configuration, par exemple 10 Go :
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+La variable d'environnement est `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`. La page **Galaxy server** indique quelle part de la limite est utilisée.
+
+Les collections envoyées ne comptent pas et ne sont jamais supprimées. Une version utilisée au cours des deux dernières heures n'est pas supprimée non plus. S'il n'y a pas de place, la tâche reçoit quand même la collection, mais Semaphore n'en garde pas de copie. Choisissez une limite qui contient toutes les versions dont vos tâches ont besoin pendant une panne du serveur public.
+
 ## Limites {#limits}
 
 - Seules les collections sont fournies. Les rôles sont toujours installés depuis leur serveur habituel.
@@ -90,7 +107,6 @@ La variable d'environnement est `SEMAPHORE_GALAXY_UPSTREAM_URL`. Le serveur doit
 - Les [exécuteurs Docker et Kubernetes](/admin-guide/executors) n'installent pas `requirements.yml`.
 - Mettez à jour les runners distants avant d'activer l'option : les anciens l'ignorent.
 - Les runners se connectent à l'adresse de `web_host`. Utilisez HTTPS, car en HTTP le jeton de la tâche est envoyé sans chiffrement. Pour une autorité de certification privée, définissez `runner.connection.server_ca_cert_file`. `runner.connection.skip_tls_verify` ne s'applique pas aux collections.
-- Les versions en cache ne sont pas supprimées automatiquement.
 - Les signatures des collections ne sont pas fournies.
 
 ## Et ensuite {#whats-next}

@@ -84,6 +84,23 @@ To take collections from another Galaxy server, for example one in your own netw
 
 The environment variable is `SEMAPHORE_GALAXY_UPSTREAM_URL`. The server must support the Galaxy v3 API and allow downloads without signing in.
 
+## Limit the cache {#cache}
+
+Cached versions take at most 5 GB in the database. When a new version does not fit, Semaphore removes the ones that were not used for the longest time. To change the limit, set it in bytes in the configuration file, for example 10 GB:
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+The environment variable is `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`. The **Galaxy server** page shows how much of the limit is used.
+
+Uploaded collections do not count and are never removed. A version used in the last two hours is not removed either. If there is no room, the task still gets the collection, but Semaphore does not keep a copy. Choose a limit that holds all the versions your tasks need while the public server is down.
+
 ## Limits {#limits}
 
 - Only collections are served. Roles are still installed from their usual server.
@@ -92,7 +109,6 @@ The environment variable is `SEMAPHORE_GALAXY_UPSTREAM_URL`. The server must sup
 - The [Docker and Kubernetes executors](/admin-guide/executors) do not install `requirements.yml`.
 - Update remote runners before you turn the option on: older ones ignore it.
 - Runners connect to the address in `web_host`. Use HTTPS, because over HTTP the token of the task is sent without encryption. For a private certificate authority, set `runner.connection.server_ca_cert_file`. `runner.connection.skip_tls_verify` does not apply to collections.
-- Cached versions are not removed automatically.
 - Collection signatures are not served.
 
 ## What's next {#whats-next}

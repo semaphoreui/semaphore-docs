@@ -699,6 +699,7 @@
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "Vecchia chiave di cifratura esplicita (migrazione legacy a chiave singola; non serve quando la vecchia chiave è configurata come secondaria)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "Ripristina i testi cifrati delle chiavi di accesso da un file di backup invece di ricifrarli",
   "Print the version of Semaphore": "Stampa la versione di Semaphore",
+  "Limits the total size of the cached collections in the database. The least recently used versions are removed first. Uploaded collections do not count and are never removed.": "Limita la dimensione totale delle collection in cache nel database. Le versioni inutilizzate da più tempo vengono rimosse per prime. Le collection caricate non contano e non vengono mai rimosse.",
   "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "Server Galaxy da cui vengono scaricate le collection quando non sono né caricate né in cache.",
   "Turns the built-in Galaxy server on. It is off by default.": "Attiva il server Galaxy integrato. È disattivato per impostazione predefinita."
 }

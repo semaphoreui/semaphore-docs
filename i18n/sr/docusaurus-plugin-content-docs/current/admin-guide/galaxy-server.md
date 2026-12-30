@@ -82,6 +82,23 @@ Da biste preuzimali kolekcije sa drugog Galaxy servera, na primer iz sopstvene m
 
 Promenljiva okruženja je `SEMAPHORE_GALAXY_UPSTREAM_URL`. Server mora da podržava Galaxy API v3 i da dozvoljava preuzimanje bez prijave.
 
+## Ograničite keš {#cache}
+
+Keširane verzije zauzimaju najviše 5 GB u bazi podataka. Kada nova verzija ne može da stane, Semaphore uklanja one koje najduže nisu korišćene. Da biste promenili ograničenje, navedite ga u bajtovima u konfiguracionom fajlu, na primer 10 GB:
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+Promenljiva okruženja je `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`. Stranica **Galaxy server** prikazuje koliki je deo ograničenja zauzet.
+
+Otpremljene kolekcije se ne računaju i nikada se ne uklanjaju. Ne uklanja se ni verzija korišćena u poslednja dva sata. Ako nema mesta, zadatak ipak dobija kolekciju, ali Semaphore ne čuva kopiju. Izaberite ograničenje u koje staju sve verzije potrebne vašim zadacima dok javni server ne radi.
+
 ## Ograničenja {#limits}
 
 - Isporučuju se samo kolekcije. Uloge se i dalje instaliraju sa uobičajenog servera.
@@ -90,7 +107,6 @@ Promenljiva okruženja je `SEMAPHORE_GALAXY_UPSTREAM_URL`. Server mora da podrž
 - [Docker i Kubernetes executori](/admin-guide/executors) ne instaliraju `requirements.yml`.
 - Ažurirajte udaljene runner-e pre uključivanja opcije: stariji je ignorišu.
 - Runner-i se povezuju na adresu iz `web_host`. Koristite HTTPS, jer se preko HTTP-a token zadatka šalje bez šifrovanja. Za privatno sertifikaciono telo podesite `runner.connection.server_ca_cert_file`. `runner.connection.skip_tls_verify` ne važi za kolekcije.
-- Keširane verzije se ne uklanjaju automatski.
 - Potpisi kolekcija se ne isporučuju.
 
 ## Šta dalje {#whats-next}

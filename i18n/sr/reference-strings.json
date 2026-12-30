@@ -699,6 +699,7 @@
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "Izričito zadat stari ključ za šifrovanje (zastarela migracija sa jednim ključem; nije potreban kada je stari ključ podešen kao sekundarni)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "Vraća šifrate pristupnih ključeva iz fajla rezervne kopije umesto ponovnog šifrovanja",
   "Print the version of Semaphore": "Ispisuje verziju Semaphore-a",
+  "Limits the total size of the cached collections in the database. The least recently used versions are removed first. Uploaded collections do not count and are never removed.": "Ograničava ukupnu veličinu keširanih kolekcija u bazi podataka. Prvo se uklanjaju verzije koje najduže nisu korišćene. Otpremljene kolekcije se ne računaju i nikada se ne uklanjaju.",
   "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "Galaxy server sa kog se kolekcije preuzimaju kada nisu ni otpremljene ni keširane.",
   "Turns the built-in Galaxy server on. It is off by default.": "Uključuje ugrađeni Galaxy server. Podrazumevano je isključen."
 }

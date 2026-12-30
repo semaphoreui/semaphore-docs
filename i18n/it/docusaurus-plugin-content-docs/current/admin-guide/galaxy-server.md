@@ -82,6 +82,23 @@ Per prendere le collection da un altro server Galaxy, ad esempio nella propria r
 
 La variabile d'ambiente è `SEMAPHORE_GALAXY_UPSTREAM_URL`. Il server deve supportare l'API Galaxy v3 e consentire i download senza accesso.
 
+## Limitare la cache {#cache}
+
+Le versioni in cache occupano al massimo 5 GB nel database. Quando una nuova versione non ci sta, Semaphore rimuove quelle inutilizzate da più tempo. Per cambiare il limite, impostarlo in byte nel file di configurazione, ad esempio 10 GB:
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+La variabile d'ambiente è `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`. La pagina **Galaxy server** mostra quanta parte del limite è in uso.
+
+Le collection caricate non contano e non vengono mai rimosse. Non viene rimossa nemmeno una versione usata nelle ultime due ore. Se non c'è spazio, il task riceve comunque la collection, ma Semaphore non ne conserva una copia. Scegliere un limite che contenga tutte le versioni necessarie ai task mentre il server pubblico non è disponibile.
+
 ## Limiti {#limits}
 
 - Vengono fornite solo le collection. I ruoli si installano ancora dal loro server abituale.
@@ -90,7 +107,6 @@ La variabile d'ambiente è `SEMAPHORE_GALAXY_UPSTREAM_URL`. Il server deve suppo
 - Gli [executor Docker e Kubernetes](/admin-guide/executors) non installano `requirements.yml`.
 - Aggiornare i Runner remoti prima di attivare l'opzione: quelli più vecchi la ignorano.
 - I Runner si connettono all'indirizzo in `web_host`. Usare HTTPS, perché con HTTP il token del Task viene inviato senza cifratura. Per un'autorità di certificazione privata, impostare `runner.connection.server_ca_cert_file`. `runner.connection.skip_tls_verify` non si applica alle collection.
-- Le versioni in cache non vengono rimosse automaticamente.
 - Le firme delle collection non vengono fornite.
 
 ## Passi successivi {#whats-next}

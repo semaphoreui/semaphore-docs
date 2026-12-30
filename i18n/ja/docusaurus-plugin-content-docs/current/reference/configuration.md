@@ -141,6 +141,7 @@ Semaphore が書き込むディレクトリ。データベースを除き、こ�
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | 同時に実行できるタスクの最大数。<br />**型:** `integer` **デフォルト:** `9999` |
 | `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | 組み込みの Galaxy サーバーを有効にします。既定では無効です。<br />**型:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | アップロードもキャッシュもされていないコレクションのダウンロード元となる Galaxy サーバー。<br />**デフォルト:** `https://galaxy.ansible.com` |
+| `galaxy.cache_max_bytes`<br />`SEMAPHORE_GALAXY_CACHE_MAX_BYTES` | データベース内のキャッシュされたコレクションの合計サイズを制限します。最も長く使われていないバージョンから削除されます。アップロードされたコレクションは含まれず、削除されることもありません。<br />**型:** `integer` **デフォルト:** `5368709120` |
 | `apps`<br />`SEMAPHORE_APPS` | アプリの設定を含む JSON マップ。<br />**型:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | タスクの実行に渡される環境変数を含む JSON マップ。<br />**型:** `object` |
 | `forwarded_env_vars`<br />`SEMAPHORE_FORWARDED_ENV_VARS` | タスクの実行、およびリポジトリをクローン・更新する子プロセスの git にコピーされる、ホストの環境変数の一覧。プロキシ変数は暗黙的には引き継がれません。ここに名前を挙げるか env_vars で設定した場合にのみタスクに渡されます。そのため、社内プロキシの背後にあるベアメタル (systemd) 環境では、内部ホスト向けの除外リストを含めて、プロキシ変数を明示的に列挙する必要があります: ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"]。<br />**型:** `array` |

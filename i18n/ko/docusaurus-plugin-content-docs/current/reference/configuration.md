@@ -140,6 +140,7 @@ Semaphore가 데이터를 쓰는 디렉터리입니다. 데이터베이스를 �
 | `max_parallel_tasks`<br />`SEMAPHORE_MAX_PARALLEL_TASKS` | 동시에 실행할 수 있는 작업의 최대 개수.<br />**타입:** `integer` **기본값:** `9999` |
 | `galaxy.enabled`<br />`SEMAPHORE_GALAXY_ENABLED` | 내장 Galaxy 서버를 켭니다. 기본적으로 꺼져 있습니다.<br />**타입:** `boolean` |
 | `galaxy.upstream_url`<br />`SEMAPHORE_GALAXY_UPSTREAM_URL` | 업로드되지도 캐시되지도 않은 컬렉션을 다운로드하는 Galaxy 서버.<br />**기본값:** `https://galaxy.ansible.com` |
+| `galaxy.cache_max_bytes`<br />`SEMAPHORE_GALAXY_CACHE_MAX_BYTES` | 데이터베이스에 캐시된 컬렉션의 총 크기를 제한합니다. 가장 오래 사용되지 않은 버전부터 제거됩니다. 업로드된 컬렉션은 포함되지 않으며 절대 제거되지 않습니다.<br />**타입:** `integer` **기본값:** `5368709120` |
 | `apps`<br />`SEMAPHORE_APPS` | 앱 설정을 담은 JSON 맵.<br />**타입:** `object` |
 | `env_vars`<br />`SEMAPHORE_ENV_VARS` | 작업 실행에 전달되는 환경 변수를 담은 JSON 맵.<br />**타입:** `object` |
 | `forwarded_env_vars`<br />`SEMAPHORE_FORWARDED_ENV_VARS` | 작업 실행과, 리포지토리를 클론하고 업데이트하는 git 자식 프로세스에 복사할 호스트 환경 변수의 목록입니다. 프록시 변수는 암묵적으로 전달되지 않으며, 여기에 이름을 적거나 env_vars에 설정한 경우에만 작업에 전달됩니다. 따라서 사내 프록시 뒤에 있는 베어메탈(systemd) 설치 환경에서는 내부 호스트용 우회 목록을 포함하여 프록시 변수를 명시적으로 나열해야 합니다: ["HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY"].<br />**타입:** `array` |

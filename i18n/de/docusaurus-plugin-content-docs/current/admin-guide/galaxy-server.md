@@ -82,6 +82,23 @@ Um Collections von einem anderen Galaxy-Server zu beziehen, zum Beispiel aus Ihr
 
 Die Umgebungsvariable heißt `SEMAPHORE_GALAXY_UPSTREAM_URL`. Der Server muss die Galaxy-API v3 unterstützen und Downloads ohne Anmeldung erlauben.
 
+## Den Cache begrenzen {#cache}
+
+Zwischengespeicherte Versionen belegen höchstens 5 GB in der Datenbank. Passt eine neue Version nicht mehr hinein, entfernt Semaphore die Versionen, die am längsten nicht verwendet wurden. Um das Limit zu ändern, geben Sie es in Byte in der Konfigurationsdatei an, zum Beispiel 10 GB:
+
+```json
+{
+  "galaxy": {
+    "enabled": true,
+    "cache_max_bytes": 10737418240
+  }
+}
+```
+
+Die Umgebungsvariable heißt `SEMAPHORE_GALAXY_CACHE_MAX_BYTES`. Die Seite **Galaxy server** zeigt, wie viel des Limits belegt ist.
+
+Hochgeladene Collections zählen nicht mit und werden nie entfernt. Auch eine Version, die in den letzten zwei Stunden verwendet wurde, wird nicht entfernt. Reicht der Platz nicht, erhält die Aufgabe die Collection trotzdem, aber Semaphore behält keine Kopie. Wählen Sie ein Limit, in das alle Versionen passen, die Ihre Aufgaben bei einem Ausfall des öffentlichen Servers benötigen.
+
 ## Einschränkungen {#limits}
 
 - Es werden nur Collections ausgeliefert. Rollen werden weiterhin von ihrem üblichen Server installiert.
@@ -90,7 +107,6 @@ Die Umgebungsvariable heißt `SEMAPHORE_GALAXY_UPSTREAM_URL`. Der Server muss di
 - Die [Docker- und Kubernetes-Executors](/admin-guide/executors) installieren `requirements.yml` nicht.
 - Aktualisieren Sie entfernte Runner, bevor Sie die Option einschalten: Ältere ignorieren sie.
 - Runner verbinden sich mit der Adresse in `web_host`. Verwenden Sie HTTPS, denn über HTTP wird das Token des Tasks unverschlüsselt übertragen. Für eine private Zertifizierungsstelle setzen Sie `runner.connection.server_ca_cert_file`. `runner.connection.skip_tls_verify` gilt nicht für Collections.
-- Zwischengespeicherte Versionen werden nicht automatisch entfernt.
 - Signaturen von Collections werden nicht ausgeliefert.
 
 ## Wie geht es weiter {#whats-next}
