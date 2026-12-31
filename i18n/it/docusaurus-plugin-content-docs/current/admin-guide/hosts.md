@@ -18,8 +18,8 @@ raggiunto.
 
 ## Conteggio della licenza {#license-count}
 
-La licenza include un certo numero di host. La riga **Nodes** di **Abbonamento e fatturazione**
-mostra quanti sono in uso, ad esempio `42 / 50`. Un host è in uso quando un Task Ansible lo ha
+La pagina **Hosts** mostra quanti host sono in uso. È possibile vedere questo numero prima di
+acquistare una licenza, per scegliere il piano giusto. Un host è in uso quando un Task Ansible lo ha
 raggiunto nell'ultimo mese e nessuno lo ha dismesso. Un host che è stato solo irraggiungibile non è
 in uso.
 

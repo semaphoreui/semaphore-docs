@@ -18,9 +18,9 @@ los proyectos y las tareas que llegaron a él.
 
 ## Recuento de la licencia {#license-count}
 
-Su licencia incluye un número de hosts. La fila **Nodes** de **Suscripción y facturación** muestra
-cuántos están en uso, por ejemplo `42 / 50`. Un host está en uso cuando una tarea de Ansible llegó a
-él en el último mes y nadie lo ha dado de baja. Un host que solo estuvo inalcanzable no está en uso.
+La página **Hosts** muestra cuántos hosts están en uso. Puede ver este número antes de comprar una
+licencia, para elegir el plan adecuado. Un host está en uso cuando una tarea de Ansible llegó a él
+en el último mes y nadie lo ha dado de baja. Un host que solo estuvo inalcanzable no está en uso.
 
 Los hosts que no están en uso muestran **Not counted** en la lista. Vuelven a contar por sí solos la
 próxima vez que una tarea llegue a ellos.
