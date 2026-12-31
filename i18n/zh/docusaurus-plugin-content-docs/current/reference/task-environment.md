@@ -108,6 +108,7 @@ Terraform、OpenTofu 和 Terragrunt 两者都得不到。
 | 变量 | 值 | 出现条件 |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>`：任务的状态在 Semaphore [HTTP 后端](/user-guide/apps/terraform/states)中的地址。别名为每个任务单独生成。 | 对这些应用始终存在 |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | 同一地址，用于锁定和解锁状态。 | 已启用 **覆盖后端设置** |
 
 需要由 Terraform 作为输入变量读取的变量组机密和调查变量，其名称必须带有
 `TF_VAR_` 前缀；参阅[变量组](/user-guide/environment#using-variable-groups---terraformopentofu)。
@@ -141,6 +142,7 @@ Terraform、OpenTofu 和 Terragrunt 两者都得不到。
 | `SEMAPHORE_TASK_DETAILS_*` | 与 [Shell 类应用](#task-details)相同。 |
 | `SEMAPHORE_JWT` | 与所有任务相同。 |
 | `TF_HTTP_ADDRESS` | 与 [Terraform](#terraform) 相同。 |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | 与 [Terraform](#terraform) 相同。 |
 | *变量组 → Environment*, *变量组 → Secrets* | 与所有任务相同。 |
 
 不会设置 `SEMAPHORE_OUTPUTS_FILE`：这些执行器目前还不产生工作流输出。

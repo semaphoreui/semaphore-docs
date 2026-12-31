@@ -50,6 +50,8 @@ Anschließend müssen Sie die Backend-Einstellungen zu Ihrem Terraform-Code hinz
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -61,3 +63,11 @@ Jetzt verwendet Terraform das integrierte HTTP-Backend von Semaphore auch beim A
 ```
 terraform apply
 ```
+
+## State-Sperre {#state-locking}
+
+Semaphore führt `init`, `plan` und `apply` mit aktivierter State-Sperre aus. Hält ein anderer Lauf die Sperre, zum Beispiel ein Task einer anderen Vorlage mit demselben Workspace, wartet der Task bis zu 5 Minuten und schlägt dann fehl.
+
+- Um länger zu warten, fügen Sie den CLI-Argumenten der Vorlage `-lock-timeout=30m` hinzu. Um die Sperre abzuschalten, fügen Sie `-lock=false` hinzu. Beides gilt auch für andere Backends wie S3.
+- Das integrierte HTTP-Backend sperrt den State eines Tasks, wenn **Backend-Einstellungen überschreiben** aktiviert ist.
+- Wird ein Task abgebrochen (kill), übernimmt der nächste Lauf seine Sperre im integrierten Backend. Eine Sperre, die Terraform außerhalb von Semaphore oder in einem anderen Backend hinterlassen hat, bleibt bestehen, bis Sie sie mit `terraform force-unlock <lock id>` aufheben.

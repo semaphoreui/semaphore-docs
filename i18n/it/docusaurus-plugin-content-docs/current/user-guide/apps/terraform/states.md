@@ -50,6 +50,8 @@ Successivamente, è necessario aggiungere le impostazioni del backend al codice 
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -62,3 +64,10 @@ Ora Terraform utilizzerà il backend HTTP integrato di Semaphore anche quando vi
 terraform apply
 ```
 
+## Blocco dello stato {#state-locking}
+
+Semaphore esegue `init`, `plan` e `apply` con il blocco dello stato attivo. Se un'altra esecuzione detiene il blocco, ad esempio un task di un altro template che usa lo stesso workspace, il task attende fino a 5 minuti e poi fallisce.
+
+- Per attendere più a lungo, aggiungi `-lock-timeout=30m` agli argomenti CLI del template. Per disattivare il blocco, aggiungi `-lock=false`. Entrambi valgono anche per altri backend, come S3.
+- Il backend HTTP integrato blocca lo stato di un task quando **Sovrascrivi impostazioni del backend** è attivo.
+- Se un task viene terminato forzatamente, l'esecuzione successiva ne rileva il blocco nel backend integrato. Un blocco lasciato da Terraform fuori da Semaphore, o in un altro backend, rimane finché non lo rilasci con `terraform force-unlock <lock id>`.

@@ -50,6 +50,8 @@ Semaphore UI 的 Terraform HTTP 后端可在 Semaphore 内部直接安全地存�
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -61,3 +63,11 @@ terraform {
 ```
 terraform apply
 ```
+
+## 状态锁定 {#state-locking}
+
+Semaphore 运行 `init`、`plan` 和 `apply` 时启用状态锁定。如果锁被另一次运行持有，例如使用同一工作区的另一个模板的任务，该任务最多等待 5 分钟，然后失败。
+
+- 要等待更长时间，请在模板的 CLI 参数中添加 `-lock-timeout=30m`。要关闭锁定，请添加 `-lock=false`。两者也适用于其他后端，例如 S3。
+- 启用 **覆盖后端设置** 时，内置 HTTP 后端会锁定任务的状态。
+- 如果任务被强制终止，在内置后端中下一次运行会接管它的锁。Semaphore 之外的 Terraform 留下的锁，或其他后端中的锁，会一直保留，直到您用 `terraform force-unlock <lock id>` 释放它。

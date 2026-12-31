@@ -50,6 +50,8 @@ Nakon toga dodajte podešavanja backend-a u svoj Terraform kod:
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -61,3 +63,11 @@ Sada će Terraform koristiti ugrađeni Semaphore HTTP backend čak i kada se pok
 ```
 terraform apply
 ```
+
+## Zaključavanje stanja {#state-locking}
+
+Semaphore pokreće `init`, `plan` i `apply` sa uključenim zaključavanjem stanja. Ako drugo pokretanje drži zaključavanje, na primer zadatak drugog šablona koji koristi isti workspace, zadatak čeka do 5 minuta, a zatim ne uspeva.
+
+- Da biste čekali duže, dodajte `-lock-timeout=30m` u CLI argumente šablona. Da biste isključili zaključavanje, dodajte `-lock=false`. Oba važe i za druge backend-e, kao što je S3.
+- Ugrađeni HTTP backend zaključava stanje zadatka kada je uključena opcija **Zameni podešavanja backend-a**.
+- Ako je zadatak prinudno prekinut, sledeće pokretanje preuzima njegovo zaključavanje u ugrađenom backend-u. Zaključavanje koje je Terraform ostavio van Semaphore-a, ili u drugom backend-u, ostaje dok ga ne uklonite komandom `terraform force-unlock <lock id>`.

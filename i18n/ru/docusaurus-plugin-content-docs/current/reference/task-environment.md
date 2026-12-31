@@ -110,6 +110,7 @@ Terraform, OpenTofu и Terragrunt не получают ни того, ни др
 | Переменная | Значение | Присутствует |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>`: адрес состояния задачи в [HTTP-бэкенде](/user-guide/apps/terraform/states) Semaphore. Псевдоним генерируется для каждой задачи. | Всегда для этих приложений |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Тот же адрес, для блокировки и разблокировки состояния. | Включена опция **Переопределить настройки бэкенда** |
 
 Секретам группы переменных и survey-переменным, которые Terraform должен читать как входные
 переменные, нужен префикс `TF_VAR_` в имени; см. [Группы переменных](/user-guide/environment#using-variable-groups---terraformopentofu).
@@ -144,6 +145,7 @@ Terraform, OpenTofu и Terragrunt не получают ни того, ни др
 | `SEMAPHORE_TASK_DETAILS_*` | Как для [shell-приложений](#task-details). |
 | `SEMAPHORE_JWT` | Как для каждой задачи. |
 | `TF_HTTP_ADDRESS` | Как для [Terraform](#terraform). |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Как для [Terraform](#terraform). |
 | *Variable Group → Environment*, *Variable Group → Secrets* | Как для каждой задачи. |
 
 `SEMAPHORE_OUTPUTS_FILE` не задаётся: эти исполнители пока не формируют выходные данные рабочих процессов.

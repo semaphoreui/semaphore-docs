@@ -113,6 +113,7 @@ sind für jede App vorhanden; ihre Kopien `SEMAPHORE_TASK_DETAILS_*` nur für di
 | Variable | Wert | Vorhanden |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>`: die Adresse des State des Tasks im [HTTP-Backend](/user-guide/apps/terraform/states) von Semaphore. Der Alias wird für jeden Task erzeugt. | Immer für diese Apps |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Dieselbe Adresse, zum Sperren und Entsperren des State. | **Backend-Einstellungen überschreiben** ist aktiviert |
 
 Secrets einer Variablengruppe und Survey-Variablen, die Terraform als Eingabevariablen lesen soll,
 brauchen das Präfix `TF_VAR_` im Namen; siehe [Variablengruppen](/user-guide/environment#using-variable-groups---terraformopentofu).
@@ -147,6 +148,7 @@ Container erhält:
 | `SEMAPHORE_TASK_DETAILS_*` | Wie bei den [Shell-Apps](#task-details). |
 | `SEMAPHORE_JWT` | Wie bei jedem Task. |
 | `TF_HTTP_ADDRESS` | Wie bei [Terraform](#terraform). |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Wie bei [Terraform](#terraform). |
 | *Variablengruppe → Environment*, *Variablengruppe → Secrets* | Wie bei jedem Task. |
 
 `SEMAPHORE_OUTPUTS_FILE` wird nicht gesetzt: Diese Executoren erzeugen noch keine Workflow-Outputs.

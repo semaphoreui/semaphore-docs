@@ -110,6 +110,7 @@ prisutne su za svaku aplikaciju; njihove kopije `SEMAPHORE_TASK_DETAILS_*` samo 
 | Promenljiva | Vrednost | Prisutna |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>`: adresa stanja zadatka u [HTTP backend-u](/user-guide/apps/terraform/states) Semaphore-a. Alijas se generiše za svaki zadatak. | Uvek za ove aplikacije |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Ista adresa, za zaključavanje i otključavanje stanja. | Uključena je opcija **Zameni podešavanja backend-a** |
 
 Tajne grupe promenljivih i anketne promenljive koje Terraform treba da pročita kao ulazne promenljive moraju
 imati prefiks `TF_VAR_` u nazivu; pogledajte [Grupe promenljivih](/user-guide/environment#using-variable-groups---terraformopentofu).
@@ -144,6 +145,7 @@ Kontejner dobija:
 | `SEMAPHORE_TASK_DETAILS_*` | Kao za [shell aplikacije](#task-details). |
 | `SEMAPHORE_JWT` | Kao za svaki zadatak. |
 | `TF_HTTP_ADDRESS` | Kao za [Terraform](#terraform). |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Kao za [Terraform](#terraform). |
 | *Grupa promenljivih → Environment*, *Grupa promenljivih → Secrets* | Kao za svaki zadatak. |
 
 `SEMAPHORE_OUTPUTS_FILE` se ne postavlja: ovi executori još ne proizvode izlaze tokova rada.

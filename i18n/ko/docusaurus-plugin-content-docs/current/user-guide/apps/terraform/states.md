@@ -50,6 +50,8 @@ Terraform 작업의 상태를 저장하기 위해 내장 HTTP 백엔드를 사�
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -61,3 +63,11 @@ terraform {
 ```
 terraform apply
 ```
+
+## 상태 잠금 {#state-locking}
+
+Semaphore는 상태 잠금을 켠 채로 `init`, `plan`, `apply`를 실행합니다. 같은 워크스페이스를 사용하는 다른 템플릿의 작업처럼 다른 실행이 잠금을 보유하고 있으면 작업은 최대 5분 동안 기다린 후 실패합니다.
+
+- 더 오래 기다리려면 템플릿의 CLI 인수에 `-lock-timeout=30m`을 추가하세요. 잠금을 끄려면 `-lock=false`를 추가하세요. 둘 다 S3 같은 다른 백엔드에도 적용됩니다.
+- 내장 HTTP 백엔드는 **백엔드 설정 재정의**가 켜져 있을 때 작업의 상태를 잠급니다.
+- 작업이 강제 종료되면 내장 백엔드에서는 다음 실행이 그 잠금을 넘겨받습니다. Semaphore 외부의 Terraform이 남긴 잠금이나 다른 백엔드의 잠금은 `terraform force-unlock <lock id>`로 해제할 때까지 유지됩니다.

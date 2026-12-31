@@ -50,6 +50,8 @@ Ensuite, vous devez ajouter les paramètres du backend à votre code Terraform :
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -61,3 +63,11 @@ Terraform utilisera désormais le backend HTTP intégré de Semaphore, même lor
 ```
 terraform apply
 ```
+
+## Verrouillage de l'état {#state-locking}
+
+Semaphore exécute `init`, `plan` et `apply` avec le verrouillage de l'état activé. Si une autre exécution détient le verrou, par exemple une tâche d'un autre modèle qui utilise le même workspace, la tâche attend jusqu'à 5 minutes puis échoue.
+
+- Pour attendre plus longtemps, ajoutez `-lock-timeout=30m` aux arguments CLI du modèle. Pour désactiver le verrouillage, ajoutez `-lock=false`. Les deux s'appliquent aussi aux autres backends, comme S3.
+- Le backend HTTP intégré verrouille l'état d'une tâche lorsque **Remplacer les paramètres du backend** est activé.
+- Si une tâche est tuée, l'exécution suivante reprend son verrou dans le backend intégré. Un verrou laissé par Terraform hors de Semaphore, ou dans un autre backend, reste en place jusqu'à ce que vous le libériez avec `terraform force-unlock <lock id>`.
