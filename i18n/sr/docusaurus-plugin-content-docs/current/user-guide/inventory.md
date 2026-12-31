@@ -23,6 +23,8 @@ Informacije o pristupnim podacima možete naći u odeljku [Skladište ključeva]
 | `managed` | Hostovi i promenljive se vode kao zapisi u veb interfejsu. Pogledajte [Upravljani inventar](#managed-inventory). |
 | `terraform-workspace`, `tofu-workspace`, `terragrunt-workspace` | Nije Ansible inventar: radni prostor za [Terraform/OpenTofu](./apps/terraform/workspaces) i [Terragrunt](./apps/terragrunt) šablone. |
 
+Kliknite na ime statičkog ili fajl inventara da vidite hostove do kojih su stigli njegovi zadaci na stranici [Hosts](/user-guide/hosts) <Pro />.
+
 ## Kreiranje inventara {#creating-an-inventory}
 1. Kliknite na karticu Skladište ključeva (Key Store) i proverite da li imate ključ tipa login_password ili ssh
 2. Kliknite na karticu Inventar (Inventory) i kliknite Novi inventar (New Inventory)
