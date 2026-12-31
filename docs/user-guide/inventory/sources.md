@@ -37,6 +37,10 @@ To keep the inventory in step without pressing **Sync**, edit the source, turn o
 - A scheduled sync that changed the inventory is written to the audit log with the system as the actor.
 - To pause the schedule, turn the checkbox off. The interval is kept.
 
+## Sync before a task {#sync-before-a-task}
+
+To make sure a task runs on fresh hosts, start it from a [workflow](/user-guide/workflows#sync-inventory-nodes) with a **Sync inventory** node before the task. The task starts only after every source of the inventory has synced, and does not start if a source fails.
+
 ## Imported hosts and groups {#imported}
 
 Under the name of an imported host or group you see the name of its source. Manual ones have no caption, and you can filter the lists by **Source**.

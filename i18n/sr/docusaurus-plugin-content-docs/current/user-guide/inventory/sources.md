@@ -37,6 +37,10 @@ Da inventar ostane usklađen bez klika na **Sync**, izmenite izvor, uključite *
 - Sinhronizacija po rasporedu koja je promenila inventar upisuje se u dnevnik revizije sa sistemom kao akterom.
 - Da pauzirate raspored, isključite polje za potvrdu. Interval se čuva.
 
+## Sinhronizacija pre zadatka {#sync-before-a-task}
+
+Da biste bili sigurni da se zadatak izvršava na ažurnim hostovima, pokrenite ga iz [toka rada](/user-guide/workflows#sync-inventory-nodes) sa čvorom **Sync inventory** ispred zadatka. Zadatak počinje tek pošto se sinhronizuju svi izvori inventara, i ne počinje ako neki izvor ne uspe.
+
 ## Uvezeni hostovi i grupe {#imported}
 
 Ispod imena uvezenog hosta ili grupe vidite ime njihovog izvora. Ručni nemaju oznaku, a liste možete filtrirati po **Source**.

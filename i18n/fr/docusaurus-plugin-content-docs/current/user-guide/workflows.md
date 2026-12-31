@@ -22,13 +22,13 @@ n'apparaît que lorsque votre abonnement les inclut.
 Un workflow est composé de :
 
 - **Nœuds** — les étapes du graphe (exécuter un modèle, attendre une approbation,
-  marquer une pause, ou annoter avec une note).
+  marquer une pause, synchroniser un inventaire, ou annoter avec une note).
 - **Arêtes** — les connexions entre les nœuds, chacune étiquetée avec une **condition**
   qui détermine quand le nœud en aval démarre.
 
 Lorsque vous démarrez un workflow, Semaphore crée une **exécution de workflow**. Le
 serveur pilote la progression : à mesure que les tâches se terminent, que les
-approbations sont tranchées ou que les délais expirent, les nœuds en aval sont lancés
+approbations sont tranchées, que les délais expirent ou que les inventaires se synchronisent, les nœuds en aval sont lancés
 selon les conditions des arêtes.
 
 ## Créer un workflow {#creating-a-workflow}
@@ -55,6 +55,7 @@ configuration complète sur chaque nœud exécutable.
 | **Task** | Exécute un modèle de tâche. Vous pouvez remplacer les paramètres du modèle (inventaire, groupe de variables, limit Ansible, arguments CLI supplémentaires) pour chaque nœud via les **paramètres de tâche**. |
 | **Approval** | Met l'exécution en pause jusqu'à ce qu'un utilisateur disposant de la permission approuve ou rejette. Vous pouvez éventuellement définir un délai d'expiration (en secondes) et un message d'approbation. |
 | **Delay** | Attend le nombre de secondes configuré avant de continuer vers les nœuds en aval. Utile pour les périodes de refroidissement, les fenêtres de maintenance, ou pour espacer des étapes dépendantes. |
+| **Sync inventory** | Synchronise chaque source d'un inventaire géré et continue lorsqu'elles sont toutes synchronisées. Placez-le avant une tâche qui doit s'exécuter sur des hôtes à jour. |
 | **Note** | Annotation libre sur le canevas. Les nœuds de type note ne s'exécutent pas et ne sont pas reliés par des arêtes — ils servent uniquement à la documentation. |
 
 ### Convergence {#convergence}
@@ -74,6 +75,19 @@ Un nœud de délai met l'exécution du workflow en pause pendant la durée confi
 
 Si l'exécution du workflow est **stopped** pendant qu'un délai est actif, le délai est
 annulé et l'exécution se termine au statut **stopped**.
+
+### Nœuds de synchronisation d'inventaire {#sync-inventory-nodes}
+
+Un nœud de synchronisation d'inventaire garantit qu'une tâche s'exécute sur des hôtes à
+jour. Choisissez un [inventaire géré](/user-guide/inventory#managed-inventory) dans le
+nœud, et reliez le nœud à la tâche par une arête **On success**. La tâche démarre une fois
+chaque [source](/user-guide/inventory/sources) de l'inventaire synchronisée.
+
+Si une source échoue, le nœud échoue et affiche la source et son erreur. Reliez une arête
+**On failure** pour y réagir.
+
+Relancer uniquement les nœuds en échec ne synchronise pas de nouveau l'inventaire si le
+nœud a déjà réussi auparavant. Relancez tous les nœuds pour le synchroniser de nouveau.
 
 ### Nœuds d'approbation {#approval-nodes}
 
@@ -100,7 +114,7 @@ soit le résultat.
 
 - **Exécuter le workflow** — démarre une nouvelle exécution depuis la liste des workflows.
 - **Vue d'exécution** — graphe en plein écran avec le statut en direct de chaque nœud
-  (en cours d'exécution, succès, échec, approbation, compte à rebours de délai).
+  (en cours d'exécution, succès, échec, approbation, compte à rebours de délai, synchronisation en cours).
 - **Arrêter** — pendant qu'une exécution est au statut `running` ou `approval`, les
   utilisateurs disposant de `run_project_tasks` peuvent l'arrêter. Toutes les tâches
   actives sont arrêtées, les approbations en attente sont rejetées et l'exécution est
@@ -190,7 +204,7 @@ variable `string` ou `text` accepte tout (un objet ou une liste arrive sous form
 compact). Une valeur qui ne convient pas est ignorée, avec la raison dans le journal de la tâche,
 et la valeur de repli s'applique.
 
-**Les nœuds d'approbation et de délai** laissent passer les sorties : `task → approval → task`
+**Les nœuds d'approbation, de délai et de synchronisation d'inventaire** laissent passer les sorties : `task → approval → task`
 transmet toujours les données, et c'est le mode de la dernière connexion qui s'applique.
 
 **Plusieurs connexions vers un même nœud.** Chaque connexion dont la source a réussi contribue.
@@ -257,6 +271,6 @@ Ces variables sont définies pour toutes les applications, y compris Ansible et 
 Les modèles et les exécutions de workflow sont disponibles sous
 `/api/project/{project_id}/workflows`. Consultez la
 [documentation de l'API](/reference/api) pour les schémas de requête et de réponse, y
-compris les champs des nœuds `delay` (`delay_seconds`), `input_mode` et `input_mappings` sur
+compris les champs des nœuds `delay` (`delay_seconds`), les champs des nœuds `inventory_sync` (`inventory_id`), `input_mode` et `input_mappings` sur
 les arêtes, le document `artifacts` de chaque tâche dans les détails de l'exécution
 (`GET …/runs/{run_id}`) et le point d'accès d'arrêt (`POST …/runs/{run_id}/stop`).

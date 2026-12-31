@@ -37,6 +37,10 @@ Per tenere l'inventario aggiornato senza premere **Sync**, modifica la sorgente,
 - Una sincronizzazione pianificata che ha modificato l'inventario viene scritta nel registro di audit con il sistema come attore.
 - Per sospendere la pianificazione, disattiva la casella. L'intervallo viene conservato.
 
+## Sincronizzare prima di un task {#sync-before-a-task}
+
+Per essere certo che un task venga eseguito su host aggiornati, avvialo da un [workflow](/user-guide/workflows#sync-inventory-nodes) con un nodo **Sync inventory** prima del task. Il task parte solo dopo che tutte le sorgenti dell'inventario sono state sincronizzate, e non parte se una sorgente fallisce.
+
 ## Host e gruppi importati {#imported}
 
 Sotto il nome di un host o di un gruppo importato vedi il nome della sua sorgente. Quelli manuali non hanno didascalia e puoi filtrare gli elenchi per **Source**.

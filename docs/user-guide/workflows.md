@@ -1,6 +1,6 @@
 ---
 title: "Workflows"
-description: Chaining templates into a DAG with task, approval, delay, and note nodes, edge conditions, outputs passed between nodes as inputs, run monitoring, and permissions.
+description: Chaining templates into a DAG with task, approval, delay, inventory sync, and note nodes, edge conditions, outputs passed between nodes as inputs, run monitoring, and permissions.
 sidebar_custom_props:
   edition: pro
 ---
@@ -22,12 +22,12 @@ when your subscription includes them.
 A workflow consists of:
 
 - **Nodes** — steps in the graph (run a template, wait for approval, pause for a
-  delay, or annotate with a note).
+  delay, sync an inventory, or annotate with a note).
 - **Edges** — connections between nodes, each labeled with a **condition** that
   controls when the downstream node starts.
 
 When you start a workflow, Semaphore creates a **workflow run**. The server
-drives progression: as tasks complete, approvals are resolved, or delays expire,
+drives progression: as tasks complete, approvals are resolved, delays expire, or inventories sync,
 downstream nodes are launched according to the edge conditions.
 
 ## Creating a workflow {#creating-a-workflow}
@@ -54,6 +54,7 @@ configuration on every executable node.
 | **Task** | Runs a task template. You can override template parameters (inventory, environment, Ansible limit, extra CLI arguments) per node via **task params**. |
 | **Approval** | Pauses the run until a user with permission approves or rejects. Optionally set a timeout (seconds) and an approval message. |
 | **Delay** | Waits for a configured number of seconds before continuing to downstream nodes. Useful for cooling-off periods, maintenance windows, or spacing out dependent steps. |
+| **Sync inventory** | Syncs every source of a managed inventory and continues when all of them have synced. Put it before a task that must run on fresh hosts. |
 | **Note** | Free-form annotation on the canvas. Note nodes do not execute and are not connected by edges — they are for documentation only. |
 
 ### Convergence {#convergence}
@@ -72,6 +73,19 @@ second). While waiting:
 
 If the workflow run is **stopped** while a delay is active, the delay is
 cancelled and the run ends in **stopped** status.
+
+### Sync inventory nodes {#sync-inventory-nodes}
+
+A sync inventory node makes sure a task runs on fresh hosts. Choose a
+[managed inventory](/user-guide/inventory#managed-inventory) in the node, and connect the
+node to the task with an **On success** edge. The task starts after every
+[source](/user-guide/inventory/sources) of the inventory has synced.
+
+If a source fails, the node fails and shows the source and its error. Connect an
+**On failure** edge to react to it.
+
+A re-run of the failed nodes only does not sync the inventory again if the node
+succeeded before. Re-run all nodes to sync it again.
 
 ### Approval nodes {#approval-nodes}
 
@@ -96,7 +110,7 @@ Use **On failure** branches for compensating actions or notifications. Use
 
 - **Run workflow** — starts a new run from the Workflows list.
 - **Run view** — full-screen graph with live status on each node (running, success,
-  failed, approval, delay countdown).
+  failed, approval, delay countdown, syncing).
 - **Stop** — while a run is `running` or `approval`, users with
   `run_project_tasks` can stop it. All active tasks are stopped, pending
   approvals are rejected, and the run is marked **stopped**.
@@ -178,7 +192,7 @@ an `enum` or `select` variable takes only its own options, a `string` or `text` 
 anything (an object or list arrives as compact JSON). A value that does not fit is ignored,
 with the reason in the task log, and the fallback applies.
 
-**Approval and delay nodes** pass outputs through: `task → approval → task` still delivers
+**Approval, delay, and sync inventory nodes** pass outputs through: `task → approval → task` still delivers
 data, and the mode of the last connection applies.
 
 **Several connections into one node.** Each connection whose source succeeded contributes.
@@ -244,6 +258,6 @@ run on remote runners.
 Workflow templates and runs are available under
 `/api/project/{project_id}/workflows`. See the
 [API documentation](/reference/api) for request and response schemas, including
-`delay` node fields (`delay_seconds`), `input_mode` and `input_mappings` on edges, the
+`delay` node fields (`delay_seconds`), `inventory_sync` node fields (`inventory_id`), `input_mode` and `input_mappings` on edges, the
 `artifacts` document of each task in the run details (`GET …/runs/{run_id}`) and the stop
 endpoint (`POST …/runs/{run_id}/stop`).
