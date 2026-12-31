@@ -27,6 +27,16 @@ Semaphore nativno podržava Terraform/OpenTofu radne prostore (Workspaces). Pogl
 
 U šablonu možete zameniti backend tako da koristi ugrađeni HTTP backend bez izmene Terraform koda. Detalje potražite u [HTTP backend (Pro)](./states).
 
+## Plan i potvrda {#plan-and-confirmation}
+
+Semaphore izvršava `plan`, čuva plan u privremenoj datoteci i prosleđuje tu datoteku komandi `apply`. Primenjuje se tačno ono što potvrdite, čak i ako se kod ili promenljive promene dok zadatak čeka. Datoteka se briše kada se zadatak završi.
+
+Ako se stanje promeni nakon izrade plana, `apply` se završava greškom `Saved plan is stale` i ništa ne menja. Pokrenite zadatak ponovo da biste dobili novi plan.
+
+Opcije planiranja zadate samo za fazu `apply`, na primer `-target`, dodaju se i komandi `plan`.
+
+Plan se ne može sačuvati za backend `remote` sa udaljenim operacijama ni za Terragrunt pokretanja nad više jedinica (`--all`, `--graph`). U tim slučajevima `apply` ponovo pravi plan, a dnevnik zadatka to navodi pre potvrde.
+
 ## Oznaka destroy i migracija stanja {#destroy-flag-and-state-migration}
 
 Dijalog za pokretanje zadatka (Task) sadrži prekidače za `-destroy` i `-migrate-state`. Koristite ih kada rušite infrastrukturu ili migrirate Terraform stanje.

@@ -27,6 +27,16 @@ Semaphore admite de forma nativa los workspaces de Terraform/OpenTofu. Consulte 
 
 Puede sobrescribir el backend en una plantilla para usar el backend HTTP integrado sin modificar su código de Terraform. Consulte [Backend HTTP (Pro)](./states) para más detalles.
 
+## Plan y confirmación {#plan-and-confirmation}
+
+Semaphore ejecuta `plan`, guarda el plan en un archivo temporal y pasa ese archivo a `apply`. Se aplica exactamente lo que usted confirma, aunque el código o las variables cambien mientras la tarea espera. El archivo se elimina al terminar la tarea.
+
+Si el estado cambia después de crear el plan, `apply` falla con `Saved plan is stale` y no modifica nada. Ejecute la tarea de nuevo para obtener un plan nuevo.
+
+Las opciones de planificación definidas solo para la etapa `apply`, como `-target`, también se añaden a `plan`.
+
+El plan no se puede guardar con el backend `remote` con operaciones remotas ni en ejecuciones de Terragrunt sobre varias unidades (`--all`, `--graph`). En estos casos `apply` vuelve a planificar, y el registro de la tarea lo indica antes de la confirmación.
+
 ## Indicador destroy y migración de estado {#destroy-flag-and-state-migration}
 
 El diálogo de ejecución de la tarea incluye interruptores para `-destroy` y `-migrate-state`. Utilícelos al desmantelar infraestructura o al migrar el estado de Terraform.

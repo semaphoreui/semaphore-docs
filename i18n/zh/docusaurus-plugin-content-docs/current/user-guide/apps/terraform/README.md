@@ -27,6 +27,16 @@ Semaphore 原生支持 Terraform/OpenTofu 工作区。关于创建和切换工�
 
 您可以在模板中覆盖后端，从而在不修改 Terraform 代码的情况下使用内置的 HTTP 后端。详情请参阅 [HTTP 后端（Pro）](./states)。
 
+## 计划与确认 {#plan-and-confirmation}
+
+Semaphore 运行 `plan`，将计划保存到临时文件，并把该文件传给 `apply`。即使在任务等待期间代码或变量发生变化，实际应用的也正是您确认的内容。任务结束时该文件会被删除。
+
+如果在生成计划之后状态发生变化，`apply` 会以 `Saved plan is stale` 失败，并且不做任何更改。请重新运行任务以获取新计划。
+
+仅为 `apply` 阶段设置的计划选项（例如 `-target`）也会添加到 `plan`。
+
+对于使用远程操作的 `remote` 后端，以及针对多个单元的 Terragrunt 运行（`--all`、`--graph`），无法保存计划。在这些情况下，`apply` 会重新生成计划，任务日志会在确认之前说明这一点。
+
 ## Destroy 标志与状态迁移 {#destroy-flag-and-state-migration}
 
 任务运行对话框包含 `-destroy` 和 `-migrate-state` 开关。在拆除基础设施或迁移 Terraform 状态时使用它们。
