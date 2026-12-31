@@ -34,7 +34,7 @@ sidebar_custom_props:
 | Secret | `<pod>-vault` | Ansible vault 密码。 |
 | Secret | `<pod>-extra-vars` | 包含额外变量的 `values.json`。 |
 | Secret | `<pod>-env` | 类型为 *Environment variable* 的变量组机密以及 `SEMAPHORE_JWT`，通过 `envFrom` 注入。 |
-| ConfigMap | `<pod>-inventory` | 静态清单。 |
+| ConfigMap | `<pod>-inventory` | 静态清单。大于 1 MiB 的清单无法放入 ConfigMap，因此运行器通过 `pods/exec` 将其写入 Pod。 |
 
 只创建任务需要的对象。它们都带有 `semaphoreui.com/runner=semaphore` 标签；Pod 还带有
 `semaphoreui.com/task-id=42`。任务结束时运行器会将它们全部删除，失败或 **Stop** 之后
@@ -79,6 +79,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -275,8 +278,8 @@ spec:
   只列出执行器调用的内容。不要绑定 `cluster-admin`。
 - **任务无 API 访问权限。** 使用默认的 `service_account: default` 时，任务 Pod 会获得
   命名空间默认账号的令牌。请使用设置了 `automountServiceAccountToken: false` 的专用账号。
-- **Semaphore 专用命名空间。** 运行器无法读取任何内容，但可以在其中创建和删除 Pod 和
-  Secrets；不要与其他工作负载共享该命名空间。
+- **Semaphore 专用命名空间。** 运行器无法读取 Secrets。它可以在其中创建和删除 Pod 和 Secrets，并在 Pod
+  中执行命令。不要与其他工作负载共享该命名空间。
 - **机密信息**是每个任务独立的 Kubernetes Secrets，以只读方式挂载（环境变量机密通过
   `envFrom` 注入，因此其值不会出现在 Pod 规范中），并随 Pod 一起删除。任务运行期间，
   任何可以读取该命名空间 Secrets 的人都能读取它们；请为 Secrets 启用

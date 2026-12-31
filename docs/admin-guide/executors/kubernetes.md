@@ -35,7 +35,7 @@ For a task with ID `42` the runner creates, in its namespace:
 | Secret | `<pod>-vault` | Ansible vault passwords. |
 | Secret | `<pod>-extra-vars` | `values.json` with the extra variables. |
 | Secret | `<pod>-env` | Variable Group secrets of type *Environment variable* and `SEMAPHORE_JWT`, injected with `envFrom`. |
-| ConfigMap | `<pod>-inventory` | A static inventory. |
+| ConfigMap | `<pod>-inventory` | A static inventory. An inventory larger than 1 MiB does not fit into a ConfigMap, so the runner writes it into the Pod through `pods/exec`. |
 
 Only the objects the task needs are created. All of them carry the label
 `semaphoreui.com/runner=semaphore`; the Pod also has `semaphoreui.com/task-id=42`. The
@@ -80,6 +80,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -283,8 +286,9 @@ Image pull policy follows the Kubernetes default: `Always` for `:latest`, otherw
 - **No API access for tasks.** With the default `service_account: default` the task
   Pod gets the token of the namespace's default account. Use a dedicated account with
   `automountServiceAccountToken: false`.
-- **A namespace for Semaphore only.** The runner can read nothing, but it can create
-  and delete Pods and Secrets there; do not share the namespace with other workloads.
+- **A namespace for Semaphore only.** The runner cannot read Secrets. It can create and
+  delete Pods and Secrets there, and run commands in Pods. Do not share the namespace with
+  other workloads.
 - **Secrets** are separate Kubernetes Secrets per task, mounted read-only (environment
   secrets through `envFrom`, so their values are not in the Pod spec) and deleted with
   the Pod. Whoever can read Secrets in the namespace can read them while the task runs;

@@ -35,7 +35,7 @@ ID が `42` のタスクに対して、ランナーは自身の名前空間に�
 | Secret | `<pod>-vault` | Ansible Vault のパスワード。 |
 | Secret | `<pod>-extra-vars` | 追加変数を含む `values.json`。 |
 | Secret | `<pod>-env` | 種類が*環境変数*の変数グループのシークレットと `SEMAPHORE_JWT`。`envFrom` で注入されます。 |
-| ConfigMap | `<pod>-inventory` | 静的インベントリー。 |
+| ConfigMap | `<pod>-inventory` | 静的インベントリー。1 MiB を超えるインベントリーは ConfigMap に収まらないため、ランナーは `pods/exec` を通じて Pod に書き込みます。 |
 
 タスクに必要なオブジェクトだけが作成されます。すべてに `semaphoreui.com/runner=semaphore` ラベルが付き、
 Pod には `semaphoreui.com/task-id=42` も付きます。ランナーはタスクの終了時に、失敗や **Stop** の後も含めて、
@@ -80,6 +80,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -282,8 +285,8 @@ spec:
 - **タスクには API アクセスを与えない。** 既定の `service_account: default` では、タスクの Pod は
   名前空間の default アカウントのトークンを受け取ります。`automountServiceAccountToken: false` を
   設定した専用のアカウントを使用してください。
-- **Semaphore 専用の名前空間。** ランナーは何も読み取れませんが、その名前空間で Pod と Secret を
-  作成・削除できます。名前空間を他のワークロードと共有しないでください。
+- **Semaphore 専用の名前空間。** ランナーは Secret を読み取れません。その名前空間で Pod と Secret を作成・削除し、Pod
+  内でコマンドを実行できます。名前空間を他のワークロードと共有しないでください。
 - **シークレット**はタスクごとに別々の Kubernetes Secret となり、読み取り専用でマウントされ
   （環境変数のシークレットは `envFrom` 経由なので、値は Pod の spec に含まれません）、Pod とともに削除されます。
   名前空間の Secret を読める人は、タスクの実行中にそれらを読み取れます。Secret の

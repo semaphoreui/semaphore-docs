@@ -35,7 +35,7 @@ Za zadatak sa ID-jem `42` runner kreira, u svom namespace-u:
 | Secret | `<pod>-vault` | Ansible vault lozinke. |
 | Secret | `<pod>-extra-vars` | `values.json` sa dodatnim promenljivama. |
 | Secret | `<pod>-env` | Tajne iz Variable Group tipa *Environment variable* i `SEMAPHORE_JWT`, ubačene pomoću `envFrom`. |
-| ConfigMap | `<pod>-inventory` | Statički inventar. |
+| ConfigMap | `<pod>-inventory` | Statički inventar. Inventar veći od 1 MiB ne staje u ConfigMap, pa ga runner upisuje u Pod preko `pods/exec`. |
 
 Kreiraju se samo objekti koji su zadatku potrebni. Svi nose oznaku
 `semaphoreui.com/runner=semaphore`; Pod ima i `semaphoreui.com/task-id=42`.
@@ -80,6 +80,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -283,8 +286,9 @@ Pull politika image-a prati podrazumevano ponašanje Kubernetes-a: `Always` za `
 - **Bez API pristupa za zadatke.** Sa podrazumevanim `service_account: default` Pod
   zadatka dobija token podrazumevanog naloga namespace-a. Koristite namenski nalog sa
   `automountServiceAccountToken: false`.
-- **Namespace samo za Semaphore.** Runner ne može ništa da čita, ali tamo može da kreira
-  i briše Podove i Secrets; ne delite namespace sa drugim workload-ima.
+- **Namespace samo za Semaphore.** Runner ne može da čita Secrets. Tamo može da kreira i
+  briše Podove i Secrets i izvršava komande u Podovima. Ne delite namespace sa drugim
+  workload-ima.
 - **Tajne** su zasebni Kubernetes Secrets po zadatku, montirani samo za čitanje (tajne
   okruženja preko `envFrom`, pa njihove vrednosti nisu u specifikaciji Poda) i brišu se sa
   Podom. Ko može da čita Secrets u namespace-u, može da ih pročita dok zadatak radi;

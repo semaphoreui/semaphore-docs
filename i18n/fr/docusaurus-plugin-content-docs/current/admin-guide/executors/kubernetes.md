@@ -35,7 +35,7 @@ Pour une tâche d'ID `42`, le runner crée dans son namespace :
 | Secret | `<pod>-vault` | Mots de passe Ansible vault. |
 | Secret | `<pod>-extra-vars` | `values.json` avec les variables supplémentaires. |
 | Secret | `<pod>-env` | Secrets de groupe de variables de type *Variable d'environnement* et `SEMAPHORE_JWT`, injectés avec `envFrom`. |
-| ConfigMap | `<pod>-inventory` | Un inventaire statique. |
+| ConfigMap | `<pod>-inventory` | Un inventaire statique. Un inventaire de plus de 1 MiB ne tient pas dans un ConfigMap, donc le runner l'écrit dans le Pod via `pods/exec`. |
 
 Seuls les objets dont la tâche a besoin sont créés. Tous portent le label
 `semaphoreui.com/runner=semaphore` ; le Pod porte aussi `semaphoreui.com/task-id=42`. Le
@@ -81,6 +81,9 @@ rules:
   - apiGroups: [""]
     resources: ["pods/log"]
     verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create", "get"]
   - apiGroups: [""]
     resources: ["secrets", "configmaps"]
     verbs: ["create", "delete"]
@@ -284,8 +287,9 @@ La politique de pull des images suit la valeur par défaut de Kubernetes : `Alwa
 - **Pas d'accès à l'API pour les tâches.** Avec la valeur par défaut `service_account: default`, le
   Pod de la tâche reçoit le token du compte par défaut du namespace. Utilisez un compte dédié avec
   `automountServiceAccountToken: false`.
-- **Un namespace réservé à Semaphore.** Le runner ne peut rien lire, mais il peut y créer
-  et supprimer des Pods et des Secrets ; ne partagez pas le namespace avec d'autres charges de travail.
+- **Un namespace réservé à Semaphore.** Le runner ne peut pas lire les Secrets. Il peut y
+  créer et supprimer des Pods et des Secrets, et exécuter des commandes dans les Pods. Ne
+  partagez pas le namespace avec d'autres charges de travail.
 - **Les secrets** sont des Secrets Kubernetes distincts par tâche, montés en lecture seule (les
   secrets d'environnement via `envFrom`, de sorte que leurs valeurs ne figurent pas dans la spec du Pod)
   et supprimés avec le Pod. Quiconque peut lire les Secrets du namespace peut les lire pendant
