@@ -70,4 +70,4 @@ Semaphore führt `init`, `plan` und `apply` mit aktivierter State-Sperre aus. H�
 
 - Um länger zu warten, fügen Sie den CLI-Argumenten der Vorlage `-lock-timeout=30m` hinzu. Um die Sperre abzuschalten, fügen Sie `-lock=false` hinzu. Beides gilt auch für andere Backends wie S3.
 - Das integrierte HTTP-Backend sperrt den State eines Tasks, wenn **Backend-Einstellungen überschreiben** aktiviert ist.
-- Wird ein Task abgebrochen (kill), übernimmt der nächste Lauf seine Sperre im integrierten Backend. Eine Sperre, die Terraform außerhalb von Semaphore oder in einem anderen Backend hinterlassen hat, bleibt bestehen, bis Sie sie mit `terraform force-unlock <lock id>` aufheben.
+- **Stop** und **Force Stop** geben Terraform Zeit, den State zu speichern und seine Sperre aufzuheben. Wird Terraform abgebrochen (kill), etwa zusammen mit seinem Runner oder Container, bleibt die Sperre bestehen. Vergewissern Sie sich, dass dieses Terraform nicht mehr läuft, und heben Sie die Sperre dann mit `terraform force-unlock <lock id>` auf. Führen Sie den Befehl beim integrierten Backend mit den Backend-Einstellungen eines [Alias](#using-the-http-backend-outside-semaphore) aus.

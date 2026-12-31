@@ -71,4 +71,4 @@ Semaphore runs `init`, `plan` and `apply` with state locking on. When another ru
 
 - To wait longer, add `-lock-timeout=30m` to the CLI arguments of the template. To turn locking off, add `-lock=false`. Both also apply to other backends, such as S3.
 - The built-in HTTP backend locks the state of a task when **Override backend settings** is on.
-- If a task is killed, the next run takes over its lock in the built-in backend. A lock left by Terraform outside Semaphore, or in another backend, stays until you release it with `terraform force-unlock <lock id>`.
+- **Stop** and **Force Stop** let Terraform save the state and release its lock. If Terraform is killed, for example with its runner or container, the lock stays. Make sure that this Terraform no longer runs, then release the lock with `terraform force-unlock <lock id>`. For the built-in backend, run it with the backend settings of an [alias](#using-the-http-backend-outside-semaphore).

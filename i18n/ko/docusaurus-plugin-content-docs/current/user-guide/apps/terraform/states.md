@@ -70,4 +70,4 @@ Semaphore는 상태 잠금을 켠 채로 `init`, `plan`, `apply`를 실행합니
 
 - 더 오래 기다리려면 템플릿의 CLI 인수에 `-lock-timeout=30m`을 추가하세요. 잠금을 끄려면 `-lock=false`를 추가하세요. 둘 다 S3 같은 다른 백엔드에도 적용됩니다.
 - 내장 HTTP 백엔드는 **백엔드 설정 재정의**가 켜져 있을 때 작업의 상태를 잠급니다.
-- 작업이 강제 종료되면 내장 백엔드에서는 다음 실행이 그 잠금을 넘겨받습니다. Semaphore 외부의 Terraform이 남긴 잠금이나 다른 백엔드의 잠금은 `terraform force-unlock <lock id>`로 해제할 때까지 유지됩니다.
+- **Stop**과 **Force Stop**은 Terraform이 상태를 저장하고 잠금을 해제할 수 있게 합니다. 러너나 컨테이너와 함께 Terraform이 강제 종료되면 잠금은 유지됩니다. 해당 Terraform이 더 이상 실행되지 않는지 확인한 다음 `terraform force-unlock <lock id>`로 잠금을 해제하세요. 내장 백엔드의 경우 [별칭](#using-the-http-backend-outside-semaphore)의 백엔드 설정으로 실행하세요.

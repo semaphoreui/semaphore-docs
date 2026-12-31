@@ -70,4 +70,4 @@ Semaphore は state のロックを有効にして `init`、`plan`、`apply` を
 
 - より長く待機するには、テンプレートの CLI 引数に `-lock-timeout=30m` を追加します。ロックを無効にするには `-lock=false` を追加します。どちらも S3 など他のバックエンドにも適用されます。
 - 組み込み HTTP バックエンドは、**バックエンド設定を上書き** が有効な場合にタスクの state をロックします。
-- タスクが強制終了された場合、組み込みバックエンドでは次の実行がそのロックを引き継ぎます。Semaphore の外部の Terraform が残したロックや、他のバックエンドのロックは、`terraform force-unlock <lock id>` で解除するまで残ります。
+- **Stop** と **Force Stop** では、Terraform が状態を保存してロックを解除できます。ランナーやコンテナごと Terraform が強制終了された場合、ロックは残ります。その Terraform がもう動いていないことを確認してから、`terraform force-unlock <lock id>` でロックを解除してください。組み込みバックエンドの場合は、[エイリアス](#using-the-http-backend-outside-semaphore)のバックエンド設定で実行します。

@@ -70,4 +70,4 @@ Semaphore exécute `init`, `plan` et `apply` avec le verrouillage de l'état act
 
 - Pour attendre plus longtemps, ajoutez `-lock-timeout=30m` aux arguments CLI du modèle. Pour désactiver le verrouillage, ajoutez `-lock=false`. Les deux s'appliquent aussi aux autres backends, comme S3.
 - Le backend HTTP intégré verrouille l'état d'une tâche lorsque **Remplacer les paramètres du backend** est activé.
-- Si une tâche est tuée, l'exécution suivante reprend son verrou dans le backend intégré. Un verrou laissé par Terraform hors de Semaphore, ou dans un autre backend, reste en place jusqu'à ce que vous le libériez avec `terraform force-unlock <lock id>`.
+- **Stop** et **Force Stop** laissent Terraform enregistrer l'état et libérer son verrou. Si Terraform est tué, par exemple avec son runner ou son conteneur, le verrou reste en place. Vérifiez que ce Terraform ne s'exécute plus, puis libérez le verrou avec `terraform force-unlock <lock id>`. Pour le backend intégré, exécutez la commande avec les paramètres de backend d'un [alias](#using-the-http-backend-outside-semaphore).

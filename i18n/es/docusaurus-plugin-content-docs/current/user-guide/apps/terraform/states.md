@@ -70,4 +70,4 @@ Semaphore ejecuta `init`, `plan` y `apply` con el bloqueo del estado activado. S
 
 - Para esperar más, añada `-lock-timeout=30m` a los argumentos CLI de la plantilla. Para desactivar el bloqueo, añada `-lock=false`. Ambos se aplican también a otros backends, como S3.
 - El backend HTTP integrado bloquea el estado de una tarea cuando **Sobrescribir la configuración del backend** está activado.
-- Si una tarea se termina a la fuerza, la siguiente ejecución toma su bloqueo en el backend integrado. Un bloqueo que Terraform dejó fuera de Semaphore, o en otro backend, permanece hasta que lo libere con `terraform force-unlock <lock id>`.
+- **Stop** y **Force Stop** permiten que Terraform guarde el estado y libere su bloqueo. Si Terraform se termina a la fuerza, por ejemplo junto con su runner o contenedor, el bloqueo permanece. Asegúrese de que ese Terraform ya no se ejecuta y libere el bloqueo con `terraform force-unlock <lock id>`. Para el backend integrado, ejecútelo con la configuración de backend de un [alias](#using-the-http-backend-outside-semaphore).
