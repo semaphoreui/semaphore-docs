@@ -141,6 +141,37 @@ Pour les environnements de développement ou de test. Planifiez la création des
 * Tenez compte de l'effet des tâches planifiées de longue durée sur les autres planifications
 * Testez les planifications avec des intervalles courts avant de mettre en place des planifications de production avec des intervalles plus longs
 * Documentez l'objectif et les résultats attendus des tâches planifiées
+* Surveillez que les exécutions planifiées ont bien lieu (voir ci-dessous)
+
+### Détecter les exécutions manquées {#detect-missed-runs}
+
+Les [alertes](./alerts#schedule-alerts) signalent les tâches qui s'exécutent. Elles ne peuvent pas signaler une exécution qui n'a jamais démarré, par exemple lorsque le serveur Semaphore est arrêté ou qu'une planification a été désactivée par erreur. Pour le détecter, terminez le playbook par un appel à un moniteur de heartbeat (dead man's switch) qui attend un ping par intervalle planifié et vous alerte lorsqu'un ping est en retard. Tout service compatible avec l'[API de ping de Healthchecks](https://healthchecks.io/docs/http_api/) fonctionne, comme Healthchecks.io, une instance Healthchecks auto-hébergée ou [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Stockez `heartbeat_url` (par exemple `https://hc-ping.com/<uuid>`) comme secret dans le [groupe de variables](./environment) du modèle, et non comme variable supplémentaire en clair : toute personne disposant de l'URL peut pinger le check et masquer une exécution manquée. Vérifiez que le groupe d'inventaire n'est pas vide, sinon le premier play est ignoré et le ping est tout de même envoyé. Réglez la période du moniteur sur l'expression cron de la planification.
 
 ---
 

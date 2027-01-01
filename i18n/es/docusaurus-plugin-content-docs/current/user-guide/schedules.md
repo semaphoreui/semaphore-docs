@@ -141,6 +141,37 @@ Para entornos de desarrollo o pruebas. Programe la creación de entornos en la n
 * Tenga en cuenta el efecto de las tareas programadas de larga duración sobre otras programaciones
 * Pruebe las programaciones con intervalos cortos antes de configurar programaciones de producción con intervalos más largos
 * Documente el propósito y los resultados esperados de las tareas programadas
+* Supervise que las ejecuciones programadas realmente ocurran (vea más abajo)
+
+### Detectar ejecuciones perdidas {#detect-missed-runs}
+
+Las [alertas](./alerts#schedule-alerts) informan sobre tareas que se ejecutan. No pueden informar de una ejecución que nunca comenzó, por ejemplo cuando el servidor de Semaphore está caído o una programación se desactivó por error. Para detectarlo, termine el playbook con una llamada a un monitor de heartbeat (dead man's switch) que espera un ping por cada intervalo programado y le avisa cuando un ping se retrasa. Funciona cualquier servicio compatible con la [API de ping de Healthchecks](https://healthchecks.io/docs/http_api/), como Healthchecks.io, una instancia de Healthchecks autoalojada o [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Guarde `heartbeat_url` (por ejemplo `https://hc-ping.com/<uuid>`) como secreto en el [grupo de variables](./environment) de la plantilla, no como variable extra en texto plano: cualquiera con la URL puede hacer ping al check y ocultar una ejecución perdida. Asegúrese de que el grupo del inventario no esté vacío; de lo contrario, el primer play se omite y el ping se envía igualmente. Configure el período del monitor según la expresión cron de la programación.
 
 ---
 

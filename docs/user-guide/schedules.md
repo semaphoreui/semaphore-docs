@@ -146,6 +146,37 @@ For development or testing environments. Schedule cloud environment creation in 
 * Consider the effect of long-running scheduled tasks on other schedules
 * Test schedules with short intervals before setting up production schedules with longer intervals
 * Document the purpose and expected outcomes of scheduled tasks
+* Monitor that scheduled runs actually happen (see below)
+
+### Detect missed runs {#detect-missed-runs}
+
+[Alerts](./alerts#schedule-alerts) report on tasks that run. They can't report a run that never started, for example when the Semaphore server is down or a schedule was disabled by mistake. To catch that, end the playbook with a call to a heartbeat (dead man's switch) monitor that expects one ping per scheduled interval and alerts you when a ping is late. Any service that speaks the [Healthchecks ping API](https://healthchecks.io/docs/http_api/) works, such as Healthchecks.io, a self-hosted Healthchecks instance, or [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Store `heartbeat_url` (for example `https://hc-ping.com/<uuid>`) as a secret in the template's [variable group](./environment), not in plain extra variables: anyone with the URL can ping the check and hide a missed run. Make sure the inventory group isn't empty, or the first play is skipped and the ping is sent anyway. Set the monitor's period to match the schedule's cron expression.
 
 ---
 

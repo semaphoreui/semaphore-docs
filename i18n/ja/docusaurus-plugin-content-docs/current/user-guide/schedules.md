@@ -139,6 +139,37 @@ Semaphore のスケジュール機能を使うと、テンプレート（例: pl
 * 長時間実行されるスケジュールタスクが他のスケジュールに与える影響を考慮する
 * 長い間隔の本番スケジュールを設定する前に、短い間隔でスケジュールをテストする
 * スケジュールされたタスクの目的と期待される結果を文書化する
+* スケジュール実行が実際に行われていることを監視する（下記参照）
+
+### 実行漏れの検出 {#detect-missed-runs}
+
+[アラート](./alerts#schedule-alerts) は実行されたタスクについて通知します。Semaphore サーバーが停止している場合や、スケジュールが誤って無効化された場合など、一度も開始されなかった実行は通知できません。これを検出するには、スケジュール間隔ごとに 1 回の ping を期待し、ping が遅れたときに通知するハートビート（デッドマンスイッチ）モニターへの呼び出しで playbook を終えます。[Healthchecks ping API](https://healthchecks.io/docs/http_api/) に対応したサービスであれば、Healthchecks.io、セルフホストの Healthchecks インスタンス、[Heartbell](https://heartbell.dev/) などが使えます。
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+`heartbeat_url`（例: `https://hc-ping.com/<uuid>`）は、平文の追加変数ではなく、テンプレートの[変数グループ](./environment)にシークレットとして保存してください。URL を知っている人は誰でも check に ping を送り、実行漏れを隠せてしまいます。インベントリグループが空でないことを確認してください。空の場合、最初の play はスキップされ、ping はそのまま送信されます。モニターの期間はスケジュールの cron 式に合わせて設定します。
 
 ---
 

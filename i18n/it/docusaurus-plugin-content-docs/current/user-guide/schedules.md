@@ -141,6 +141,37 @@ Per ambienti di sviluppo o di test. Pianificare la creazione degli ambienti clou
 * Considerare l'effetto dei task pianificati di lunga durata sulle altre pianificazioni
 * Testare le pianificazioni con intervalli brevi prima di configurare pianificazioni di produzione con intervalli più lunghi
 * Documentare lo scopo e i risultati attesi dei task pianificati
+* Verificare che le esecuzioni pianificate avvengano davvero (vedi sotto)
+
+### Rilevare le esecuzioni mancate {#detect-missed-runs}
+
+Gli [avvisi](./alerts#schedule-alerts) segnalano i task che vengono eseguiti. Non possono segnalare un'esecuzione mai partita, per esempio quando il server Semaphore è inattivo o una pianificazione è stata disattivata per errore. Per accorgersene, terminare il playbook con una chiamata a un monitor heartbeat (dead man's switch) che si aspetta un ping per ogni intervallo pianificato e avvisa quando un ping è in ritardo. Funziona qualsiasi servizio compatibile con l'[API di ping di Healthchecks](https://healthchecks.io/docs/http_api/), come Healthchecks.io, un'istanza Healthchecks self-hosted o [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Salvare `heartbeat_url` (per esempio `https://hc-ping.com/<uuid>`) come secret nel [gruppo di variabili](./environment) del template, non come extra variable in chiaro: chiunque abbia l'URL può inviare ping al check e nascondere un'esecuzione mancata. Assicurarsi che il gruppo dell'inventario non sia vuoto, altrimenti il primo play viene saltato e il ping viene inviato comunque. Impostare il periodo del monitor in base all'espressione cron della pianificazione.
 
 ---
 
