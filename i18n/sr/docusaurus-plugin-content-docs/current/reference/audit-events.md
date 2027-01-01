@@ -85,7 +85,7 @@ Svaki događaj je JSON objekat. Polja koja se ne odnose na događaj se izostavlj
 
 ## Resursi {#resources}
 
-`resource.repository` / `test` se beleži za svaku završenu proveru udaljenog repozitorijuma: klik na **Test connection** ili otvaranje liste **Branch / Tag**. Njegov ishod je uvek `success`. Rezultat provere je u polju `status`; kod `invalid_key` udaljeni repozitorijum nije kontaktiran. Vrednosti su `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test` se beleži za svaku završenu proveru udaljenog repozitorijuma: klik na **Test connection** ili otvaranje liste **Branch / Tag**. Njegov ishod je uvek `success`. Rezultat provere je u polju `status`; kod `invalid_key` udaljeni repozitorijum nije kontaktiran. Vrednosti su `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed` i `canceled`, ako je obrazac izmenjen ili zatvoren pre odgovora.
 
 | Kôd događaja | Radnja | Tip | Ishodi | Razlozi | Metapodaci | Izdanje |
 | --- | --- | --- | --- | --- | --- | --- |

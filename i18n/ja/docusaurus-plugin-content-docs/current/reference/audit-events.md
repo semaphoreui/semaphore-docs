@@ -85,7 +85,7 @@ description: 監査イベントの形式と、すべての監査イベントの�
 
 ## リソース {#resources}
 
-`resource.repository` / `test` は、リモートの確認が完了するたびに記録されます。**接続をテスト**のクリックと、**ブランチ**の一覧を開く操作が対象です。イベントの結果は常に `success` です。確認の結果は `status` にあり、`invalid_key` の場合、リモートへの接続は行われていません。値は次のとおりです: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`。
+`resource.repository` / `test` は、リモートの確認が完了するたびに記録されます。**接続をテスト**のクリックと、**ブランチ**の一覧を開く操作が対象です。イベントの結果は常に `success` です。確認の結果は `status` にあり、`invalid_key` の場合、リモートへの接続は行われていません。値は次のとおりです: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`、および応答の前にフォームが変更されたか閉じられた場合の `canceled`。
 
 | イベントコード | アクション | タイプ | 結果 | 理由 | メタデータ | エディション |
 | --- | --- | --- | --- | --- | --- | --- |

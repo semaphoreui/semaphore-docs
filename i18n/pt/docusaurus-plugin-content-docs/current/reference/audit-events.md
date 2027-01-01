@@ -85,7 +85,7 @@ Todo evento é um objeto JSON. Os campos que não se aplicam a um evento são om
 
 ## Recursos {#resources}
 
-`resource.repository` / `test` é registrado para cada verificação concluída de um remoto: um clique em **Testar a conexão** ou a abertura da lista **Ramo**. Seu resultado é sempre `success`. O resultado da verificação está em `status`; com `invalid_key`, o remoto não foi contatado. Os valores são `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test` é registrado para cada verificação concluída de um remoto: um clique em **Testar a conexão** ou a abertura da lista **Ramo**. Seu resultado é sempre `success`. O resultado da verificação está em `status`; com `invalid_key`, o remoto não foi contatado. Os valores são `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed` e `canceled`, quando o formulário foi alterado ou fechado antes da resposta.
 
 | Código do evento | Ação | Tipo | Resultados | Motivos | Metadados | Edição |
 | --- | --- | --- | --- | --- | --- | --- |
