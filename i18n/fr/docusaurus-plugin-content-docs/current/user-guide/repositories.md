@@ -103,7 +103,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Tester la connexion**, dans les formulaires de création et de modification d'un dépôt, se connecte au dépôt distant avec les valeurs saisies et cherche la branche ou le tag. Rien n'est enregistré ni cloné, et un test échoué n'empêche pas d'enregistrer.
 
-Le test s'exécute sur le serveur Semaphore et attend jusqu'à 15 secondes. Un [runner](/admin-guide/runners) sur une autre machine peut avoir un accès réseau différent. Le bouton n'apparaît pas pour un chemin local ni pour une URL `file://`. Lorsqu'un test échoue, l'erreur Git figure dans le journal du serveur Semaphore.
+Le test s'exécute sur le serveur Semaphore et attend jusqu'à 15 secondes. Un [runner](/admin-guide/runners) sur une autre machine peut avoir un accès réseau différent. Le bouton n'apparaît pas pour un chemin local ni pour une URL `file://`. Lorsqu'un test échoue, l'erreur Git figure dans le journal du serveur Semaphore. Un mappage [Host config](/user-guide/host-config) du projet correspondant à l'adresse s'applique au test comme à une tâche ; l'identifiant utilisé peut donc différer de la clé sélectionnée.
 
 Le champ **Branche** propose les branches et les tags du dépôt distant. Semaphore les lit avec l'URL et la clé du formulaire à l'ouverture du champ. Vous pouvez aussi saisir le nom, par exemple lorsque seul un runner peut accéder au dépôt distant.
 

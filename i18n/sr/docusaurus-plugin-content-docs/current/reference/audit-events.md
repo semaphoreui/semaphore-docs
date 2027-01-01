@@ -85,6 +85,8 @@ Svaki događaj je JSON objekat. Polja koja se ne odnose na događaj se izostavlj
 
 ## Resursi {#resources}
 
+`resource.repository` / `test` se beleži kada je server pokušao da se poveže, pa je njegov ishod uvek `success`. Rezultat povezivanja je u polju `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+
 | Kôd događaja | Radnja | Tip | Ishodi | Razlozi | Metapodaci | Izdanje |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |

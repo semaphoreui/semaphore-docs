@@ -85,6 +85,8 @@ description: 감사 이벤트 형식과 모든 감사 이벤트, 그리고 각 �
 
 ## 리소스 {#resources}
 
+`resource.repository` / `test`는 서버가 연결을 시도하면 기록되므로 결과는 항상 `success`입니다. 연결 결과는 `status`에 있습니다: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+
 | 이벤트 코드 | 동작 | 유형 | 결과 | 사유 | 메타데이터 | 에디션 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |

@@ -105,7 +105,7 @@ git@bitbucket.org:workspace/repository.git
 
 新建和编辑仓库表单中的**测试连接**使用表单中填写的值连接远程仓库，并查找分支或标签。不会保存或克隆任何内容，测试失败也不影响保存。
 
-测试在 Semaphore 服务器上运行，最多等待 15 秒。其他机器上的[运行器](/admin-guide/runners)的网络访问可能不同。对于本地路径或 `file://` URL，不显示此按钮。测试失败时，Git 错误会记录在 Semaphore 服务器的日志中。
+测试在 Semaphore 服务器上运行，最多等待 15 秒。其他机器上的[运行器](/admin-guide/runners)的网络访问可能不同。对于本地路径或 `file://` URL，不显示此按钮。测试失败时，Git 错误会记录在 Semaphore 服务器的日志中。项目中与该地址匹配的 [Host config](/user-guide/host-config) 映射对测试同样生效，与任务一致，因此实际使用的凭据可能与所选密钥不同。
 
 **分支**字段会列出远程仓库的分支和标签。打开该字段时，Semaphore 使用表单中的 URL 和密钥读取它们。也可以直接输入名称，例如只有运行器能访问远程仓库时。
 

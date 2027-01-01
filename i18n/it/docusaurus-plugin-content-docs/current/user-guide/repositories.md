@@ -103,7 +103,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Prova la connessione**, nei moduli di creazione e modifica di un repository, si connette al remoto con i valori inseriti nel modulo e cerca il ramo o il tag. Nulla viene salvato o clonato, e una prova non riuscita non impedisce di salvare.
 
-La prova viene eseguita sul server Semaphore e attende fino a 15 secondi. Un [runner](/admin-guide/runners) su un'altra macchina può avere un accesso alla rete diverso. Il pulsante non compare per un percorso locale o un URL `file://`. Quando una prova non riesce, l'errore di Git è nel log del server Semaphore.
+La prova viene eseguita sul server Semaphore e attende fino a 15 secondi. Un [runner](/admin-guide/runners) su un'altra macchina può avere un accesso alla rete diverso. Il pulsante non compare per un percorso locale o un URL `file://`. Quando una prova non riesce, l'errore di Git è nel log del server Semaphore. Una mappatura [Host config](/user-guide/host-config) del progetto che corrisponde all'indirizzo si applica alla prova come a un task, quindi la credenziale usata può essere diversa dalla chiave selezionata.
 
 Il campo **Ramo** propone i rami e i tag del remoto. Semaphore li legge con l'URL e la chiave del modulo quando si apre il campo. È anche possibile digitare il nome, ad esempio quando solo un runner può raggiungere il remoto.
 

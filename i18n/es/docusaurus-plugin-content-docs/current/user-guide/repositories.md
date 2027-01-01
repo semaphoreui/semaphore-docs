@@ -103,7 +103,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Probar la conexión**, en los formularios de creación y edición de un repositorio, se conecta al remoto con los valores escritos en el formulario y busca la rama o etiqueta. No se guarda ni se clona nada, y una prueba fallida no impide guardar.
 
-La prueba se ejecuta en el servidor Semaphore y espera hasta 15 segundos. Un [runner](/admin-guide/runners) en otra máquina puede tener otro acceso a la red. El botón no aparece para una ruta local ni para una URL `file://`. Cuando una prueba falla, el error de Git está en el registro del servidor Semaphore.
+La prueba se ejecuta en el servidor Semaphore y espera hasta 15 segundos. Un [runner](/admin-guide/runners) en otra máquina puede tener otro acceso a la red. El botón no aparece para una ruta local ni para una URL `file://`. Cuando una prueba falla, el error de Git está en el registro del servidor Semaphore. Una asignación de [Host config](/user-guide/host-config) del proyecto que coincida con la dirección se aplica a la prueba igual que a una tarea, así que la credencial usada puede no ser la clave seleccionada.
 
 El campo **Rama** ofrece las ramas y etiquetas del remoto. Semaphore las lee con la URL y la clave del formulario al abrir el campo. También puede escribir el nombre, por ejemplo cuando solo un runner puede acceder al remoto.
 

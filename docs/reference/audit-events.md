@@ -85,6 +85,8 @@ Every event is a JSON object. Fields that do not apply to an event are left out.
 
 ## Resources {#resources}
 
+`resource.repository` / `test` is recorded when the server has tried to connect, so its outcome is always `success`. The result of the connection is in `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+
 | Event code | Action | Type | Outcomes | Reasons | Metadata | Edition |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |

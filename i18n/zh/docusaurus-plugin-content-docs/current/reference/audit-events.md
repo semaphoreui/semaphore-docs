@@ -85,6 +85,8 @@ description: 审计事件的格式以及所有审计事件，包括各事件的�
 
 ## 资源 {#resources}
 
+只要服务器尝试过连接，就会记录 `resource.repository` / `test`，因此其结果始终为 `success`。连接的结果在 `status` 中：`ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`。
+
 | 事件代码 | 操作 | 类型 | 结果 | 原因 | 元数据 | 版本 |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |

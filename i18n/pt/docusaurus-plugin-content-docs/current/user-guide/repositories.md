@@ -105,7 +105,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Testar a conexão**, nos formulários de criação e edição de um repositório, conecta-se ao remoto com os valores digitados no formulário e procura o ramo ou a tag. Nada é salvo nem clonado, e um teste com falha não impede de salvar.
 
-O teste é executado no servidor Semaphore e espera até 15 segundos. Um [runner](/admin-guide/runners) em outra máquina pode ter um acesso à rede diferente. O botão não aparece para um caminho local nem para uma URL `file://`. Quando um teste falha, o erro do Git está no log do servidor Semaphore.
+O teste é executado no servidor Semaphore e espera até 15 segundos. Um [runner](/admin-guide/runners) em outra máquina pode ter um acesso à rede diferente. O botão não aparece para um caminho local nem para uma URL `file://`. Quando um teste falha, o erro do Git está no log do servidor Semaphore. Um mapeamento de [Host config](/user-guide/host-config) do projeto que corresponda ao endereço se aplica ao teste assim como a uma tarefa, portanto a credencial usada pode ser diferente da chave selecionada.
 
 O campo **Ramo** oferece os ramos e as tags do remoto. O Semaphore os lê com a URL e a chave do formulário quando você abre o campo. Você também pode digitar o nome, por exemplo quando somente um runner consegue acessar o remoto.
 

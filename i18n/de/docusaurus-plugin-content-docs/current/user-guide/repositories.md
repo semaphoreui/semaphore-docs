@@ -103,7 +103,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Verbindung testen** in den Formularen zum Anlegen und Bearbeiten eines Repositories verbindet sich mit den eingegebenen Werten mit dem Remote und sucht den Branch oder Tag. Nichts wird gespeichert oder geklont, und ein fehlgeschlagener Test verhindert das Speichern nicht.
 
-Der Test läuft auf dem Semaphore-Server und wartet bis zu 15 Sekunden. Ein [Runner](/admin-guide/runners) auf einer anderen Maschine kann einen anderen Netzwerkzugang haben. Bei einem lokalen Pfad oder einer `file://`-URL wird die Schaltfläche nicht angezeigt. Schlägt ein Test fehl, steht der Git-Fehler im Log des Semaphore-Servers.
+Der Test läuft auf dem Semaphore-Server und wartet bis zu 15 Sekunden. Ein [Runner](/admin-guide/runners) auf einer anderen Maschine kann einen anderen Netzwerkzugang haben. Bei einem lokalen Pfad oder einer `file://`-URL wird die Schaltfläche nicht angezeigt. Schlägt ein Test fehl, steht der Git-Fehler im Log des Semaphore-Servers. Eine zur Adresse passende Zuordnung in der [Host config](/user-guide/host-config) des Projekts gilt für den Test wie für eine Aufgabe; die verwendeten Zugangsdaten können daher vom ausgewählten Schlüssel abweichen.
 
 Das Feld **Branch** bietet die Branches und Tags des Remotes an. Semaphore liest sie mit der URL und dem Schlüssel aus dem Formular, wenn Sie das Feld öffnen. Sie können den Namen auch eintippen, etwa wenn nur ein Runner das Remote erreicht.
 

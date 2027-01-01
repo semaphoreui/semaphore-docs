@@ -105,7 +105,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Test connection** u formama za kreiranje i izmenu repozitorijuma povezuje se sa udaljenim repozitorijumom pomoću vrednosti unetih u formu i traži granu ili tag. Ništa se ne čuva niti klonira, a neuspešan test ne sprečava čuvanje.
 
-Test se izvršava na Semaphore serveru i čeka najviše 15 sekundi. [Runner](/admin-guide/runners) na drugoj mašini može imati drugačiji pristup mreži. Dugme se ne prikazuje za lokalnu putanju ni za `file://` URL. Kada test ne uspe, Git greška je u logu Semaphore servera.
+Test se izvršava na Semaphore serveru i čeka najviše 15 sekundi. [Runner](/admin-guide/runners) na drugoj mašini može imati drugačiji pristup mreži. Dugme se ne prikazuje za lokalnu putanju ni za `file://` URL. Kada test ne uspe, Git greška je u logu Semaphore servera. Mapiranje iz [Host config](/user-guide/host-config) projekta koje odgovara adresi primenjuje se na test kao i na zadatak, pa korišćeni pristupni podaci mogu da se razlikuju od izabranog ključa.
 
 Polje **Branch / Tag** nudi grane i tagove udaljenog repozitorijuma. Semaphore ih čita pomoću URL-a i ključa iz forme kada otvorite polje. Naziv možete i da unesete ručno, na primer kada samo runner može da pristupi udaljenom repozitorijumu.
 

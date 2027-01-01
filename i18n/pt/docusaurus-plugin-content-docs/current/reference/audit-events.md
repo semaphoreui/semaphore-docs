@@ -85,6 +85,8 @@ Todo evento é um objeto JSON. Os campos que não se aplicam a um evento são om
 
 ## Recursos {#resources}
 
+`resource.repository` / `test` é registrado quando o servidor tentou se conectar, portanto seu resultado é sempre `success`. O resultado da conexão está em `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+
 | Código do evento | Ação | Tipo | Resultados | Motivos | Metadados | Edição |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |

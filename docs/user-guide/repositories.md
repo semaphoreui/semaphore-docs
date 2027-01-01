@@ -119,7 +119,7 @@ git@bitbucket.org:workspace/repository.git
 
 **Test connection** in the New and Edit Repository forms connects to the remote with the values typed in the form and looks for the branch or tag. Nothing is saved or cloned, and a failed test does not prevent saving.
 
-The test runs on the Semaphore server and waits up to 15 seconds. A [runner](/admin-guide/runners) on another machine can have different network access. The button is not shown for a local path or a `file://` URL. When a test fails, the Git error is in the log of the Semaphore server.
+The test runs on the Semaphore server and waits up to 15 seconds. A [runner](/admin-guide/runners) on another machine can have different network access. The button is not shown for a local path or a `file://` URL. When a test fails, the Git error is in the log of the Semaphore server. A [Host config](/user-guide/host-config) mapping of the project that matches the address applies to the test as it does to a task, so the credential used can differ from the selected key.
 
 The **Branch / Tag** field offers the branches and tags of the remote. Semaphore reads them with the URL and key of the form when you open the field. You can also type the name, for example when only a runner can reach the remote.
 

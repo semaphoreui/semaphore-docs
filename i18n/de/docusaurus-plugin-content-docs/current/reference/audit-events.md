@@ -85,6 +85,8 @@ Jedes Ereignis ist ein JSON-Objekt. Felder, die auf ein Ereignis nicht zutreffen
 
 ## Ressourcen {#resources}
 
+`resource.repository` / `test` wird aufgezeichnet, sobald der Server einen Verbindungsversuch unternommen hat, daher ist das Ergebnis immer `success`. Das Resultat der Verbindung steht in `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+
 | Ereigniscode | Aktion | Typ | Ergebnisse | Gründe | Metadaten | Edition |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |
