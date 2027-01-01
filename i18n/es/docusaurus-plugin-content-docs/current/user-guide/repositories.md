@@ -95,7 +95,15 @@ git@bitbucket.org:workspace/repository.git
     * Marque **Descarga única para todas las plantillas** si el repositorio es un monorepo que todas las plantillas deben compartir; consulte [Monorepo](#monorepo)
     * Seleccione la **clave de acceso** que configuró antes de añadir este repositorio.
 
-4. Haga clic en Guardar una vez que todo esté configurado.
+4. Opcionalmente, haga clic en **Probar la conexión** para comprobar la URL, la rama o etiqueta y la clave antes de guardar. Consulte [Probar la conexión](#test-connection).
+
+5. Haga clic en Guardar una vez que todo esté configurado.
+
+## Probar la conexión {#test-connection}
+
+**Probar la conexión**, en los formularios de creación y edición de un repositorio, se conecta al remoto con los valores escritos en el formulario y busca la rama o etiqueta. No se guarda ni se clona nada, y una prueba fallida no impide guardar.
+
+La prueba se ejecuta en el servidor Semaphore y espera hasta 15 segundos. Un [runner](/admin-guide/runners) en otra máquina puede tener otro acceso a la red. El botón no aparece para una ruta local ni para una URL `file://`. Cuando una prueba falla, el error de Git está en el registro del servidor Semaphore.
 
 ## Monorepo: una sola descarga para todas las plantillas {#monorepo}
 

@@ -110,6 +110,7 @@ Todo evento é um objeto JSON. Os campos que não se aplicam a um evento são om
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.template` | `create` | `creation` | success | `inventory_failed` (sucesso parcial) | `app`, `created_inventory_id`, `partial` | Community |
 | `resource.template` | `update` | `change` | success |  | `app` | Community |
 | `resource.template` | `delete` | `deletion` | success |  |  | Community |

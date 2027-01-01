@@ -97,7 +97,15 @@ git@bitbucket.org:workspace/repository.git
     * Marque **Checkout único para todos os templates** se o Repositório for um monorepo que todos os templates devem compartilhar, consulte [Monorepo](#monorepo)
     * Selecione a **Chave de Acesso** que você configurou antes de criar este Repositório.
 
-4. Clique em Salvar quando tudo estiver configurado.
+4. Opcionalmente, clique em **Testar a conexão** para verificar a URL, o ramo ou a tag e a chave antes de salvar. Consulte [Testar a conexão](#test-connection).
+
+5. Clique em Salvar quando tudo estiver configurado.
+
+## Testar a conexão {#test-connection}
+
+**Testar a conexão**, nos formulários de criação e edição de um repositório, conecta-se ao remoto com os valores digitados no formulário e procura o ramo ou a tag. Nada é salvo nem clonado, e um teste com falha não impede de salvar.
+
+O teste é executado no servidor Semaphore e espera até 15 segundos. Um [runner](/admin-guide/runners) em outra máquina pode ter um acesso à rede diferente. O botão não aparece para um caminho local nem para uma URL `file://`. Quando um teste falha, o erro do Git está no log do servidor Semaphore.
 
 ## Monorepo: um checkout para todos os templates {#monorepo}
 

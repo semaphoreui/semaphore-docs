@@ -111,7 +111,15 @@ git@bitbucket.org:workspace/repository.git
     * Tick **Single checkout for all templates** if the Repository is a monorepo that every template should share, see [Monorepo](#monorepo)
     * Select the **Access Key** you configured prior to setting up this Repository.
 
-4. Click Save once everything is configured.
+4. Optionally, click **Test connection** to check the URL, the branch or tag, and the key before saving. See [Test the connection](#test-connection).
+
+5. Click Save once everything is configured.
+
+## Test the connection {#test-connection}
+
+**Test connection** in the New and Edit Repository forms connects to the remote with the values typed in the form and looks for the branch or tag. Nothing is saved or cloned, and a failed test does not prevent saving.
+
+The test runs on the Semaphore server and waits up to 15 seconds. A [runner](/admin-guide/runners) on another machine can have different network access. The button is not shown for a local path or a `file://` URL. When a test fails, the Git error is in the log of the Semaphore server.
 
 ## Monorepo: one checkout for all templates {#monorepo}
 

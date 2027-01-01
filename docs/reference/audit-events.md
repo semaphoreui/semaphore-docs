@@ -110,6 +110,7 @@ Every event is a JSON object. Fields that do not apply to an event are left out.
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.inventory_source` | `create` | `creation` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `params`, `sync_enabled`, `sync_interval` | Community |
 | `resource.inventory_source` | `update` | `change` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `params`, `sync_enabled`, `sync_interval` | Community |
 | `resource.inventory_source` | `delete` | `deletion` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `params`, `sync_enabled`, `sync_interval`, `hosts`, `groups` | Community |

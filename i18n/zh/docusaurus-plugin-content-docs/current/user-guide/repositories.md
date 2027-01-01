@@ -97,7 +97,15 @@ git@bitbucket.org:workspace/repository.git
     * 如果该仓库是所有模板共用的 monorepo，勾选 **Single checkout for all templates**，参见 [Monorepo](#monorepo)
     * 选择你在设置此仓库之前配置好的 **Access Key**。
 
-4. 全部配置完成后点击 Save。
+4. 可以点击**测试连接**，在保存之前检查 URL、分支或标签以及密钥。请参阅[测试连接](#test-connection)。
+
+5. 全部配置完成后点击 Save。
+
+## 测试连接 {#test-connection}
+
+新建和编辑仓库表单中的**测试连接**使用表单中填写的值连接远程仓库，并查找分支或标签。不会保存或克隆任何内容，测试失败也不影响保存。
+
+测试在 Semaphore 服务器上运行，最多等待 15 秒。其他机器上的[运行器](/admin-guide/runners)的网络访问可能不同。对于本地路径或 `file://` URL，不显示此按钮。测试失败时，Git 错误会记录在 Semaphore 服务器的日志中。
 
 ## Monorepo：所有模板共用一次检出 {#monorepo}
 

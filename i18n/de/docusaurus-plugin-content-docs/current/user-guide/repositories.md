@@ -95,7 +95,15 @@ git@bitbucket.org:workspace/repository.git
     * Aktivieren Sie **Single checkout for all templates**, wenn das Repository ein Monorepo ist, das alle Aufgabenvorlagen gemeinsam nutzen sollen, siehe [Monorepo](#monorepo)
     * Wählen Sie den **Zugangsschlüssel** aus, den Sie vor dem Einrichten dieses Repositories konfiguriert haben.
 
-4. Klicken Sie auf Speichern, sobald alles konfiguriert ist.
+4. Klicken Sie optional auf **Verbindung testen**, um URL, Branch oder Tag und Schlüssel vor dem Speichern zu prüfen. Siehe [Verbindung testen](#test-connection).
+
+5. Klicken Sie auf Speichern, sobald alles konfiguriert ist.
+
+## Verbindung testen {#test-connection}
+
+**Verbindung testen** in den Formularen zum Anlegen und Bearbeiten eines Repositories verbindet sich mit den eingegebenen Werten mit dem Remote und sucht den Branch oder Tag. Nichts wird gespeichert oder geklont, und ein fehlgeschlagener Test verhindert das Speichern nicht.
+
+Der Test läuft auf dem Semaphore-Server und wartet bis zu 15 Sekunden. Ein [Runner](/admin-guide/runners) auf einer anderen Maschine kann einen anderen Netzwerkzugang haben. Bei einem lokalen Pfad oder einer `file://`-URL wird die Schaltfläche nicht angezeigt. Schlägt ein Test fehl, steht der Git-Fehler im Log des Semaphore-Servers.
 
 ## Monorepo: ein Checkout für alle Vorlagen {#monorepo}
 

@@ -95,7 +95,15 @@ git@bitbucket.org:workspace/repository.git
     * Cochez **Extraction unique pour tous les modèles** si le dépôt est un monorepo que tous les modèles doivent partager, voir [Monorepo](#monorepo)
     * Sélectionnez la **clé d'accès** que vous avez configurée avant de créer ce dépôt.
 
-4. Cliquez sur Enregistrer une fois la configuration terminée.
+4. Si vous le souhaitez, cliquez sur **Tester la connexion** pour vérifier l'URL, la branche ou le tag et la clé avant d'enregistrer. Voir [Tester la connexion](#test-connection).
+
+5. Cliquez sur Enregistrer une fois la configuration terminée.
+
+## Tester la connexion {#test-connection}
+
+**Tester la connexion**, dans les formulaires de création et de modification d'un dépôt, se connecte au dépôt distant avec les valeurs saisies et cherche la branche ou le tag. Rien n'est enregistré ni cloné, et un test échoué n'empêche pas d'enregistrer.
+
+Le test s'exécute sur le serveur Semaphore et attend jusqu'à 15 secondes. Un [runner](/admin-guide/runners) sur une autre machine peut avoir un accès réseau différent. Le bouton n'apparaît pas pour un chemin local ni pour une URL `file://`. Lorsqu'un test échoue, l'erreur Git figure dans le journal du serveur Semaphore.
 
 ## Monorepo : une seule extraction pour tous les modèles {#monorepo}
 

@@ -95,7 +95,15 @@ git@bitbucket.org:workspace/repository.git
     * Spuntare **Single checkout for all templates** se il repository è un monorepo che tutti i modelli di task devono condividere, vedere [Monorepo](#monorepo)
     * Selezionare la **Chiave di accesso** configurata prima di impostare questo repository.
 
-4. Fare clic su Salva una volta completata la configurazione.
+4. Facoltativamente, fare clic su **Prova la connessione** per verificare URL, ramo o tag e chiave prima di salvare. Vedere [Provare la connessione](#test-connection).
+
+5. Fare clic su Salva una volta completata la configurazione.
+
+## Provare la connessione {#test-connection}
+
+**Prova la connessione**, nei moduli di creazione e modifica di un repository, si connette al remoto con i valori inseriti nel modulo e cerca il ramo o il tag. Nulla viene salvato o clonato, e una prova non riuscita non impedisce di salvare.
+
+La prova viene eseguita sul server Semaphore e attende fino a 15 secondi. Un [runner](/admin-guide/runners) su un'altra macchina può avere un accesso alla rete diverso. Il pulsante non compare per un percorso locale o un URL `file://`. Quando una prova non riesce, l'errore di Git è nel log del server Semaphore.
 
 ## Monorepo: un solo checkout per tutti i modelli {#monorepo}
 

@@ -97,7 +97,15 @@ git@bitbucket.org:workspace/repository.git
     * Označite **Single checkout for all templates** (jedno preuzimanje za sve šablone) ako je repozitorijum monorepo koji svi šabloni treba da dele, pogledajte [Monorepo](#monorepo)
     * Izaberite **Access Key** koji ste konfigurisali pre podešavanja ovog repozitorijuma.
 
-4. Kliknite Save kada je sve konfigurisano.
+4. Po želji kliknite **Test connection** da proverite URL, granu ili tag i ključ pre čuvanja. Pogledajte [Testiranje veze](#test-connection).
+
+5. Kliknite Save kada je sve konfigurisano.
+
+## Testiranje veze {#test-connection}
+
+**Test connection** u formama za kreiranje i izmenu repozitorijuma povezuje se sa udaljenim repozitorijumom pomoću vrednosti unetih u formu i traži granu ili tag. Ništa se ne čuva niti klonira, a neuspešan test ne sprečava čuvanje.
+
+Test se izvršava na Semaphore serveru i čeka najviše 15 sekundi. [Runner](/admin-guide/runners) na drugoj mašini može imati drugačiji pristup mreži. Dugme se ne prikazuje za lokalnu putanju ni za `file://` URL. Kada test ne uspe, Git greška je u logu Semaphore servera.
 
 ## Monorepo: jedno preuzimanje za sve šablone {#monorepo}
 
