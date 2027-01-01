@@ -85,6 +85,8 @@ Jedes Ereignis ist ein JSON-Objekt. Felder, die auf ein Ereignis nicht zutreffen
 
 ## Ressourcen {#resources}
 
+`resource.repository` / `test` wird für jede abgeschlossene Prüfung eines Remotes aufgezeichnet: beim Klick auf **Verbindung testen** oder beim Öffnen der Liste **Branch**. Das Ergebnis des Ereignisses ist immer `success`. Das Resultat der Prüfung steht in `status`; bei `invalid_key` wurde das Remote nicht kontaktiert. Mögliche Werte: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed` sowie `canceled`, wenn das Formular vor der Antwort geändert oder geschlossen wurde.
+
 | Ereigniscode | Aktion | Typ | Ergebnisse | Gründe | Metadaten | Edition |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |
@@ -110,6 +112,7 @@ Jedes Ereignis ist ein JSON-Objekt. Felder, die auf ein Ereignis nicht zutreffen
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.template` | `create` | `creation` | success | `inventory_failed` (Teilerfolg) | `app`, `created_inventory_id`, `partial` | Community |
 | `resource.template` | `update` | `change` | success |  | `app` | Community |
 | `resource.template` | `delete` | `deletion` | success |  |  | Community |

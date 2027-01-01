@@ -85,6 +85,8 @@ Svaki događaj je JSON objekat. Polja koja se ne odnose na događaj se izostavlj
 
 ## Resursi {#resources}
 
+`resource.repository` / `test` se beleži za svaku završenu proveru udaljenog repozitorijuma: klik na **Test connection** ili otvaranje liste **Branch / Tag**. Njegov ishod je uvek `success`. Rezultat provere je u polju `status`; kod `invalid_key` udaljeni repozitorijum nije kontaktiran. Vrednosti su `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed` i `canceled`, ako je obrazac izmenjen ili zatvoren pre odgovora.
+
 | Kôd događaja | Radnja | Tip | Ishodi | Razlozi | Metapodaci | Izdanje |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |
@@ -110,6 +112,7 @@ Svaki događaj je JSON objekat. Polja koja se ne odnose na događaj se izostavlj
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.template` | `create` | `creation` | success | `inventory_failed` (delimičan uspeh) | `app`, `created_inventory_id`, `partial` | Community |
 | `resource.template` | `update` | `change` | success |  | `app` | Community |
 | `resource.template` | `delete` | `deletion` | success |  |  | Community |

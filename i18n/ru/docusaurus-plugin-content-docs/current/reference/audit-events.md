@@ -85,6 +85,8 @@ description: Формат событий аудита и все события �
 
 ## Ресурсы {#resources}
 
+`resource.repository` / `test` записывается для каждой завершённой проверки удалённого репозитория: при нажатии **Проверить соединение** или при открытии списка **Ветка**. Результат события всегда `success`. Итог проверки указан в `status`; при `invalid_key` обращения к удалённому репозиторию не было. Возможные значения: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`, а также `canceled`, если форму изменили или закрыли до ответа.
+
 | Код события | Действие | Тип | Результаты | Причины | Метаданные | Редакция |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |
@@ -110,6 +112,7 @@ description: Формат событий аудита и все события �
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.template` | `create` | `creation` | success | `inventory_failed` (частичный успех) | `app`, `created_inventory_id`, `partial` | Community |
 | `resource.template` | `update` | `change` | success |  | `app` | Community |
 | `resource.template` | `delete` | `deletion` | success |  |  | Community |

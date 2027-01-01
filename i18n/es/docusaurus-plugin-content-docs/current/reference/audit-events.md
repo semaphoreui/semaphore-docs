@@ -85,6 +85,8 @@ Cada evento es un objeto JSON. Los campos que no se aplican a un evento se omite
 
 ## Recursos {#resources}
 
+`resource.repository` / `test` se registra por cada comprobación completada de un remoto: al hacer clic en **Probar la conexión** o al abrir la lista **Rama**. Su resultado es siempre `success`. El resultado de la comprobación está en `status`; con `invalid_key` no se contactó con el remoto. Los valores son `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed` y `canceled`, si el formulario se modificó o se cerró antes de la respuesta.
+
 | Código de evento | Acción | Tipo | Resultados | Motivos | Metadatos | Edición |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |
@@ -110,6 +112,7 @@ Cada evento es un objeto JSON. Los campos que no se aplican a un evento se omite
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.template` | `create` | `creation` | success | `inventory_failed` (éxito parcial) | `app`, `created_inventory_id`, `partial` | Community |
 | `resource.template` | `update` | `change` | success |  | `app` | Community |
 | `resource.template` | `delete` | `deletion` | success |  |  | Community |

@@ -93,11 +93,21 @@ git@bitbucket.org:workspace/repository.git
         * `ssh://` za udaljeni Git repozitorijum kome se pristupa preko SSH-a
         * `file://` za lokalni Git repozitorijum
         * `git://` za udaljeni Git repozitorijum kome se pristupa preko Git protokola
+    * Izaberite **Access Key** koji ste konfigurisali pre podešavanja ovog repozitorijuma.
     * Podesite granu repozitorijuma; ako niste sigurni koja bi trebalo da bude, verovatno je master ili main
     * Označite **Single checkout for all templates** (jedno preuzimanje za sve šablone) ako je repozitorijum monorepo koji svi šabloni treba da dele, pogledajte [Monorepo](#monorepo)
-    * Izaberite **Access Key** koji ste konfigurisali pre podešavanja ovog repozitorijuma.
 
-4. Kliknite Save kada je sve konfigurisano.
+4. Po želji kliknite **Test connection** da proverite URL, granu ili tag i ključ pre čuvanja. Pogledajte [Testiranje veze](#test-connection).
+
+5. Kliknite Save kada je sve konfigurisano.
+
+## Testiranje veze {#test-connection}
+
+**Test connection** u formama za kreiranje i izmenu repozitorijuma povezuje se sa udaljenim repozitorijumom pomoću vrednosti unetih u formu i traži granu ili tag. Ništa se ne čuva niti klonira, a neuspešan test ne sprečava čuvanje.
+
+Test se izvršava na Semaphore serveru i čeka najviše 15 sekundi. [Runner](/admin-guide/runners) na drugoj mašini može imati drugačiji pristup mreži. Dugme se ne prikazuje za lokalnu putanju ni za `file://` URL. Kada test ne uspe, Git greška je u logu Semaphore servera. Mapiranje iz [Host config](/user-guide/host-config) projekta koje odgovara adresi primenjuje se na test kao i na zadatak, pa korišćeni pristupni podaci mogu da se razlikuju od izabranog ključa.
+
+Polje **Branch / Tag** nudi grane i tagove udaljenog repozitorijuma. Semaphore ih čita pomoću URL-a i ključa iz forme kada otvorite polje. Naziv možete i da unesete ručno, na primer kada samo runner može da pristupi udaljenom repozitorijumu.
 
 ## Monorepo: jedno preuzimanje za sve šablone {#monorepo}
 

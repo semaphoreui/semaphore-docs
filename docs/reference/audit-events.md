@@ -85,6 +85,8 @@ Every event is a JSON object. Fields that do not apply to an event are left out.
 
 ## Resources {#resources}
 
+`resource.repository` / `test` is recorded for every completed check of a remote: a click on **Test connection** or opening the **Branch / Tag** list. Its outcome is always `success`. The result of the check is in `status`; with `invalid_key` the remote was not contacted. The values are `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`, and `canceled` when the form was changed or closed before the answer.
+
 | Event code | Action | Type | Outcomes | Reasons | Metadata | Edition |
 | --- | --- | --- | --- | --- | --- | --- |
 | `resource.project` | `create` | `creation` | success |  | `demo` | Community |
@@ -110,6 +112,7 @@ Every event is a JSON object. Fields that do not apply to an event are left out.
 | `resource.repository` | `create` | `creation` | success |  |  | Community |
 | `resource.repository` | `update` | `change` | success |  |  | Community |
 | `resource.repository` | `delete` | `deletion` | success |  |  | Community |
+| `resource.repository` | `test` | `access` | success |  | `git_url`, `status` | Community |
 | `resource.inventory_source` | `create` | `creation` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `params`, `sync_enabled`, `sync_interval` | Community |
 | `resource.inventory_source` | `update` | `change` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `params`, `sync_enabled`, `sync_interval` | Community |
 | `resource.inventory_source` | `delete` | `deletion` | success |  | `inventory_id`, `inventory_name`, `type`, `repository`, `params`, `sync_enabled`, `sync_interval`, `hosts`, `groups` | Community |

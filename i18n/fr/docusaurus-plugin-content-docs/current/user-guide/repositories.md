@@ -91,11 +91,21 @@ git@bitbucket.org:workspace/repository.git
         * `ssh://` pour un dépôt Git distant accessible via SSH
         * `file://` pour un dépôt Git local
         * `git://` pour un dépôt Git distant accessible via le protocole Git
+    * Sélectionnez la **clé d'accès** que vous avez configurée avant de créer ce dépôt.
     * Définissez la branche du dépôt ; si vous n'êtes pas sûr, il s'agit probablement de master ou main
     * Cochez **Extraction unique pour tous les modèles** si le dépôt est un monorepo que tous les modèles doivent partager, voir [Monorepo](#monorepo)
-    * Sélectionnez la **clé d'accès** que vous avez configurée avant de créer ce dépôt.
 
-4. Cliquez sur Enregistrer une fois la configuration terminée.
+4. Si vous le souhaitez, cliquez sur **Tester la connexion** pour vérifier l'URL, la branche ou le tag et la clé avant d'enregistrer. Voir [Tester la connexion](#test-connection).
+
+5. Cliquez sur Enregistrer une fois la configuration terminée.
+
+## Tester la connexion {#test-connection}
+
+**Tester la connexion**, dans les formulaires de création et de modification d'un dépôt, se connecte au dépôt distant avec les valeurs saisies et cherche la branche ou le tag. Rien n'est enregistré ni cloné, et un test échoué n'empêche pas d'enregistrer.
+
+Le test s'exécute sur le serveur Semaphore et attend jusqu'à 15 secondes. Un [runner](/admin-guide/runners) sur une autre machine peut avoir un accès réseau différent. Le bouton n'apparaît pas pour un chemin local ni pour une URL `file://`. Lorsqu'un test échoue, l'erreur Git figure dans le journal du serveur Semaphore. Un mappage [Host config](/user-guide/host-config) du projet correspondant à l'adresse s'applique au test comme à une tâche ; l'identifiant utilisé peut donc différer de la clé sélectionnée.
+
+Le champ **Branche** propose les branches et les tags du dépôt distant. Semaphore les lit avec l'URL et la clé du formulaire à l'ouverture du champ. Vous pouvez aussi saisir le nom, par exemple lorsque seul un runner peut accéder au dépôt distant.
 
 ## Monorepo : une seule extraction pour tous les modèles {#monorepo}
 
