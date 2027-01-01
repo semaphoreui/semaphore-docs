@@ -91,9 +91,9 @@ git@bitbucket.org:workspace/repository.git
         * `ssh://` für ein entferntes Git-Repository mit Zugriff über SSH
         * `file://` für ein lokales Git-Repository
         * `git://` für ein entferntes Git-Repository mit Zugriff über das Git-Protokoll
+    * Wählen Sie den **Zugangsschlüssel** aus, den Sie vor dem Einrichten dieses Repositories konfiguriert haben.
     * Legen Sie den Branch des Repositories fest; wenn Sie nicht sicher sind, ist es wahrscheinlich master oder main
     * Aktivieren Sie **Single checkout for all templates**, wenn das Repository ein Monorepo ist, das alle Aufgabenvorlagen gemeinsam nutzen sollen, siehe [Monorepo](#monorepo)
-    * Wählen Sie den **Zugangsschlüssel** aus, den Sie vor dem Einrichten dieses Repositories konfiguriert haben.
 
 4. Klicken Sie optional auf **Verbindung testen**, um URL, Branch oder Tag und Schlüssel vor dem Speichern zu prüfen. Siehe [Verbindung testen](#test-connection).
 
@@ -104,6 +104,8 @@ git@bitbucket.org:workspace/repository.git
 **Verbindung testen** in den Formularen zum Anlegen und Bearbeiten eines Repositories verbindet sich mit den eingegebenen Werten mit dem Remote und sucht den Branch oder Tag. Nichts wird gespeichert oder geklont, und ein fehlgeschlagener Test verhindert das Speichern nicht.
 
 Der Test läuft auf dem Semaphore-Server und wartet bis zu 15 Sekunden. Ein [Runner](/admin-guide/runners) auf einer anderen Maschine kann einen anderen Netzwerkzugang haben. Bei einem lokalen Pfad oder einer `file://`-URL wird die Schaltfläche nicht angezeigt. Schlägt ein Test fehl, steht der Git-Fehler im Log des Semaphore-Servers.
+
+Das Feld **Branch** bietet die Branches und Tags des Remotes an. Semaphore liest sie mit der URL und dem Schlüssel aus dem Formular, wenn Sie das Feld öffnen. Sie können den Namen auch eintippen, etwa wenn nur ein Runner das Remote erreicht.
 
 ## Monorepo: ein Checkout für alle Vorlagen {#monorepo}
 

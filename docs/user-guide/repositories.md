@@ -107,9 +107,9 @@ git@bitbucket.org:workspace/repository.git
         * `ssh://` for a remote Git Repository accessed over SSH
         * `file://` for a local Git Repository
         * `git://` for a remote Git Repository accessed over Git protocol
+    * Select the **Access Key** you configured prior to setting up this Repository.
     * Set the branch of the Repository, if you are not sure what it should be, it is probably master or main
     * Tick **Single checkout for all templates** if the Repository is a monorepo that every template should share, see [Monorepo](#monorepo)
-    * Select the **Access Key** you configured prior to setting up this Repository.
 
 4. Optionally, click **Test connection** to check the URL, the branch or tag, and the key before saving. See [Test the connection](#test-connection).
 
@@ -120,6 +120,8 @@ git@bitbucket.org:workspace/repository.git
 **Test connection** in the New and Edit Repository forms connects to the remote with the values typed in the form and looks for the branch or tag. Nothing is saved or cloned, and a failed test does not prevent saving.
 
 The test runs on the Semaphore server and waits up to 15 seconds. A [runner](/admin-guide/runners) on another machine can have different network access. The button is not shown for a local path or a `file://` URL. When a test fails, the Git error is in the log of the Semaphore server.
+
+The **Branch / Tag** field offers the branches and tags of the remote. Semaphore reads them with the URL and key of the form when you open the field. You can also type the name, for example when only a runner can reach the remote.
 
 ## Monorepo: one checkout for all templates {#monorepo}
 
