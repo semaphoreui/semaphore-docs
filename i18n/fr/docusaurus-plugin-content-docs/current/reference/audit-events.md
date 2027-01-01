@@ -85,7 +85,7 @@ Chaque événement est un objet JSON. Les champs qui ne s'appliquent pas à un �
 
 ## Ressources {#resources}
 
-`resource.repository` / `test` est enregistré dès que le serveur a tenté de se connecter ; son résultat est donc toujours `success`. Le résultat de la connexion figure dans `status` : `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test` est enregistré pour chaque vérification terminée d'un dépôt distant : un clic sur **Tester la connexion** ou l'ouverture de la liste **Branche**. Son résultat est toujours `success`. Le résultat de la vérification figure dans `status` ; avec `invalid_key`, le dépôt distant n'a pas été contacté. Les valeurs sont `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
 
 | Code d'événement | Action | Type | Résultats | Raisons | Métadonnées | Édition |
 | --- | --- | --- | --- | --- | --- | --- |

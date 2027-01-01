@@ -85,7 +85,7 @@ Cada evento es un objeto JSON. Los campos que no se aplican a un evento se omite
 
 ## Recursos {#resources}
 
-`resource.repository` / `test` se registra cuando el servidor ha intentado conectarse, por lo que su resultado es siempre `success`. El resultado de la conexión está en `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test` se registra por cada comprobación completada de un remoto: al hacer clic en **Probar la conexión** o al abrir la lista **Rama**. Su resultado es siempre `success`. El resultado de la comprobación está en `status`; con `invalid_key` no se contactó con el remoto. Los valores son `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
 
 | Código de evento | Acción | Tipo | Resultados | Motivos | Metadatos | Edición |
 | --- | --- | --- | --- | --- | --- | --- |

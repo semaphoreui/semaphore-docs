@@ -85,7 +85,7 @@ description: 审计事件的格式以及所有审计事件，包括各事件的�
 
 ## 资源 {#resources}
 
-只要服务器尝试过连接，就会记录 `resource.repository` / `test`，因此其结果始终为 `success`。连接的结果在 `status` 中：`ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`。
+每次完成对远程仓库的检查时，都会记录 `resource.repository` / `test`：点击**测试连接**或打开**分支**列表。事件的结果始终为 `success`。检查的结果在 `status` 中；若为 `invalid_key`，则未连接远程仓库。取值为 `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`。
 
 | 事件代码 | 操作 | 类型 | 结果 | 原因 | 元数据 | 版本 |
 | --- | --- | --- | --- | --- | --- | --- |

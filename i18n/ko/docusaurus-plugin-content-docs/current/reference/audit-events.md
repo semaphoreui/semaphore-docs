@@ -85,7 +85,7 @@ description: 감사 이벤트 형식과 모든 감사 이벤트, 그리고 각 �
 
 ## 리소스 {#resources}
 
-`resource.repository` / `test`는 서버가 연결을 시도하면 기록되므로 결과는 항상 `success`입니다. 연결 결과는 `status`에 있습니다: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test`는 원격에 대한 확인이 완료될 때마다 기록됩니다. **연결 테스트**를 클릭하거나 **브랜치** 목록을 열 때입니다. 이벤트 결과는 항상 `success`입니다. 확인 결과는 `status`에 있으며, `invalid_key`인 경우 원격에 연결하지 않은 것입니다. 값은 다음과 같습니다: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
 
 | 이벤트 코드 | 동작 | 유형 | 결과 | 사유 | 메타데이터 | 에디션 |
 | --- | --- | --- | --- | --- | --- | --- |

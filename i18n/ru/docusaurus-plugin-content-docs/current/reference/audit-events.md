@@ -85,7 +85,7 @@ description: Формат событий аудита и все события �
 
 ## Ресурсы {#resources}
 
-`resource.repository` / `test` записывается, когда сервер попытался подключиться, поэтому его результат всегда `success`. Итог подключения указан в `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test` записывается для каждой завершённой проверки удалённого репозитория: при нажатии **Проверить соединение** или при открытии списка **Ветка**. Результат события всегда `success`. Итог проверки указан в `status`; при `invalid_key` обращения к удалённому репозиторию не было. Возможные значения: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
 
 | Код события | Действие | Тип | Результаты | Причины | Метаданные | Редакция |
 | --- | --- | --- | --- | --- | --- | --- |

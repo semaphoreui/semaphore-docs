@@ -85,7 +85,7 @@ Jedes Ereignis ist ein JSON-Objekt. Felder, die auf ein Ereignis nicht zutreffen
 
 ## Ressourcen {#resources}
 
-`resource.repository` / `test` wird aufgezeichnet, sobald der Server einen Verbindungsversuch unternommen hat, daher ist das Ergebnis immer `success`. Das Resultat der Verbindung steht in `status`: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
+`resource.repository` / `test` wird für jede abgeschlossene Prüfung eines Remotes aufgezeichnet: beim Klick auf **Verbindung testen** oder beim Öffnen der Liste **Branch**. Das Ergebnis des Ereignisses ist immer `success`. Das Resultat der Prüfung steht in `status`; bei `invalid_key` wurde das Remote nicht kontaktiert. Mögliche Werte: `ok`, `branch_not_found`, `invalid_key`, `auth_failed`, `host_key_failed`, `unreachable`, `timeout`, `failed`.
 
 | Ereigniscode | Aktion | Typ | Ergebnisse | Gründe | Metadaten | Edition |
 | --- | --- | --- | --- | --- | --- | --- |
