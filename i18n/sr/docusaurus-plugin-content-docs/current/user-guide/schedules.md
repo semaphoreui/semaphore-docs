@@ -141,6 +141,37 @@ Za razvojna ili testna okruženja. Zakažite kreiranje cloud okruženja ujutru i
 * Uzmite u obzir uticaj dugotrajnih zakazanih zadataka na druge rasporede
 * Testirajte rasporede sa kratkim intervalima pre nego što podesite produkcione rasporede sa dužim intervalima
 * Dokumentujte svrhu i očekivane rezultate zakazanih zadataka
+* Pratite da li se zakazana pokretanja zaista dešavaju (pogledajte ispod)
+
+### Otkrivanje propuštenih pokretanja {#detect-missed-runs}
+
+[Obaveštenja](./alerts#schedule-alerts) izveštavaju o zadacima koji se pokrenu. Ne mogu da prijave pokretanje koje nikada nije počelo, na primer kada Semaphore server ne radi ili je raspored greškom onemogućen. Da biste to uočili, završite playbook pozivom heartbeat monitora (dead man's switch) koji očekuje jedan ping po zakazanom intervalu i obaveštava vas kada ping kasni. Radi svaki servis koji podržava [Healthchecks ping API](https://healthchecks.io/docs/http_api/), na primer Healthchecks.io, sopstvena instanca Healthchecks-a ili [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Sačuvajte `heartbeat_url` (na primer `https://hc-ping.com/<uuid>`) kao tajnu u [grupi promenljivih](./environment) šablona, a ne kao običnu dodatnu promenljivu: svako ko ima URL može da pošalje ping i sakrije propušteno pokretanje. Proverite da grupa inventara nije prazna, inače se prvi play preskače, a ping se ipak šalje. Podesite period monitora prema cron izrazu rasporeda.
 
 ---
 

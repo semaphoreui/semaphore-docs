@@ -139,6 +139,37 @@ Semaphore의 스케줄 기능을 사용하면 템플릿 실행(예: playbook 실
 * 오래 실행되는 예약 작업이 다른 스케줄에 미치는 영향을 고려하십시오
 * 긴 간격의 운영 스케줄을 설정하기 전에 짧은 간격으로 스케줄을 테스트하십시오
 * 예약 작업의 목적과 기대 결과를 문서화하십시오
+* 예약 실행이 실제로 이루어지는지 모니터링하십시오(아래 참조)
+
+### 누락된 실행 감지 {#detect-missed-runs}
+
+[알림](./alerts#schedule-alerts)은 실행된 작업에 대해 보고합니다. Semaphore 서버가 다운되었거나 스케줄이 실수로 비활성화된 경우처럼 시작조차 되지 않은 실행은 보고할 수 없습니다. 이를 감지하려면 예약 간격마다 한 번의 ping을 기대하고 ping이 늦어지면 알려 주는 하트비트(dead man's switch) 모니터를 호출하는 것으로 플레이북을 끝내십시오. [Healthchecks ping API](https://healthchecks.io/docs/http_api/)를 지원하는 서비스라면 Healthchecks.io, 자체 호스팅 Healthchecks 인스턴스, [Heartbell](https://heartbell.dev/) 등 무엇이든 사용할 수 있습니다.
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+`heartbeat_url`(예: `https://hc-ping.com/<uuid>`)은 일반 추가 변수가 아니라 템플릿의 [변수 그룹](./environment)에 시크릿으로 저장하십시오. URL을 아는 사람은 누구나 check에 ping을 보내 누락된 실행을 숨길 수 있습니다. 인벤토리 그룹이 비어 있지 않은지 확인하십시오. 비어 있으면 첫 번째 play는 건너뛰고 ping은 그대로 전송됩니다. 모니터의 주기는 스케줄의 cron 표현식에 맞게 설정하십시오.
 
 ---
 

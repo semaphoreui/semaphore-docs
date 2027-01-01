@@ -141,6 +141,37 @@ Para ambientes de desenvolvimento ou teste. Agende a criação de ambientes em n
 * Considere o efeito de tarefas agendadas de longa duração sobre outros agendamentos
 * Teste os agendamentos com intervalos curtos antes de configurar agendamentos de produção com intervalos mais longos
 * Documente a finalidade e os resultados esperados das tarefas agendadas
+* Monitore se as execuções agendadas realmente acontecem (veja abaixo)
+
+### Detectar execuções perdidas {#detect-missed-runs}
+
+Os [alertas](./alerts#schedule-alerts) informam sobre tarefas que executam. Eles não conseguem informar uma execução que nunca começou, por exemplo quando o servidor do Semaphore está fora do ar ou um agendamento foi desativado por engano. Para detectar isso, termine o playbook com uma chamada a um monitor de heartbeat (dead man's switch) que espera um ping por intervalo agendado e avisa quando um ping atrasa. Qualquer serviço compatível com a [API de ping do Healthchecks](https://healthchecks.io/docs/http_api/) funciona, como o Healthchecks.io, uma instância auto-hospedada do Healthchecks ou o [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Guarde `heartbeat_url` (por exemplo `https://hc-ping.com/<uuid>`) como segredo no [grupo de variáveis](./environment) do template, não como variável extra em texto puro: qualquer pessoa com a URL pode pingar o check e esconder uma execução perdida. Verifique se o grupo do inventário não está vazio; caso contrário, o primeiro play é pulado e o ping é enviado mesmo assim. Ajuste o período do monitor de acordo com a expressão cron do agendamento.
 
 ---
 

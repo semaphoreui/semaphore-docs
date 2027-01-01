@@ -141,6 +141,37 @@
 * Учитывайте влияние длительных запланированных задач на другие расписания
 * Тестируйте расписания с короткими интервалами, прежде чем настраивать production-расписания с более длинными интервалами
 * Документируйте назначение и ожидаемые результаты запланированных задач
+* Следите за тем, чтобы запланированные запуски действительно происходили (см. ниже)
+
+### Обнаружение пропущенных запусков {#detect-missed-runs}
+
+[Оповещения](./alerts#schedule-alerts) сообщают о задачах, которые запустились. Они не могут сообщить о запуске, который так и не начался, например если сервер Semaphore недоступен или расписание было отключено по ошибке. Чтобы это заметить, завершайте playbook вызовом heartbeat-монитора (dead man's switch), который ожидает один ping за каждый интервал расписания и оповещает вас, если ping опаздывает. Подойдёт любой сервис, поддерживающий [ping API Healthchecks](https://healthchecks.io/docs/http_api/), например Healthchecks.io, собственный экземпляр Healthchecks или [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Храните `heartbeat_url` (например, `https://hc-ping.com/<uuid>`) как секрет в [группе переменных](./environment) шаблона, а не в открытых дополнительных переменных: любой, у кого есть URL, может отправить ping и скрыть пропущенный запуск. Убедитесь, что группа инвентаря не пуста, иначе первый play будет пропущен, а ping всё равно отправится. Задайте период монитора в соответствии с cron-выражением расписания.
 
 ---
 

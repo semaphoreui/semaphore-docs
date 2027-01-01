@@ -141,6 +141,37 @@ Für Entwicklungs- oder Testumgebungen. Planen Sie die Erstellung von Cloud-Umge
 * Berücksichtigen Sie die Auswirkungen lang laufender geplanter Aufgaben auf andere Zeitpläne
 * Testen Sie Zeitpläne mit kurzen Intervallen, bevor Sie Produktionszeitpläne mit längeren Intervallen einrichten
 * Dokumentieren Sie Zweck und erwartete Ergebnisse geplanter Aufgaben
+* Überwachen Sie, dass geplante Läufe tatsächlich stattfinden (siehe unten)
+
+### Ausgefallene Läufe erkennen {#detect-missed-runs}
+
+[Benachrichtigungen](./alerts#schedule-alerts) melden Aufgaben, die laufen. Einen Lauf, der nie gestartet ist, können sie nicht melden, zum Beispiel wenn der Semaphore-Server ausgefallen ist oder ein Zeitplan versehentlich deaktiviert wurde. Um das zu erkennen, beenden Sie das Playbook mit einem Aufruf an einen Heartbeat-Monitor (Dead Man's Switch), der pro geplantem Intervall einen Ping erwartet und Sie benachrichtigt, wenn ein Ping ausbleibt. Jeder Dienst, der die [Healthchecks-Ping-API](https://healthchecks.io/docs/http_api/) unterstützt, funktioniert, etwa Healthchecks.io, eine selbst gehostete Healthchecks-Instanz oder [Heartbell](https://heartbell.dev/).
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+Speichern Sie `heartbeat_url` (zum Beispiel `https://hc-ping.com/<uuid>`) als Secret in der [Variablengruppe](./environment) der Vorlage, nicht als einfache Extra-Variable: Wer die URL kennt, kann den Check pingen und einen ausgefallenen Lauf verbergen. Achten Sie darauf, dass die Inventargruppe nicht leer ist, sonst wird das erste Play übersprungen und der Ping trotzdem gesendet. Stellen Sie die Periode des Monitors passend zum Cron-Ausdruck des Zeitplans ein.
 
 ---
 

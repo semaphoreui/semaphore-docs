@@ -139,6 +139,37 @@ Semaphore 的计划任务（Schedule）功能允许按预定义的时间间隔�
 * 考虑长时间运行的计划任务对其他计划任务的影响
 * 在设置时间间隔较长的生产计划任务之前，先用较短的时间间隔进行测试
 * 记录计划任务的目的和预期结果
+* 监控计划运行是否真的发生（见下文）
+
+### 检测错过的运行 {#detect-missed-runs}
+
+[告警](./alerts#schedule-alerts)只报告已运行的任务。它们无法报告从未启动的运行，例如 Semaphore 服务器宕机或计划被误禁用时。要发现这种情况，请在 playbook 末尾调用一个心跳（dead man's switch）监控：它在每个计划间隔期待一次 ping，并在 ping 迟到时提醒你。任何支持 [Healthchecks ping API](https://healthchecks.io/docs/http_api/) 的服务都可以，例如 Healthchecks.io、自托管的 Healthchecks 实例或 [Heartbell](https://heartbell.dev/)。
+
+```yaml
+- name: Nightly backup
+  hosts: db_servers
+  any_errors_fatal: true   # stop before the ping if any host fails
+  tasks:
+    - name: Run the backup
+      ansible.builtin.command: /usr/local/bin/backup.sh
+
+- name: Report the run to the heartbeat monitor
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Ping the check
+      ansible.builtin.uri:
+        url: "{{ heartbeat_url }}"
+        method: POST
+        timeout: 10
+      register: ping
+      retries: 3
+      delay: 5
+      until: ping is succeeded
+      no_log: true   # keep the ping URL out of the task log
+```
+
+请将 `heartbeat_url`（例如 `https://hc-ping.com/<uuid>`）作为密钥保存在模板的[变量组](./environment)中，而不是明文的额外变量：任何拿到该 URL 的人都可以 ping 该 check 并掩盖错过的运行。请确保清单组不为空，否则第一个 play 会被跳过，而 ping 仍会发送。将监控的周期设置为与计划的 cron 表达式一致。
 
 ---
 
