@@ -35,7 +35,7 @@ Ein Task speichert Name, Image und Pull-Policy beim Anlegen, daher ändert das B
 Die Zugangsdaten werden auf dem Server entschlüsselt und nur mit den Tasks dieser Umgebung an den Runner gesendet. Bei Docker werden sie für den Pull selbst verwendet. Bei Kubernetes legt der Runner ein temporäres Pull-Secret an und löscht es nach dem Task. Das Passwort erscheint nicht im Task-Log.
 
 :::warning
-Mit **If not present** wird ein Image, das bereits auf dem Docker-Host liegt, ohne Prüfung der Zugangsdaten verwendet. Setzen Sie auf einem Runner, den sich mehrere Projekte teilen, für private Images **Always**.
+Ein Image, das bereits auf dem Docker-Host liegt, verwendet jede Umgebung mit **If not present** ohne Prüfung der Zugangsdaten, auch in anderen Projekten. Setzen Sie auf einem Runner, den sich mehrere Projekte teilen, in der Konfiguration des Runners die Pull Policy `always`.
 :::
 
 ## Umstieg vom Feld Executor image {#upgrade-from-the-executor-image-field}

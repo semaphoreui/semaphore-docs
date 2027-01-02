@@ -35,7 +35,7 @@ A task records the name, the image and the pull policy when it is created, so ed
 The credential is decrypted on the server and sent to the runner only with the tasks of this environment. On Docker it is used for the pull itself. On Kubernetes the runner creates a temporary pull Secret and deletes it after the task. The password is not written to the task log.
 
 :::warning
-With **If not present**, an image that is already on the Docker host is used without checking the credential. On a runner shared between projects, set **Always** for private images.
+An image that is already on the Docker host is used without checking the credential by every environment with **If not present**, in other projects too. On a runner shared between projects, set the pull policy `always` in the configuration of the runner.
 :::
 
 ## Upgrade from the Executor image field {#upgrade-from-the-executor-image-field}

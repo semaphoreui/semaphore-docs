@@ -35,7 +35,7 @@ Une tâche enregistre le nom, l'image et la politique de pull à sa création : 
 L'identifiant est déchiffré sur le serveur et envoyé au runner uniquement avec les tâches de cet environnement. Sous Docker, il sert au pull lui-même. Sous Kubernetes, le runner crée un Secret de pull temporaire et le supprime après la tâche. Le mot de passe n'est pas écrit dans le journal de la tâche.
 
 :::warning
-Avec **If not present**, une image déjà présente sur l'hôte Docker est utilisée sans vérifier l'identifiant. Sur un runner partagé entre projets, choisissez **Always** pour les images privées.
+Tout environnement avec **If not present**, y compris dans d'autres projets, utilise une image déjà présente sur l'hôte Docker sans vérifier l'identifiant. Sur un runner partagé entre projets, définissez la politique de téléchargement `always` dans la configuration du runner.
 :::
 
 ## Migrer depuis le champ Executor image {#upgrade-from-the-executor-image-field}

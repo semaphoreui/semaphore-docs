@@ -35,7 +35,7 @@ Uma tarefa registra o nome, a imagem e a política de pull ao ser criada, portan
 A credencial é descriptografada no servidor e enviada ao runner somente com as tarefas deste ambiente. No Docker, ela é usada no próprio pull. No Kubernetes, o runner cria um Secret de pull temporário e o exclui depois da tarefa. A senha não é gravada no log da tarefa.
 
 :::warning
-Com **If not present**, uma imagem que já está no host Docker é usada sem verificar a credencial. Em um runner compartilhado entre projetos, use **Always** para imagens privadas.
+Qualquer ambiente com **If not present**, inclusive em outros projetos, usa uma imagem que já está no host Docker sem verificar a credencial. Em um runner compartilhado entre projetos, defina a política de pull `always` na configuração do runner.
 :::
 
 ## Atualizar a partir do campo Executor image {#upgrade-from-the-executor-image-field}

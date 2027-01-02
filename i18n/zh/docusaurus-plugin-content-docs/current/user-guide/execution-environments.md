@@ -35,7 +35,7 @@ description: 只需定义一次容器镜像及其拉取策略和镜像仓库凭�
 凭据在服务器上解密，并且只随该环境的任务发送给运行器。在 Docker 上，它用于拉取本身。在 Kubernetes 上，运行器会创建一个临时的拉取 Secret，并在任务结束后删除。密码不会写入任务日志。
 
 :::warning
-使用 **If not present** 时，Docker 主机上已有的镜像会直接使用，不检查凭据。在多个项目共享的运行器上，请为私有镜像设置 **Always**。
+Docker 主机上已有的镜像会被所有使用 **If not present** 的执行环境直接使用，不检查凭据，其他项目中的执行环境也是如此。在多个项目共享的运行器上，请在运行器的配置中将拉取策略设为 `always`。
 :::
 
 ## 从 Executor image 字段升级 {#upgrade-from-the-executor-image-field}

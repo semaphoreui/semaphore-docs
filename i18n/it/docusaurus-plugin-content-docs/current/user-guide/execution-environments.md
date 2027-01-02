@@ -35,7 +35,7 @@ Un Task registra nome, immagine e pull policy al momento della creazione, quindi
 La credenziale viene decifrata sul server e inviata al Runner solo con i Task di questo ambiente. Con Docker viene usata per il pull stesso. Con Kubernetes il Runner crea un Secret di pull temporaneo e lo elimina dopo il Task. La password non viene scritta nel log del Task.
 
 :::warning
-Con **If not present**, un'immagine già presente sull'host Docker viene usata senza verificare la credenziale. Su un Runner condiviso tra più Project, impostare **Always** per le immagini private.
+Ogni ambiente con **If not present**, anche in altri Project, usa un'immagine già presente sull'host Docker senza verificare la credenziale. Su un Runner condiviso tra più Project, impostare la pull policy `always` nella configurazione del Runner.
 :::
 
 ## Aggiornare dal campo Executor image {#upgrade-from-the-executor-image-field}

@@ -35,7 +35,7 @@ Una tarea guarda el nombre, la imagen y la política de descarga al crearse, as�
 La credencial se descifra en el servidor y se envía al runner solo con las tareas de este entorno. En Docker se usa en la propia descarga. En Kubernetes el runner crea un Secret temporal de descarga y lo elimina después de la tarea. La contraseña no se escribe en el registro de la tarea.
 
 :::warning
-Con **If not present**, una imagen que ya está en el host de Docker se usa sin comprobar la credencial. En un runner compartido entre proyectos, elija **Always** para las imágenes privadas.
+Cualquier entorno con **If not present**, también en otros proyectos, usa una imagen que ya está en el host de Docker sin comprobar la credencial. En un runner compartido entre proyectos, establezca la política de descarga `always` en la configuración del runner.
 :::
 
 ## Actualizar desde el campo Executor image {#upgrade-from-the-executor-image-field}

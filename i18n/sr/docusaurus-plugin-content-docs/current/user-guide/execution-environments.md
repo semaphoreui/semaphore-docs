@@ -35,7 +35,7 @@ Zadatak pamti naziv, image i pull politiku kada se kreira, pa izmena okruženja 
 Kredencijal se dešifruje na serveru i šalje runner-u samo sa zadacima ovog okruženja. Na Docker-u se koristi za samo preuzimanje. Na Kubernetes-u runner pravi privremeni Secret za preuzimanje i briše ga posle zadatka. Lozinka se ne upisuje u log zadatka.
 
 :::warning
-Uz **If not present**, image koji je već na Docker hostu koristi se bez provere kredencijala. Na runner-u koji deli više projekata izaberite **Always** za privatne image-e.
+Svako okruženje sa opcijom **If not present**, i u drugim projektima, koristi image koji je već na Docker hostu bez provere kredencijala. Na runner-u koji deli više projekata postavite pull politiku `always` u konfiguraciji runner-a.
 :::
 
 ## Prelazak sa polja Executor image {#upgrade-from-the-executor-image-field}

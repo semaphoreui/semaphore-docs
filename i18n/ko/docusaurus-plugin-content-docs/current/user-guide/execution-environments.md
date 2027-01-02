@@ -35,7 +35,7 @@ description: 컨테이너 이미지를 pull 정책 및 레지스트리 자격 �
 자격 증명은 서버에서 복호화되어 이 환경의 작업과 함께만 러너로 전송됩니다. Docker에서는 pull 자체에 사용됩니다. Kubernetes에서는 러너가 임시 pull Secret을 만들고 작업이 끝나면 삭제합니다. 비밀번호는 작업 로그에 기록되지 않습니다.
 
 :::warning
-**If not present**를 사용하면 Docker 호스트에 이미 있는 이미지는 자격 증명 확인 없이 사용됩니다. 여러 프로젝트가 공유하는 러너에서는 비공개 이미지에 **Always**를 설정하십시오.
+Docker 호스트에 이미 있는 이미지는 다른 프로젝트를 포함해 **If not present**를 사용하는 모든 환경에서 자격 증명 확인 없이 사용됩니다. 여러 프로젝트가 공유하는 러너에서는 러너 구성에서 풀 정책을 `always`로 설정하십시오.
 :::
 
 ## Executor image 필드에서 업그레이드 {#upgrade-from-the-executor-image-field}
