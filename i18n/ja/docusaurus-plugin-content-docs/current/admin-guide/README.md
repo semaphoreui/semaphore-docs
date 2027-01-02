@@ -44,6 +44,7 @@ SQLite、MySQL、または PostgreSQL に保存し、認証情報は暗号化し
 | [監査ログ](/admin-guide/audit-log) | セキュリティイベント、ローカルでの監査イベントの取得、Pro での SIEM へのエクスポートです。 |
 | [メトリクス](/admin-guide/metrics) | Prometheus のエンドポイントと、そこで公開されるメトリクスです。 |
 | [通知](/admin-guide/notifications) | アラートの配信チャンネルです。メール、Telegram、Slack などがあります。 |
+| [Galaxy サーバー](/admin-guide/galaxy-server) | Semaphore に保管する Ansible コレクション。公開コレクションのコピーと独自のコレクションです。 |
 | [ライセンス](/admin-guide/license) | Pro または Enterprise のサブスクリプションを有効化します。 |
 
 ## ここから始める {#where-to-start}

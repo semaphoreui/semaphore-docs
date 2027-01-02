@@ -698,5 +698,8 @@
   "Write a backup of current access key ciphertexts to this file before re-encrypting": "Vor dem Neuverschlüsseln ein Backup der aktuellen Chiffretexte der Zugangsschlüssel in diese Datei schreiben",
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "Ausdrücklich angegebener alter Verschlüsselungsschlüssel (frühere Ein-Schlüssel-Migration; nicht nötig, wenn der alte Schlüssel als sekundärer Schlüssel konfiguriert ist)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "Chiffretexte der Zugangsschlüssel aus einer Backup-Datei wiederherstellen, statt neu zu verschlüsseln",
-  "Print the version of Semaphore": "Die Version von Semaphore ausgeben"
+  "Print the version of Semaphore": "Die Version von Semaphore ausgeben",
+  "Limits the total size of the cached collections in the database. The least recently used versions are removed first. Uploaded collections do not count and are never removed.": "Begrenzt die Gesamtgröße der zwischengespeicherten Collections in der Datenbank. Die am längsten nicht verwendeten Versionen werden zuerst entfernt. Hochgeladene Collections zählen nicht mit und werden nie entfernt.",
+  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "Galaxy-Server, von dem Collections heruntergeladen werden, wenn sie weder hochgeladen noch zwischengespeichert sind.",
+  "Turns the built-in Galaxy server on. It is off by default.": "Schaltet den eingebauten Galaxy-Server ein. Standardmäßig ist er ausgeschaltet."
 }

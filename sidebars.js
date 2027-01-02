@@ -162,6 +162,7 @@ const sidebars = {
         },
         'admin-guide/license',
         'admin-guide/hosts',
+        'admin-guide/galaxy-server',
         {
           type: 'category',
           label: 'Notifications',

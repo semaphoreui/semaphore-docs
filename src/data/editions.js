@@ -64,6 +64,12 @@ const features = [
     edition: 'pro',
     doc: '/user-guide/hosts',
   },
+  {
+    key: 'galaxy-server',
+    name: 'Galaxy server',
+    edition: 'pro',
+    doc: '/admin-guide/galaxy-server',
+  },
 
   // Secrets
   {

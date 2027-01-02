@@ -698,5 +698,8 @@
   "Write a backup of current access key ciphertexts to this file before re-encrypting": "重新加密之前，将当前访问密钥密文的备份写入此文件",
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "显式指定的旧加密密钥（旧版单密钥迁移；旧密钥已配置为辅助密钥时无需指定）",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "从备份文件恢复访问密钥密文，而不是重新加密",
-  "Print the version of Semaphore": "打印 Semaphore 的版本"
+  "Print the version of Semaphore": "打印 Semaphore 的版本",
+  "Limits the total size of the cached collections in the database. The least recently used versions are removed first. Uploaded collections do not count and are never removed.": "限制数据库中已缓存集合的总大小。最久未使用的版本会最先被删除。上传的集合不计入，也永远不会被删除。",
+  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "当集合既未上传也未缓存时，从中下载集合的 Galaxy 服务器。",
+  "Turns the built-in Galaxy server on. It is off by default.": "启用内置的 Galaxy 服务器。默认关闭。"
 }

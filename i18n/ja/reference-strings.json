@@ -698,5 +698,8 @@
   "Write a backup of current access key ciphertexts to this file before re-encrypting": "再暗号化の前に、現在のアクセスキーの暗号文のバックアップをこのファイルに書き込みます",
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "明示的に指定する古い暗号化キー (従来の単一キーからの移行用。古いキーがセカンダリとして設定されている場合は不要)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "再暗号化を行わず、バックアップファイルからアクセスキーの暗号文を復元します",
-  "Print the version of Semaphore": "Semaphore のバージョンを表示します"
+  "Print the version of Semaphore": "Semaphore のバージョンを表示します",
+  "Limits the total size of the cached collections in the database. The least recently used versions are removed first. Uploaded collections do not count and are never removed.": "データベース内のキャッシュされたコレクションの合計サイズを制限します。最も長く使われていないバージョンから削除されます。アップロードされたコレクションは含まれず、削除されることもありません。",
+  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "アップロードもキャッシュもされていないコレクションのダウンロード元となる Galaxy サーバー。",
+  "Turns the built-in Galaxy server on. It is off by default.": "組み込みの Galaxy サーバーを有効にします。既定では無効です。"
 }

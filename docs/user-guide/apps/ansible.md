@@ -104,6 +104,8 @@ To avoid reinstalling on every run, Semaphore stores a checksum of each requirem
 
 **Skip Galaxy install** can be exposed in the task run form by enabling the checkbox of the same name under **Prompts** at the bottom of the section. When a prompt is enabled, the value chosen at run time overrides the template default.
 
+To install collections from the Galaxy server built into Semaphore, select **Use the Semaphore Galaxy server** <FeatureState feature="galaxy-server" />. For more information, see [Galaxy server](/admin-guide/galaxy-server).
+
 #### Extra Galaxy arguments {#galaxy-extra-args}
 
 **Role install args** and **Collection install args** (in the collapsible **Galaxy install options** section below **Ansible prompts**; collapsed by default; the counter next to it shows how many Galaxy settings are customized) append flags to `ansible-galaxy role install` and `ansible-galaxy collection install` respectively. They are configured separately because the two subcommands accept different flags: `--pre`, for example, is valid only for collections.

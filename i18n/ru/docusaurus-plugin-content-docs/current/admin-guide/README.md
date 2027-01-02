@@ -46,6 +46,7 @@ runner'ах. Поэтому рабочая установка сводится �
 | [Журнал аудита](/admin-guide/audit-log) | События безопасности, локальный сбор данных аудита и экспорт в SIEM в версии Pro. |
 | [Метрики](/admin-guide/metrics) | Эндпоинт Prometheus и метрики, которые он предоставляет. |
 | [Уведомления](/admin-guide/notifications) | Каналы доставки оповещений: электронная почта, Telegram, Slack и другие. |
+| [Сервер Galaxy](/admin-guide/galaxy-server) | Коллекции Ansible в Semaphore: копии публичных и ваши собственные. |
 | [Лицензия](/admin-guide/license) | Активация подписки Pro или Enterprise. |
 
 ## С чего начать {#where-to-start}

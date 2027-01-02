@@ -100,6 +100,8 @@ playbook を実行する前に、Semaphore は playbook のディレクトリ、
 
 **Galaxy のインストールをスキップ** は、セクション下部の **プロンプト** にある同名のチェックボックスを有効にすると、タスクの実行フォームに表示できます。プロンプトが有効な場合、実行時に選択した値がテンプレートの既定値を上書きします。
 
+Semaphore に組み込まれた Galaxy サーバーからコレクションをインストールするには、**Use the Semaphore Galaxy server** を選択します <FeatureState feature="galaxy-server" />。詳しくは [Galaxy サーバー](/admin-guide/galaxy-server) を参照してください。
+
 #### Galaxy の追加引数 {#galaxy-extra-args}
 
 **ロールのインストール引数** と **コレクションのインストール引数**（**Ansible プロンプト** の下にある折りたたみ可能な **Galaxy インストールオプション** セクション内。既定では折りたたまれており、横のカウンターにはカスタマイズされている Galaxy 設定の数が表示されます）は、それぞれ `ansible-galaxy role install` と `ansible-galaxy collection install` にフラグを追加します。この 2 つのサブコマンドは受け付けるフラグが異なるため、別々に設定します。たとえば `--pre` はコレクションに対してのみ有効です。

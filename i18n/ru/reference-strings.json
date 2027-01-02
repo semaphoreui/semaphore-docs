@@ -698,5 +698,8 @@
   "Write a backup of current access key ciphertexts to this file before re-encrypting": "Перед перешифрованием записать в этот файл резервную копию текущих шифротекстов ключей доступа",
   "Explicit old encryption key (legacy single-key migration; not needed when the old key is configured as a secondary)": "Явно указанный старый ключ шифрования (миграция с устаревшей схемы с одним ключом; не нужен, если старый ключ настроен как дополнительный)",
   "Restore access key ciphertexts from a backup file instead of re-encrypting": "Восстановить шифротексты ключей доступа из файла резервной копии вместо перешифрования",
-  "Print the version of Semaphore": "Вывести версию Semaphore"
+  "Print the version of Semaphore": "Вывести версию Semaphore",
+  "Limits the total size of the cached collections in the database. The least recently used versions are removed first. Uploaded collections do not count and are never removed.": "Ограничивает общий размер коллекций из кеша в базе данных. Первыми удаляются версии, которыми дольше всего не пользовались. Загруженные коллекции не учитываются и никогда не удаляются.",
+  "Galaxy server collections are downloaded from when they are neither uploaded nor cached.": "Сервер Galaxy, с которого скачиваются коллекции, если их не загрузили в Semaphore и нет в кеше.",
+  "Turns the built-in Galaxy server on. It is off by default.": "Включает встроенный сервер Galaxy. По умолчанию он отключён."
 }

@@ -100,6 +100,8 @@ Para evitar reinstalarlos en cada ejecución, Semaphore guarda una suma de compr
 
 **Skip Galaxy install** puede mostrarse en el formulario de ejecución de la tarea activando la casilla del mismo nombre bajo **Prompts**, al final de la sección. Cuando una solicitud está habilitada, el valor elegido en el momento de la ejecución prevalece sobre el valor predeterminado de la plantilla.
 
+Para instalar colecciones desde el servidor Galaxy integrado en Semaphore, marque **Use the Semaphore Galaxy server** <FeatureState feature="galaxy-server" />. Para obtener más información, consulte [Servidor Galaxy](/admin-guide/galaxy-server).
+
 #### Argumentos adicionales de Galaxy {#galaxy-extra-args}
 
 **Role install args** y **Collection install args** (en la sección desplegable **Galaxy install options**, debajo de **Ansible prompts**; contraída de forma predeterminada; el contador junto a ella indica cuántos ajustes de Galaxy están personalizados) añaden opciones a `ansible-galaxy role install` y `ansible-galaxy collection install`, respectivamente. Se configuran por separado porque ambos subcomandos aceptan opciones distintas: `--pre`, por ejemplo, solo es válido para colecciones.
