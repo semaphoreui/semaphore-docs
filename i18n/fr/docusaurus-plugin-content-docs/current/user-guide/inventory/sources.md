@@ -7,6 +7,8 @@ description: Remplissez un inventaire géré avec les hôtes, groupes et variabl
 
 Si vos hôtes sont déjà décrits dans un fichier d’inventaire Ansible, ajoutez ce fichier comme source d’un [inventaire géré](/user-guide/inventory#managed-inventory). Semaphore lit le fichier et maintient les hôtes, groupes et variables de l’inventaire synchronisés avec lui, sans copie manuelle.
 
+Pour lire les hôtes depuis Active Directory, voir [Importer des hôtes depuis Active Directory](/user-guide/inventory/active-directory-source).
+
 ## Avant de commencer {#before-you-begin}
 
 - Un inventaire géré et un dépôt du projet qui contient le fichier d’inventaire. La branche et la clé d’accès du dépôt sont utilisées.

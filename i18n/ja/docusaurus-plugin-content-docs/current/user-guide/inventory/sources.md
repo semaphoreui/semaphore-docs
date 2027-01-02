@@ -7,6 +7,8 @@ description: Git リポジトリ内の Ansible インベントリファイルか
 
 ホストがすでに Ansible インベントリファイルに記述されている場合は、そのファイルを[管理対象インベントリ](/user-guide/inventory#managed-inventory)のソースとして追加します。Semaphore はファイルを読み取り、インベントリのホスト、グループ、変数をファイルと同じ状態に保つため、手作業でコピーする必要はありません。
 
+Active Directory からホストを読み取るには、[Active Directory からホストをインポートする](/user-guide/inventory/active-directory-source)を参照してください。
+
 ## 始める前に {#before-you-begin}
 
 - 管理対象インベントリと、インベントリファイルを含むプロジェクトのリポジトリ。リポジトリのブランチとアクセスキーが使用されます。
