@@ -114,9 +114,8 @@ UI から停止したタスクは、ローカルエグゼキューターと同�
 `semaphoreui/job` は Debian ベースで、Ansible 9（ansible-core 2.16–2.17）、Python 3、
 OpenSSH、Git、Terraform、OpenTofu、Terragrunt を含みます。ユーザー `nobody`、グループ `0` で実行されます。
 
-ビルドイメージはランナーごとに設定し（`image`）、テンプレートごとに
-**エグゼキューターのイメージ** フィールドで上書きできます。
-[エグゼキューターのイメージ](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)を参照してください。
+ビルドイメージはランナーごとに設定します（`image`）。プロジェクトでは独自のイメージを定義し、テンプレートごとに選択できます。
+[実行環境](/user-guide/execution-environments)を参照してください。
 ヘルパーイメージはランナーごとにのみ設定できます。
 
 ### カスタムイメージのビルド {#build-a-custom-image}

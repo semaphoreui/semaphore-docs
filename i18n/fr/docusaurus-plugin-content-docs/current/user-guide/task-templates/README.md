@@ -89,7 +89,7 @@ Les utilisateurs ayant le rôle **Manager** ou supérieur peuvent créer et modi
 | **Autoriser les tâches parallèles** | Permettre à plusieurs tâches de ce modèle de s'exécuter simultanément, voir [Tâches parallèles](#parallel-tasks). |
 | **Alertes**, **Envoyer en cas de succès**, **Envoyer en cas d'erreur** | Indique si des notifications sont envoyées pour les tâches de ce modèle et pour quels résultats. Les notifications nécessitent également l'option **Autoriser les alertes pour ce projet** dans les [paramètres du projet](../projects/settings). |
 | **Étiquette de runner** (Pro) | N'exécuter les tâches que sur les runners portant cette étiquette, voir [Runners de projet](../projects/runners). |
-| **Image de l'exécuteur** | Image de conteneur pour les runners Docker et Kubernetes, voir [Image de l'exécuteur](#executor-image-docker-and-kubernetes-runners). |
+| **Execution environment** | Image de conteneur pour les tâches du modèle sur les runners Docker et Kubernetes, voir [Environnements d'exécution](/user-guide/execution-environments). |
 | **Émettre un JWT pour l'exécuteur de tâche**, **Audience du JWT**, **TTL du JWT** | Fournir à la tâche un jeton signé, voir [JWT de tâche](./jwt). |
 | **Exécuter automatiquement la tâche si un nouveau commit git est détecté** | Interroger le dépôt à l'intervalle indiqué et démarrer une tâche lorsque la branche avance. |
 | **Variables de questionnaire** | Saisies que l'utilisateur renseigne au démarrage d'une tâche, voir [Variables de questionnaire](./survey-vars). |
@@ -113,21 +113,7 @@ Pour un dépôt [monorepo](../repositories#monorepo), l'invite **Branche** est d
 
 Par défaut, les tâches issues d'un même modèle s'exécutent séquentiellement. Pour autoriser des exécutions concurrentes du même modèle, activez l'option « Autoriser les tâches parallèles » dans les paramètres du modèle.
 
-## Image de l'exécuteur (runners Docker et Kubernetes) {#executor-image-docker-and-kubernetes-runners}
+## Environnement d'exécution {#execution-environment}
 
-Lorsqu'un runner de projet utilise l'exécuteur **Docker** (Pro) ou **Kubernetes** (Enterprise), chaque tâche s'exécute normalement dans l'image de job par défaut configurée sur le runner (par exemple `semaphoreui/job:latest`). Vous pouvez remplacer cette image modèle par modèle.
+Une tâche sur un runner **Docker** ou **Kubernetes** s'exécute normalement dans l'image configurée sur le runner. Pour en utiliser une autre, choisissez un environnement d'exécution dans le modèle ou définissez une valeur par défaut dans les paramètres du projet. Voir [Environnements d'exécution](/user-guide/execution-environments).
 
-1. Ouvrez les paramètres du modèle
-2. Définissez **Image de l'exécuteur** sur la référence de l'image de conteneur (par exemple `my-registry/ansible:2.16` ou `semaphoreui/job:latest`)
-3. Enregistrez le modèle
-
-**Comportement** :
-- Seuls les exécuteurs de runner **Docker** et **Kubernetes** prennent en compte ce champ ; l'exécuteur local l'ignore
-- Laissez le champ vide pour utiliser l'image par défaut du runner issue de `runner.executor.docker.image` ou `runner.executor.k8s.image`
-- Effacer le champ dans l'interface supprime le remplacement
-
-**Cas d'usage** :
-- Modèles nécessitant une chaîne d'outils différente (une version plus ancienne d'Ansible, une version précise de Terraform, des paquets système supplémentaires intégrés dans une image personnalisée)
-- Images isolées pour les modèles sensibles du point de vue de la sécurité, sans modifier la valeur par défaut appliquée à l'ensemble du runner
-
-Consultez [Configuration du runner](/admin-guide/executors) pour les paramètres d'image par défaut et [Runners de projet](/user-guide/projects/runners) pour la configuration des exécuteurs.

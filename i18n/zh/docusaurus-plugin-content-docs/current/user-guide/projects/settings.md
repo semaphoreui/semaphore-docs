@@ -10,6 +10,7 @@
 |---|---|
 | **Project Name** | 在项目切换器和告警中显示的名称。 |
 | **Max number of parallel tasks** | 可选。此项目同时可运行的最大任务数。留空表示不限制。超出限制的任务会以 `waiting` 状态留在队列中，直到有空闲名额。 |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | 可选。未选择执行环境的模板所使用的[执行环境](../execution-environments)。当项目有可用的 Docker 或 Kubernetes 运行器时才能设置。 |
 | **Telegram Chat ID** | 可选。把此项目的告警发送到与全局配置不同的 Telegram 聊天。请参阅 [Telegram 通知](/admin-guide/notifications/telegram#per-project-chat-ids)。 |
 | **Allow alerts for this project** | 通知总开关。关闭后，即使服务器上配置了通知渠道，也不会有任何渠道发送关于此项目任务的告警。 |
 

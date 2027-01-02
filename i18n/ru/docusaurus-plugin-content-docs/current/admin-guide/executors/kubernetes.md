@@ -207,8 +207,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-Секреты подключаются к каждому Pod'у задачи — одинаково для образа build,
-вспомогательного образа и **Executor image** шаблона.
+Секреты подключаются к каждому Pod'у задачи, одинаково для образа build и вспомогательного образа. Доступ к реестру из [среды выполнения](/user-guide/execution-environments) добавляется к ним для её задач.
 
 ### CPU и память Pod'ов задач {#cpu-and-memory-of-task-pods}
 
@@ -271,7 +270,7 @@ spec:
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | in-cluster | Путь к файлу kubeconfig. Пусто: сервисный аккаунт Pod'а раннера. |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | Пространство имён Pod'ов, Secrets и ConfigMaps задач. Должно существовать. |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Образ контейнера `build`. Поле **Executor image** шаблона переопределяет его. |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Образ контейнера `build`. Используется, когда у задачи нет среды выполнения. |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | Образ init-контейнера `git-clone`. |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | Сервисный аккаунт Pod'ов задач. Используйте аккаунт без прав, см. [шаг 1](#step-1-create-the-service-accounts). |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | `imagePullSecrets` для Pod'ов задач через запятую. |
@@ -322,9 +321,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | Задача: `create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | RBAC отсутствует или привязан в другом пространстве имён. Проверьте `kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner`. |
 | Задача: `create pod ...: namespaces "semaphore" not found` | Создайте пространство имён; раннер этого не делает. |
 | Задача: `create pod ...: violates PodSecurity "restricted"` | Пометьте пространство имён `pod-security.kubernetes.io/enforce: baseline`. |
-| Задача остаётся в статусе **Running** без вывода | Pod застрял в `Pending`: нет подходящего узла, образ не загружается (`ImagePullBackOff`) или его блокирует квота. Раннер ждёт завершения Pod'а. Проверьте `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` и остановите задачу. |
+| Задача остаётся в статусе **Running** без вывода | Pod застрял в `Pending`: нет подходящего узла или его блокирует квота. Раннер ждёт завершения Pod'а. Проверьте `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` и остановите задачу. |
+| `k8s: could not pull the image ...` | Кластер не может загрузить образ; дальше указана причина от Kubernetes. Проверьте образ и доступ к реестру в [среде выполнения](/user-guide/execution-environments). На временный сбой отводится одна минута, затем задача завершается ошибкой. |
 | Задача: `pod ... finished with status Failed` | Ошибка клонирования или приложения. В журнале выше — вывод `git-clone` и `build`. |
-| `interpreter python3 not found in image` | В образе build нет бинарного файла приложения; укажите другой образ или **Executor image** шаблона. |
+| `interpreter python3 not found in image` | В образе build нет бинарного файла приложения. Укажите образ, в котором он есть, на раннере или в [среде выполнения](/user-guide/execution-environments). |
 | `No user exists for uid ...` (OpenShift) | `/etc/passwd` образа недоступен для записи группе. См. [Сборка собственного образа](./#build-a-custom-image). |
 
 ## Связанные страницы {#related-pages}
@@ -332,4 +332,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [Исполнители](/admin-guide/executors): как выполняются задачи в контейнерах, образы, ограничения.
 - [Исполнитель Docker](./docker): та же модель на хосте Docker.
 - [Установка в Kubernetes](/admin-guide/installation/k8s): сервер и Deployment раннера.
-- [Образ исполнителя](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): другой образ для одного шаблона.
+- [Среды выполнения](/user-guide/execution-environments): образы, которые выбирают в проекте.

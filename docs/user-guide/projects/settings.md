@@ -15,6 +15,7 @@ The **Settings** tab of the project dashboard is available to project **Owners**
 |---|---|
 | **Project Name** | Display name shown in the project switcher and in alerts. |
 | **Max number of parallel tasks** | Optional. Maximum number of tasks of this project that may run at the same time. Leave it empty for no limit. Tasks above the limit stay in the queue with the status `waiting` until a slot is free. |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | Optional. The [execution environment](../execution-environments) of templates that do not choose one. It can be set when the project has a Docker or Kubernetes runner available. |
 
 **Save** applies the changes. Notification settings (server channels, the per-project Telegram chat, named alerts and the test button) live in the [Alerts](../alerts) tab.
 

@@ -10,6 +10,7 @@ A aba **Configurações** do dashboard do projeto está disponível para os **Ow
 |---|---|
 | **Nome do Projeto** | Nome de exibição mostrado no seletor de projetos e nos alertas. |
 | **Número máximo de tarefas paralelas** | Opcional. Número máximo de tarefas deste projeto que podem ser executadas ao mesmo tempo. Deixe vazio para não haver limite. As tarefas acima do limite permanecem na fila com o status `waiting` até que uma vaga seja liberada. |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | Opcional. O [ambiente de execução](../execution-environments) dos modelos que não escolhem um. Pode ser definido quando o projeto tem um runner Docker ou Kubernetes disponível. |
 | **Telegram Chat ID** | Opcional. Envia os alertas deste projeto para um chat do Telegram diferente do configurado globalmente. Consulte [Notificações do Telegram](/admin-guide/notifications/telegram#per-project-chat-ids). |
 | **Permitir alertas para este projeto** | Interruptor geral das notificações. Quando está desligado, nenhum canal envia alertas sobre as tarefas deste projeto, mesmo que o canal esteja configurado no servidor. |
 

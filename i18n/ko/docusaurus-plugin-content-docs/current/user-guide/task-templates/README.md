@@ -89,7 +89,7 @@
 | **병렬 작업 허용** | 이 템플릿의 여러 작업이 동시에 실행되도록 합니다. [병렬 작업](#parallel-tasks)을 참조하십시오. |
 | **알림**, **성공 시 전송**, **오류 시 전송** | 이 템플릿의 작업에 대해 알림을 보낼지, 그리고 어떤 결과에서 보낼지를 지정합니다. 알림에는 [프로젝트 설정](../projects/settings)의 **이 프로젝트의 알림 허용**도 필요합니다. |
 | **러너 태그**(Pro) | 이 태그를 가진 러너에서만 작업을 실행합니다. [프로젝트 러너](../projects/runners)를 참조하십시오. |
-| **익스큐터 이미지** | Docker 및 Kubernetes 러너용 컨테이너 이미지입니다. [익스큐터 이미지](#executor-image-docker-and-kubernetes-runners)를 참조하십시오. |
+| **Execution environment** | Docker 및 Kubernetes 러너에서 이 템플릿의 작업에 사용할 컨테이너 이미지입니다. [실행 환경](/user-guide/execution-environments)을 참조하십시오. |
 | **작업 러너에 JWT 발급**, **JWT audience**, **JWT TTL** | 작업에 서명된 토큰을 제공합니다. [작업 JWT](./jwt)를 참조하십시오. |
 | **새 git 커밋이 발견되면 작업 자동 실행** | 지정된 간격으로 리포지토리를 폴링하고 브랜치가 변경되면 작업을 시작합니다. |
 | **설문 변수** | 사용자가 작업을 시작할 때 입력하는 항목입니다. [설문 변수](./survey-vars)를 참조하십시오. |
@@ -113,21 +113,7 @@
 
 기본적으로 동일한 템플릿의 작업은 순차적으로 실행됩니다. 같은 템플릿을 동시에 실행하려면 템플릿 설정에서 "병렬 작업 허용" 옵션을 활성화하십시오.
 
-## 익스큐터 이미지(Docker 및 Kubernetes 러너) {#executor-image-docker-and-kubernetes-runners}
+## 실행 환경 {#execution-environment}
 
-프로젝트 러너가 **Docker**(Pro) 또는 **Kubernetes**(Enterprise) 익스큐터를 사용하는 경우, 각 작업은 보통 러너에 설정된 기본 작업 이미지(예: `semaphoreui/job:latest`)에서 실행됩니다. 이 이미지는 템플릿별로 재정의할 수 있습니다.
+**Docker** 또는 **Kubernetes** 러너의 작업은 보통 러너에 설정된 이미지에서 실행됩니다. 다른 이미지를 사용하려면 템플릿에서 실행 환경을 선택하거나 프로젝트 설정에서 기본 환경을 지정하십시오. [실행 환경](/user-guide/execution-environments)을 참조하십시오.
 
-1. 템플릿 설정을 엽니다
-2. **익스큐터 이미지**를 컨테이너 이미지 참조(예: `my-registry/ansible:2.16` 또는 `semaphoreui/job:latest`)로 설정합니다
-3. 템플릿을 저장합니다
-
-**동작**:
-- **Docker**와 **Kubernetes** 러너 익스큐터만 이 필드를 적용하며, 로컬 익스큐터는 무시합니다
-- `runner.executor.docker.image` 또는 `runner.executor.k8s.image`에 설정된 러너의 기본 이미지를 사용하려면 필드를 비워 두십시오
-- UI에서 필드를 비우면 재정의가 제거됩니다
-
-**사용 사례**:
-- 다른 툴체인이 필요한 템플릿(구버전 Ansible, 특정 Terraform 버전, 사용자 지정 이미지에 포함된 추가 OS 패키지)
-- 러너 전체의 기본값을 변경하지 않고 보안이 중요한 템플릿을 위한 격리된 이미지
-
-기본 이미지 설정은 [러너 설정](/admin-guide/executors)을, 익스큐터 구성은 [프로젝트 러너](/user-guide/projects/runners)를 참조하십시오.

@@ -202,8 +202,7 @@ repositório não pode ser clonado.
 
 ### Imagens de um registry privado {#images-from-a-private-registry}
 
-O executor baixa imagens sem credenciais de registry. Para uma imagem privada, faça login
-e baixe-a no host do daemon, e mantenha uma política de pull que não baixe novamente:
+Coloque a imagem em um [ambiente de execução](/user-guide/execution-environments) com uma credencial do registry. A imagem definida no próprio runner é baixada sem credenciais: se for privada, faça login e baixe-a no host do daemon, e mantenha uma política de pull que não baixe novamente:
 
 ```bash
 docker login registry.example.com
@@ -246,7 +245,7 @@ Todas as opções ficam em `runner.executor.docker` na configuração do runner.
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST`, depois o socket da plataforma | Endereço do daemon: `unix:///path`, `tcp://host:port` ou `npipe:////./pipe/name`. |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | Diretório com `ca.pem`, `cert.pem` e `key.pem` para TLS mútuo. Defini-lo ativa o TLS. |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | Ainda não aplicado; use `cert_path`. |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Imagem build. O campo **Executor image** de um modelo a substitui. |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Imagem build. Usada quando a tarefa não tem ambiente de execução. |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | Imagem do contêiner de clonagem e do preenchimento do volume de segredos. |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | Rede dos contêineres de clonagem e build. |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`, `if-not-present` ou `never`. Um valor desconhecido volta para `if-not-present`. |
@@ -281,9 +280,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build` (log do runner) | O runner é uma build Community. Use `semaphoreui/runner` ou o binário oficial. |
 | `docker executor: daemon not reachable` | `host` errado, o daemon está parado ou o usuário do runner não consegue abrir o socket (`permission denied`). Verifique com `docker -H <host> info` como usuário do runner; adicione o usuário ao grupo do socket. |
-| `pull image ...: ... unauthorized` ou `not found` | A imagem é privada ou o nome está errado. Baixe-a primeiro no host do daemon, consulte [registry privado](#images-from-a-private-registry). |
+| `pull image ...: ... unauthorized` ou `not found` | A imagem é privada ou o nome está errado. Verifique a credencial do registry do [ambiente de execução](/user-guide/execution-environments); uma imagem definida no runner precisa ser baixada antes no host do daemon. |
 | `git clone exited with status 128` | A URL do repositório, o branch ou a chave SSH estão errados, ou a rede bloqueia o host Git. A saída da clonagem acima da linha mostra o erro do Git. |
-| `interpreter python3 not found in image; set a runner image that provides it` | A imagem build não tem o binário do aplicativo. Defina uma imagem que o tenha, no runner ou no **Executor image** do modelo. |
+| `interpreter python3 not found in image; set a runner image that provides it` | A imagem build não tem o binário do aplicativo. Defina uma imagem que o tenha, no runner ou no [ambiente de execução](/user-guide/execution-environments). |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | A imagem não tem cliente OpenSSH; o Ansible não consegue usar a chave do inventário. Instale `openssh-client`. |
 | `Permission denied` em `/workspace` | Uma imagem personalizada roda com um usuário que não pode gravar em `/workspace`. Consulte [Criar uma imagem personalizada](./#build-a-custom-image). |
 | `build container exited with status N` | O aplicativo falhou com o código de saída `N`; o motivo está no log acima. |
@@ -294,4 +293,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [Executores](/admin-guide/executors): como as tarefas em contêiner são executadas, imagens, limitações.
 - [Executor Kubernetes](./kubernetes): o mesmo modelo em um cluster.
 - [Runners](/admin-guide/runners): registrar e iniciar um runner.
-- [Imagem do executor](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): uma imagem diferente para um modelo.
+- [Ambientes de execução](/user-guide/execution-environments): imagens escolhidas no projeto.

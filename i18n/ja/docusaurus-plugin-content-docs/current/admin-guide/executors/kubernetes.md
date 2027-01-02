@@ -206,8 +206,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-シークレットはすべてのタスクの Pod に付与され、ビルドイメージ、ヘルパーイメージ、テンプレートの
-**エグゼキューターのイメージ** のいずれにも使われます。
+シークレットはすべてのタスクの Pod に付与され、ビルドイメージとヘルパーイメージの両方に使われます。[実行環境](/user-guide/execution-environments)のレジストリの認証情報は、その環境のタスクに対して追加されます。
 
 ### タスクの Pod の CPU とメモリー {#cpu-and-memory-of-task-pods}
 
@@ -268,7 +267,7 @@ spec:
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | クラスター内 | kubeconfig ファイルのパス。空の場合はランナーの Pod のサービスアカウントを使用します。 |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | タスクの Pod、Secret、ConfigMap の名前空間。存在している必要があります。 |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | `build` コンテナーのイメージ。テンプレートの **エグゼキューターのイメージ** で上書きされます。 |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | `build` コンテナーのイメージ。タスクに実行環境がない場合に使用されます。 |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | init コンテナー `git-clone` のイメージ。 |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | タスクの Pod のサービスアカウント。権限を持たないものを使用してください。[ステップ 1](#step-1-create-the-service-accounts) を参照してください。 |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | タスクの Pod 用のカンマ区切りの `imagePullSecrets`。 |
@@ -315,9 +314,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | タスク：`create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | RBAC がないか、別の名前空間にバインドされています。`kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner` で確認してください。 |
 | タスク：`create pod ...: namespaces "semaphore" not found` | 名前空間を作成してください。ランナーは作成しません。 |
 | タスク：`create pod ...: violates PodSecurity "restricted"` | 名前空間に `pod-security.kubernetes.io/enforce: baseline` ラベルを付けてください。 |
-| タスクが出力なしで **Running** のまま | Pod が `Pending` で止まっています。条件に合うノードがない、イメージを pull できない（`ImagePullBackOff`）、またはクォータが妨げています。ランナーは Pod が終了するまで待ちます。`kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` で確認し、タスクを停止してください。 |
+| タスクが出力なしで **Running** のまま | Pod が `Pending` で止まっています。条件に合うノードがない、またはクォータが妨げています。ランナーは Pod が終了するまで待ちます。`kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` で確認し、タスクを停止してください。 |
+| `k8s: could not pull the image ...` | クラスターがイメージを pull できません。続けて Kubernetes が示す理由が表示されます。[実行環境](/user-guide/execution-environments)のイメージとレジストリの認証情報を確認してください。一時的な失敗の場合は、1 分間待ってからタスクが失敗します。 |
 | タスク：`pod ... finished with status Failed` | クローンまたはアプリが失敗しました。上のログに `git-clone` と `build` の出力があります。 |
-| `interpreter python3 not found in image` | ビルドイメージにアプリのバイナリがありません。別のイメージ、またはテンプレートの **エグゼキューターのイメージ** を設定してください。 |
+| `interpreter python3 not found in image` | ビルドイメージにアプリのバイナリがありません。ランナーまたは[実行環境](/user-guide/execution-environments)で、それを含むイメージを設定してください。 |
 | `No user exists for uid ...`（OpenShift） | イメージの `/etc/passwd` がグループ書き込み可能ではありません。[カスタムイメージのビルド](./#build-a-custom-image)を参照してください。 |
 
 ## 関連ページ {#related-pages}
@@ -325,4 +325,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [エグゼキューター](/admin-guide/executors)：コンテナータスクの実行の流れ、イメージ、制限事項。
 - [Docker エグゼキューター](./docker)：同じ仕組みを Docker ホストで。
 - [Kubernetes へのインストール](/admin-guide/installation/k8s)：サーバーとランナーの Deployment。
-- [エグゼキューターのイメージ](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)：特定のテンプレートで別のイメージを使う。
+- [実行環境](/user-guide/execution-environments)：プロジェクトで選択するイメージ。

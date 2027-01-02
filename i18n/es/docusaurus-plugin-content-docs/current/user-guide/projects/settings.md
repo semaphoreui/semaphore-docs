@@ -10,6 +10,7 @@ La pestaña **Ajustes** del panel del proyecto está disponible para los **Propi
 |---|---|
 | **Nombre del proyecto** | Nombre visible que se muestra en el selector de proyectos y en las alertas. |
 | **Número máximo de tareas paralelas** | Opcional. Número máximo de tareas de este proyecto que pueden ejecutarse a la vez. Déjelo vacío para no imponer ningún límite. Las tareas que superen el límite permanecen en la cola con el estado `waiting` hasta que se libere un hueco. |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | Opcional. El [entorno de ejecución](../execution-environments) de las plantillas que no eligen uno. Se puede definir cuando el proyecto dispone de un runner de Docker o Kubernetes. |
 | **Telegram Chat ID** | Opcional. Envía las alertas de este proyecto a un chat de Telegram distinto del configurado globalmente. Consulte [Notificaciones de Telegram](/admin-guide/notifications/telegram#per-project-chat-ids). |
 | **Permitir alertas para este proyecto** | Interruptor general de las notificaciones. Cuando está desactivado, ningún canal envía alertas sobre las tareas de este proyecto, aunque el canal esté configurado en el servidor. |
 

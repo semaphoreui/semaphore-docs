@@ -202,7 +202,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-这些密钥会附加到每个任务 Pod，同样适用于构建镜像、辅助镜像和模板的 **Executor image**。
+这些密钥会附加到每个任务 Pod，同样适用于构建镜像和辅助镜像。[执行环境](/user-guide/execution-environments)的镜像仓库凭据会为该环境的任务追加到其中。
 
 ### 任务 Pod 的 CPU 和内存 {#cpu-and-memory-of-task-pods}
 
@@ -263,7 +263,7 @@ spec:
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | 集群内 | kubeconfig 文件路径。为空：使用运行器 Pod 的服务账号。 |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | 任务 Pod、Secrets 和 ConfigMaps 所在的命名空间。必须已存在。 |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | `build` 容器的镜像。模板的 **Executor image** 会覆盖它。 |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | `build` 容器的镜像。当任务没有执行环境时使用。 |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | `git-clone` 初始化容器的镜像。 |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | 任务 Pod 的服务账号。请使用没有权限的账号，参见[步骤 1](#step-1-create-the-service-accounts)。 |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | 任务 Pod 的 `imagePullSecrets`，以逗号分隔。 |
@@ -308,9 +308,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | 任务：`create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | 缺少 RBAC，或绑定在其他命名空间中。使用 `kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner` 检查。 |
 | 任务：`create pod ...: namespaces "semaphore" not found` | 请创建命名空间；运行器不会创建它。 |
 | 任务：`create pod ...: violates PodSecurity "restricted"` | 为命名空间添加标签 `pod-security.kubernetes.io/enforce: baseline`。 |
-| 任务一直处于 **Running** 且没有输出 | Pod 卡在 `Pending`：没有合适的节点、镜像无法拉取（`ImagePullBackOff`），或被配额阻止。运行器会一直等待 Pod 结束。使用 `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` 检查，然后停止该任务。 |
+| 任务一直处于 **Running** 且没有输出 | Pod 卡在 `Pending`：没有合适的节点，或被配额阻止。运行器会一直等待 Pod 结束。使用 `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` 检查，然后停止该任务。 |
+| `k8s: could not pull the image ...` | 集群无法拉取镜像；后面是 Kubernetes 给出的原因。请检查[执行环境](/user-guide/execution-environments)的镜像和镜像仓库凭据。临时故障会等待一分钟，然后任务失败。 |
 | 任务：`pod ... finished with status Failed` | 克隆或应用失败。上方日志显示 `git-clone` 和 `build` 的输出。 |
-| `interpreter python3 not found in image` | 构建镜像缺少应用二进制文件；请设置其他镜像或模板的 **Executor image**。 |
+| `interpreter python3 not found in image` | 构建镜像缺少应用二进制文件。请在运行器或[执行环境](/user-guide/execution-environments)中设置包含它的镜像。 |
 | `No user exists for uid ...`（OpenShift） | 镜像的 `/etc/passwd` 对组不可写。参见[构建自定义镜像](./#build-a-custom-image)。 |
 
 ## 相关页面 {#related-pages}
@@ -318,4 +319,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [执行器](/admin-guide/executors)：容器任务如何运行、镜像、限制。
 - [Docker 执行器](./docker)：在 Docker 主机上使用相同的模型。
 - [Kubernetes 安装](/admin-guide/installation/k8s)：服务器和运行器 Deployment。
-- [执行器镜像](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)：为单个模板使用不同的镜像。
+- [执行环境](/user-guide/execution-environments)：在项目中选择的镜像。

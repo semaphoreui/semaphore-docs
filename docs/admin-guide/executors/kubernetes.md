@@ -207,8 +207,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-The secrets are attached to every task Pod, for the build image, the helper image and
-a template's **Executor image** alike.
+The secrets are attached to every task Pod, for the build image and the helper image alike. The registry credential of an [execution environment](/user-guide/execution-environments) is added to them for its tasks.
 
 ### CPU and memory of task Pods {#cpu-and-memory-of-task-pods}
 
@@ -269,7 +268,7 @@ All options live under `runner.executor.k8s` in the runner configuration.
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | in-cluster | Path to a kubeconfig file. Empty: the service account of the runner Pod. |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | Namespace of task Pods, Secrets and ConfigMaps. Must exist. |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Image of the `build` container. A template's **Executor image** overrides it. |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Image of the `build` container. Used when the task has no execution environment. |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | Image of the `git-clone` init container. |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | Service account of task Pods. Use one without permissions, see [Step 1](#step-1-create-the-service-accounts). |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | Comma-separated `imagePullSecrets` for task Pods. |
@@ -318,9 +317,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | Task: `create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | RBAC is missing or bound in another namespace. Check `kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner`. |
 | Task: `create pod ...: namespaces "semaphore" not found` | Create the namespace; the runner does not. |
 | Task: `create pod ...: violates PodSecurity "restricted"` | Label the namespace `pod-security.kubernetes.io/enforce: baseline`. |
-| Task stays **Running** with no output | The Pod is stuck in `Pending`: no node fits, the image cannot be pulled (`ImagePullBackOff`), or a quota blocks it. The runner waits until the Pod finishes. Check `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` and stop the task. |
+| Task stays **Running** with no output | The Pod is stuck in `Pending`: no node fits, or a quota blocks it. The runner waits until the Pod finishes. Check `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` and stop the task. |
+| `k8s: could not pull the image ...` | The cluster cannot pull the image; the reason from Kubernetes follows. Check the image and the registry credential of the [execution environment](/user-guide/execution-environments). A temporary failure is given one minute before the task fails. |
 | Task: `pod ... finished with status Failed` | The clone or the app failed. The log above shows the output of `git-clone` and `build`. |
-| `interpreter python3 not found in image` | The build image lacks the app binary; set another image or the template's **Executor image**. |
+| `interpreter python3 not found in image` | The build image lacks the app binary. Set an image that has it, on the runner or in the [execution environment](/user-guide/execution-environments). |
 | `No user exists for uid ...` (OpenShift) | The image's `/etc/passwd` is not group-writable. See [Build a custom image](./#build-a-custom-image). |
 
 ## Related pages {#related-pages}
@@ -328,4 +328,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [Executors](/admin-guide/executors): how container tasks run, images, limitations.
 - [Docker executor](./docker): the same model on a Docker host.
 - [Kubernetes installation](/admin-guide/installation/k8s): the server and the runner Deployment.
-- [Executor image](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): a different image for one template.
+- [Execution environments](/user-guide/execution-environments): images chosen in the project.

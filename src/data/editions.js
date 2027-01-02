@@ -53,6 +53,12 @@ const features = [
     doc: '/admin-guide/executors/kubernetes',
   },
   {
+    key: 'execution-environments',
+    name: 'Execution environments',
+    edition: 'pro',
+    doc: '/user-guide/execution-environments',
+  },
+  {
     key: 'task-summary',
     name: 'Task summary',
     edition: 'pro',

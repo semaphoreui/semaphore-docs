@@ -31,6 +31,7 @@ En este orden, porque cada paso depende del anterior.
 | [Almacén de claves](/user-guide/key-store) | Claves SSH, credenciales de acceso y almacenes de secretos externos. |
 | [Repositorios](/user-guide/repositories) | Repositorios Git y rutas locales que contienen su automatización. |
 | [Host config](/user-guide/host-config) | Credenciales para hosts Git y URL de repositorios que la clave del repositorio no cubre: submódulos, roles de Galaxy, módulos de Terraform. |
+| [Entornos de ejecución](/user-guide/execution-environments) | Imágenes de contenedor para las tareas: política de descarga, registros privados, entorno predeterminado del proyecto. |
 | [Inventario](/user-guide/inventory) | Hosts y ajustes de conexión para Ansible, espacios de trabajo para Terraform. |
 | [Grupos de variables](/user-guide/environment) | Variables y secretos reutilizables que se pasan a las tareas. |
 

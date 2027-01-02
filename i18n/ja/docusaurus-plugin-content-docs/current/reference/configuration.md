@@ -180,7 +180,7 @@ Semaphore が書き込むディレクトリ。データベースを除き、こ�
 | `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | ランナーが各タスクの実行に使用する方式: `local` (デフォルト)、`k8s`、または `docker`。<br />**デフォルト:** `local` |
 | `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | kubeconfig ファイルのパス。空の場合はクラスター内設定 (Kubernetes がマウントする ServiceAccount トークンと CA 証明書) が使用されます。 |
 | `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | 一時的なタスク Pod を作成する場所。<br />**デフォルト:** `semaphore` |
-| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | 各タスク Pod のビルドコンテナーのイメージ。テンプレートの Executor image で上書きされます。<br />**デフォルト:** `semaphoreui/job:latest` |
+| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | 各タスク Pod のビルドコンテナーのイメージ。タスクに実行環境がない場合に使用されます。<br />**デフォルト:** `semaphoreui/job:latest` |
 | `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | リポジトリをクローンする git-clone init コンテナーのイメージ。<br />**デフォルト:** `semaphoreui/helper:latest` |
 | `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | タスク Pod を実行するサービスアカウント。権限を持たず、automountServiceAccountToken を無効にしたものを使用してください。<br />**デフォルト:** `default` |
 | `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | 各 Pod に付与する imagePullSecrets のカンマ区切りリスト。 |
@@ -189,7 +189,7 @@ Semaphore が書き込むディレクトリ。データベースを除き、こ�
 | `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | Docker デーモンの URL。unix://、tcp://、npipe:// のスキームに対応しています。空の場合は、標準の環境変数 (DOCKER_HOST) とプラットフォームのデフォルトソケットが使用されます。 |
 | `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | 予約済みで、まだ適用されません。証明書の検証を伴う TLS は、CertPath を設定することで有効になります。<br />**型:** `boolean` |
 | `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | リモートのデーモンとの相互 TLS に使用する ca.pem、cert.pem、key.pem を置いたディレクトリ。 |
-| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | 各タスクのビルドコンテナーのイメージ。テンプレートの Executor image で上書きされます。<br />**デフォルト:** `semaphoreui/job:latest` |
+| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | 各タスクのビルドコンテナーのイメージ。タスクに実行環境がない場合に使用されます。<br />**デフォルト:** `semaphoreui/job:latest` |
 | `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | 一時的な git-clone コンテナーのイメージ。タスクごとのシークレット用ボリュームの初期化にも使用されます。<br />**デフォルト:** `semaphoreui/helper:latest` |
 | `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | ビルドコンテナーが参加する Docker ネットワーク。デフォルトは "bridge" です。<br />**デフォルト:** `bridge` |
 | `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | イメージの取得方法を制御します: always、if-not-present、または never。<br />**デフォルト:** `if-not-present` |

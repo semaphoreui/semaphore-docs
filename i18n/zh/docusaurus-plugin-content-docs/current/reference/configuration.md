@@ -179,7 +179,7 @@ Semaphore 写入的目录。除数据库外，这里的一切都是可以重新�
 | `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | 运行器执行每个任务所用的策略：`local`（默认）、`k8s` 或 `docker`。<br />**默认值：** `local` |
 | `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | kubeconfig 文件的路径。为空时使用集群内配置（由 Kubernetes 挂载的 ServiceAccount 令牌 + CA 证书）。 |
 | `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | 创建临时任务 Pod 的命名空间。<br />**默认值：** `semaphore` |
-| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | 每个任务 Pod 的构建容器的镜像。模板的 Executor image 会覆盖它。<br />**默认值：** `semaphoreui/job:latest` |
+| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | 每个任务 Pod 的构建容器的镜像。当任务没有执行环境时使用。<br />**默认值：** `semaphoreui/job:latest` |
 | `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | 用于克隆仓库的 git-clone init 容器的镜像。<br />**默认值：** `semaphoreui/helper:latest` |
 | `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | 任务 Pod 运行所用的服务账户。请使用没有任何权限且已禁用 automountServiceAccountToken 的账户。<br />**默认值：** `default` |
 | `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | 附加到每个 Pod 的 imagePullSecrets 列表，以逗号分隔。 |
@@ -188,7 +188,7 @@ Semaphore 写入的目录。除数据库外，这里的一切都是可以重新�
 | `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | Docker 守护进程的 URL。支持 unix://、tcp:// 和 npipe:// 方案。为空时使用标准环境（DOCKER_HOST）和平台默认套接字。 |
 | `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | 保留项，尚未生效：启用带证书验证的 TLS 靠的是设置 CertPath。<br />**类型：** `boolean` |
 | `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | 存放 ca.pem、cert.pem 和 key.pem 的目录，用于与远程守护进程进行双向 TLS。 |
-| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | 每个任务的构建容器的镜像。模板的 Executor image 会覆盖它。<br />**默认值：** `semaphoreui/job:latest` |
+| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | 每个任务的构建容器的镜像。当任务没有执行环境时使用。<br />**默认值：** `semaphoreui/job:latest` |
 | `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | 临时 git-clone 容器的镜像；它还负责初始化每个任务的机密卷。<br />**默认值：** `semaphoreui/helper:latest` |
 | `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | 构建容器加入的 Docker 网络。默认为 "bridge"。<br />**默认值：** `bridge` |
 | `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | 控制镜像拉取：always、if-not-present 或 never。<br />**默认值：** `if-not-present` |

@@ -113,9 +113,8 @@ UI에서 중지한 작업은 로컬 익스큐터와 마찬가지로 **Stopped** 
 `semaphoreui/job`은 Debian 기반이며 Ansible 9(ansible-core 2.16–2.17), Python 3,
 OpenSSH, Git, Terraform, OpenTofu, Terragrunt를 포함합니다. 사용자 `nobody`, 그룹 `0`으로 실행됩니다.
 
-빌드 이미지는 러너별로 설정하며(`image`), 템플릿별로 **익스큐터 이미지** 필드로
-재정의할 수 있습니다.
-[익스큐터 이미지](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)를 참조하십시오.
+빌드 이미지는 러너별로 설정합니다(`image`). 프로젝트는 자체 이미지를 정의하고 템플릿별로 선택할 수 있습니다.
+[실행 환경](/user-guide/execution-environments)을 참조하십시오.
 헬퍼 이미지는 러너별로만 설정할 수 있습니다.
 
 ### 사용자 정의 이미지 빌드 {#build-a-custom-image}

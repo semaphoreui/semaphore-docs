@@ -89,7 +89,7 @@ Usuários com o papel **Manager** ou superior podem criar e editar modelos com *
 | **Allow parallel tasks** | Permite que várias tarefas deste modelo sejam executadas ao mesmo tempo, consulte [Tarefas paralelas](#parallel-tasks). |
 | **Alerts**, **Send on success**, **Send on error** | Define se as notificações são enviadas para as tarefas deste modelo e em quais resultados. As notificações também exigem **Allow alerts for this project** nas [configurações do projeto](../projects/settings). |
 | **Runner tag** (Pro) | Executa as tarefas apenas em runners com esta tag, consulte [Runners do projeto](../projects/runners). |
-| **Executor image** | Imagem de contêiner para runners Docker e Kubernetes, consulte [Imagem do executor](#executor-image-docker-and-kubernetes-runners). |
+| **Execution environment** | Imagem de contêiner para as tarefas do modelo em runners Docker e Kubernetes, consulte [Ambientes de execução](/user-guide/execution-environments). |
 | **Issue JWT to task runner**, **JWT audience**, **JWT TTL** | Fornece à tarefa um token assinado, consulte [JWTs de tarefa](./jwt). |
 | **Auto-run task if new git commit have been found** | Consulta o repositório no intervalo informado e inicia uma tarefa quando o branch avança. |
 | **Survey variables** | Entradas que o usuário preenche ao iniciar uma tarefa, consulte [Variáveis de formulário](./survey-vars). |
@@ -113,21 +113,7 @@ Para um repositório [monorepo](../repositories#monorepo), o prompt **Branch** f
 
 Por padrão, as tarefas do mesmo modelo são executadas sequencialmente. Para permitir execuções simultâneas do mesmo modelo, ative a opção "Allow parallel tasks" nas configurações do modelo.
 
-## Imagem do executor (runners Docker e Kubernetes) {#executor-image-docker-and-kubernetes-runners}
+## Ambiente de execução {#execution-environment}
 
-Quando um runner de projeto usa o executor **Docker** (Pro) ou **Kubernetes** (Enterprise), cada tarefa normalmente é executada na imagem de job padrão configurada no runner (por exemplo, `semaphoreui/job:latest`). Você pode substituir essa imagem por modelo.
+Uma tarefa em um runner **Docker** ou **Kubernetes** normalmente é executada na imagem configurada no runner. Para usar outra, escolha um ambiente de execução no modelo ou defina um padrão nas configurações do projeto. Consulte [Ambientes de execução](/user-guide/execution-environments).
 
-1. Abra as configurações do modelo
-2. Defina **Executor image** com a referência da imagem de contêiner (por exemplo, `my-registry/ansible:2.16` ou `semaphoreui/job:latest`)
-3. Salve o modelo
-
-**Comportamento**:
-- Apenas os executores de runner **Docker** e **Kubernetes** respeitam este campo; o executor local o ignora
-- Deixe o campo vazio para usar a imagem padrão do runner definida em `runner.executor.docker.image` ou `runner.executor.k8s.image`
-- Limpar o campo na interface remove a substituição
-
-**Casos de uso**:
-- Modelos que precisam de um conjunto de ferramentas diferente (Ansible mais antigo, uma versão específica do Terraform, pacotes extras do SO incluídos em uma imagem personalizada)
-- Imagens isoladas para modelos sensíveis à segurança sem alterar o padrão global do runner
-
-Consulte [Configuração do runner](/admin-guide/executors) para as configurações de imagem padrão e [Runners do projeto](/user-guide/projects/runners) para a configuração do executor.

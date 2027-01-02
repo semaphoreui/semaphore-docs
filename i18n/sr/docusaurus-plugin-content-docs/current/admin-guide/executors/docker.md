@@ -202,8 +202,7 @@ repozitorijum ne može da se klonira.
 
 ### Image-i iz privatnog registra {#images-from-a-private-registry}
 
-Executor preuzima image-e bez kredencijala registra. Za privatni image prijavite se
-i preuzmite ga na hostu daemona, i zadržite pull politiku koja ga ne preuzima ponovo:
+Navedite image u [okruženju za izvršavanje](/user-guide/execution-environments) sa kredencijalom registra. Image podešen na samom runner-u preuzima se bez kredencijala: ako je privatan, prijavite se i preuzmite ga na hostu daemona, i zadržite pull politiku koja ga ne preuzima ponovo:
 
 ```bash
 docker login registry.example.com
@@ -246,7 +245,7 @@ Sve opcije se nalaze pod `runner.executor.docker` u konfiguraciji runnera.
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST`, zatim socket platforme | Adresa daemona: `unix:///path`, `tcp://host:port` ili `npipe:////./pipe/name`. |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | Direktorijum sa `ca.pem`, `cert.pem` i `key.pem` za međusobni TLS. Postavljanjem se uključuje TLS. |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | Još se ne primenjuje; koristite `cert_path`. |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Build image. **Executor image** šablona ga zamenjuje. |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Build image. Koristi se kada zadatak nema okruženje za izvršavanje. |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | Image za kontejner za kloniranje i za popunjavanje volumena tajni. |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | Mreža kontejnera za kloniranje i build kontejnera. |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`, `if-not-present` ili `never`. Nepoznata vrednost se svodi na `if-not-present`. |
@@ -281,9 +280,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build` (log runnera) | Runner je Community verzija. Koristite `semaphoreui/runner` ili zvanični binarni fajl. |
 | `docker executor: daemon not reachable` | Pogrešan `host`, daemon ne radi ili korisnik runnera ne može da otvori socket (`permission denied`). Proverite sa `docker -H <host> info` kao korisnik runnera; dodajte korisnika u grupu socketa. |
-| `pull image ...: ... unauthorized` ili `not found` | Image je privatan ili pogrešno napisan. Prvo ga preuzmite na hostu daemona, pogledajte [privatni registar](#images-from-a-private-registry). |
+| `pull image ...: ... unauthorized` ili `not found` | Image je privatan ili pogrešno napisan. Proverite kredencijal registra u [okruženju za izvršavanje](/user-guide/execution-environments); image podešen na runner-u mora prvo da se preuzme na hostu daemona. |
 | `git clone exited with status 128` | URL repozitorijuma, grana ili SSH ključ su pogrešni, ili mreža blokira Git host. Izlaz kloniranja iznad te linije prikazuje Git grešku. |
-| `interpreter python3 not found in image; set a runner image that provides it` | Build image-u nedostaje binarni fajl aplikacije. Podesite image koji ga ima, na runneru ili u polju **Executor image** šablona. |
+| `interpreter python3 not found in image; set a runner image that provides it` | Build image-u nedostaje binarni fajl aplikacije. Podesite image koji ga ima, na runner-u ili u [okruženju za izvršavanje](/user-guide/execution-environments). |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | Image nema OpenSSH klijent; Ansible ne može da koristi ključ inventara. Instalirajte `openssh-client`. |
 | `Permission denied` pod `/workspace` | Prilagođeni image se pokreće kao korisnik koji ne može da piše u `/workspace`. Pogledajte [Izgradnja prilagođenog image-a](./#build-a-custom-image). |
 | `build container exited with status N` | Aplikacija nije uspela sa izlaznim kodom `N`; razlog je u logu iznad. |
@@ -294,4 +293,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [Executori](/admin-guide/executors): kako se izvršavaju kontejnerski zadaci, image-i, ograničenja.
 - [Kubernetes executor](./kubernetes): isti model na klasteru.
 - [Runneri](/admin-guide/runners): registracija i pokretanje runnera.
-- [Executor image](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): drugi image za jedan šablon.
+- [Okruženja za izvršavanje](/user-guide/execution-environments): image-i koji se biraju u projektu.

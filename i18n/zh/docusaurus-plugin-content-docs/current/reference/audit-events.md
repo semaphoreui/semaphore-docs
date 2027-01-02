@@ -135,6 +135,9 @@ description: 审计事件的格式以及所有审计事件，包括各事件的�
 | `resource.host_config` | `create` | `creation` | success |  | `type` | Community |
 | `resource.host_config` | `update` | `change` | success |  | `type` | Community |
 | `resource.host_config` | `delete` | `deletion` | success |  |  | Community |
+| `resource.execution_environment` | `create` | `creation` | success |  | `image`, `pull_policy`, `registry_key_id` | Pro |
+| `resource.execution_environment` | `update` | `change` | success |  | `image`, `pull_policy`, `registry_key_id` | Pro |
+| `resource.execution_environment` | `delete` | `deletion` | success |  |  | Pro |
 | `resource.workflow` | `create` | `creation` | success |  |  | Pro |
 | `resource.workflow` | `update` | `change` | success |  |  | Pro |
 | `resource.workflow` | `delete` | `deletion` | success |  |  | Pro |

@@ -170,7 +170,7 @@ Semaphore avvia l'agente nella directory del Repository, oppure nel relativo **S
 - **Ogni Task ha una propria directory di configurazione** dell'agente (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`), creata per il Task e rimossa al termine. Le impostazioni, i login e i server MCP dell'utente che esegue Semaphore non raggiungono l'agente, e una variabile di un Variable Group non può reindirizzare la directory.
 - **Nulla viene conservato tra un Task e l'altro**: ogni esecuzione è una nuova sessione dell'agente. Ciò che deve sopravvivere a un'esecuzione va messo nel Repository: un commit, una pull request, un file.
 - **L'agente legge i file di istruzioni del Repository** che il suo strumento a riga di comando legge da sé nella directory di lavoro, come `CLAUDE.md` o `AGENTS.md`.
-- **Sui Runner Docker e Kubernetes** l'agente viene eseguito in un container, quindi l'[immagine dell'executor](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners) deve contenere il comando `claude` o `codex`.
+- **Sui Runner Docker e Kubernetes** l'agente viene eseguito in un container, quindi l'[immagine dell'ambiente di esecuzione](/user-guide/execution-environments) deve contenere il comando `claude` o `codex`.
 
 ## Log del Task {#task-log}
 

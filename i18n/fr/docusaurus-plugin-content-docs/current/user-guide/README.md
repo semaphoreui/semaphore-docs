@@ -30,6 +30,7 @@ Dans cet ordre, car chaque étape dépend de la précédente.
 | [Magasin de clés](/user-guide/key-store) | Clés SSH, identifiants de connexion et stockages de secrets externes. |
 | [Dépôts](/user-guide/repositories) | Dépôts Git et chemins locaux qui contiennent votre automatisation. |
 | [Host config](/user-guide/host-config) | Identifiants pour les hôtes Git et les URL de dépôts que la clé du dépôt ne couvre pas : sous-modules, rôles Galaxy, modules Terraform. |
+| [Environnements d'exécution](/user-guide/execution-environments) | Images de conteneur pour les tâches : politique de pull, registres privés, environnement par défaut du projet. |
 | [Inventaire](/user-guide/inventory) | Hôtes et paramètres de connexion pour Ansible, espaces de travail pour Terraform. |
 | [Groupes de variables](/user-guide/environment) | Variables et secrets réutilisables transmis aux tâches. |
 

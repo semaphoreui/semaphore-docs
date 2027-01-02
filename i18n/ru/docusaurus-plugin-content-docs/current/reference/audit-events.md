@@ -135,6 +135,9 @@ description: Формат событий аудита и все события �
 | `resource.host_config` | `create` | `creation` | success |  | `type` | Community |
 | `resource.host_config` | `update` | `change` | success |  | `type` | Community |
 | `resource.host_config` | `delete` | `deletion` | success |  |  | Community |
+| `resource.execution_environment` | `create` | `creation` | success |  | `image`, `pull_policy`, `registry_key_id` | Pro |
+| `resource.execution_environment` | `update` | `change` | success |  | `image`, `pull_policy`, `registry_key_id` | Pro |
+| `resource.execution_environment` | `delete` | `deletion` | success |  |  | Pro |
 | `resource.workflow` | `create` | `creation` | success |  |  | Pro |
 | `resource.workflow` | `update` | `change` | success |  |  | Pro |
 | `resource.workflow` | `delete` | `deletion` | success |  |  | Pro |

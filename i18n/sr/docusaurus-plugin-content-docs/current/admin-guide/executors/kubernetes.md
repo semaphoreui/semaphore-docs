@@ -207,8 +207,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-Secrets se dodaju svakom Podu zadatka, podjednako za build image, helper image i
-**Executor image** šablona.
+Secrets se dodaju svakom Podu zadatka, podjednako za build image i helper image. Kredencijal registra iz [okruženja za izvršavanje](/user-guide/execution-environments) dodaje im se za njegove zadatke.
 
 ### CPU i memorija Podova zadataka {#cpu-and-memory-of-task-pods}
 
@@ -269,7 +268,7 @@ Sve opcije se nalaze pod `runner.executor.k8s` u konfiguraciji runnera.
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | unutar klastera | Putanja do kubeconfig datoteke. Prazno: servisni nalog Poda runnera. |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | Namespace Podova zadataka, Secrets i ConfigMaps. Mora da postoji. |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Image kontejnera `build`. **Executor image** šablona ga zamenjuje. |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Image kontejnera `build`. Koristi se kada zadatak nema okruženje za izvršavanje. |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | Image init kontejnera `git-clone`. |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | Servisni nalog Podova zadataka. Koristite nalog bez dozvola, pogledajte [Korak 1](#step-1-create-the-service-accounts). |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | `imagePullSecrets` za Podove zadataka, razdvojeni zarezima. |
@@ -318,9 +317,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | Zadatak: `create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | RBAC nedostaje ili je vezan u drugom namespace-u. Proverite `kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner`. |
 | Zadatak: `create pod ...: namespaces "semaphore" not found` | Kreirajte namespace; runner to ne radi. |
 | Zadatak: `create pod ...: violates PodSecurity "restricted"` | Označite namespace sa `pod-security.kubernetes.io/enforce: baseline`. |
-| Zadatak ostaje u statusu **Running** bez izlaza | Pod je zaglavljen u `Pending`: nijedan čvor ne odgovara, image ne može da se preuzme (`ImagePullBackOff`) ili ga blokira kvota. Runner čeka dok se Pod ne završi. Proverite `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` i zaustavite zadatak. |
+| Zadatak ostaje u statusu **Running** bez izlaza | Pod je zaglavljen u `Pending`: nijedan čvor ne odgovara ili ga blokira kvota. Runner čeka dok se Pod ne završi. Proverite `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` i zaustavite zadatak. |
+| `k8s: could not pull the image ...` | Klaster ne može da preuzme image; zatim sledi razlog koji navodi Kubernetes. Proverite image i kredencijal registra u [okruženju za izvršavanje](/user-guide/execution-environments). Privremena greška ima jedan minut pre nego što zadatak ne uspe. |
 | Zadatak: `pod ... finished with status Failed` | Kloniranje ili aplikacija nisu uspeli. Log iznad prikazuje izlaz `git-clone` i `build`. |
-| `interpreter python3 not found in image` | Build image-u nedostaje binarni fajl aplikacije; podesite drugi image ili **Executor image** šablona. |
+| `interpreter python3 not found in image` | Build image-u nedostaje binarni fajl aplikacije. Podesite image koji ga ima, na runner-u ili u [okruženju za izvršavanje](/user-guide/execution-environments). |
 | `No user exists for uid ...` (OpenShift) | U `/etc/passwd` image-a grupa ne može da piše. Pogledajte [Izgradnja prilagođenog image-a](./#build-a-custom-image). |
 
 ## Povezane stranice {#related-pages}
@@ -328,4 +328,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [Executori](/admin-guide/executors): kako se izvršavaju kontejnerski zadaci, image-i, ograničenja.
 - [Docker executor](./docker): isti model na Docker hostu.
 - [Instalacija na Kubernetes](/admin-guide/installation/k8s): server i Deployment runnera.
-- [Executor image](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): drugi image za jedan šablon.
+- [Okruženja za izvršavanje](/user-guide/execution-environments): image-i koji se biraju u projektu.
