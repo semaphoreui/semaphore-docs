@@ -88,6 +88,7 @@ description: Semaphore がタスクのプロセス (Ansible、Terraform、Bash�
 | 変数 | 値 | 設定される条件 |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>`: Semaphore の [HTTP バックエンド](/user-guide/apps/terraform/states)におけるタスクの state のアドレス。エイリアスはタスクごとに生成されます。 | これらのアプリでは常に |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | 同じアドレス。state のロックとロック解除に使われます。 | **バックエンド設定を上書き** が有効 |
 
 Terraform が入力変数として読み込む必要がある変数グループのシークレットとサーベイ変数は、名前に `TF_VAR_` プレフィックスを付ける必要があります。[変数グループ](/user-guide/environment#using-variable-groups---terraformopentofu)を参照してください。
 
@@ -118,6 +119,7 @@ Terraform が入力変数として読み込む必要がある変数グループ�
 | `SEMAPHORE_TASK_DETAILS_*` | [シェル系のアプリ](#task-details)と同じ。 |
 | `SEMAPHORE_JWT` | すべてのタスクと同じ。 |
 | `TF_HTTP_ADDRESS` | [Terraform](#terraform) と同じ。 |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | [Terraform](#terraform) と同じ。 |
 | *変数グループ → 環境変数*, *変数グループ → シークレット* | すべてのタスクと同じ。 |
 
 `SEMAPHORE_OUTPUTS_FILE` は設定されません。これらのエグゼキューターは、まだワークフローの出力を生成しません。

@@ -110,6 +110,7 @@ Terraform, OpenTofu, Terragrunt는 둘 다 받지 않습니다.
 | 변수 | 값 | 존재 조건 |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>`: Semaphore [HTTP 백엔드](/user-guide/apps/terraform/states)에 있는 작업 상태(state)의 주소. 별칭은 작업마다 생성됩니다. | 이 앱들에서는 항상 |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | 같은 주소. 상태를 잠그고 잠금을 해제하는 데 사용됩니다. | **백엔드 설정 재정의**가 켜져 있음 |
 
 Terraform이 입력 변수로 읽어야 하는 변수 그룹 시크릿과 설문 변수는 이름에 `TF_VAR_`
 접두사가 필요합니다. [변수 그룹](/user-guide/environment#using-variable-groups---terraformopentofu)을 참고하세요.
@@ -144,6 +145,7 @@ runner의 Docker 및 Kubernetes 익스큐터는 컨테이너 안에서 앱을 �
 | `SEMAPHORE_TASK_DETAILS_*` | [셸 앱](#task-details)과 같음. |
 | `SEMAPHORE_JWT` | 모든 작업과 같음. |
 | `TF_HTTP_ADDRESS` | [Terraform](#terraform)과 같음. |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | [Terraform](#terraform)과 같음. |
 | *변수 그룹 → 환경*, *변수 그룹 → 시크릿* | 모든 작업과 같음. |
 
 `SEMAPHORE_OUTPUTS_FILE`은 설정되지 않습니다. 이 익스큐터들은 아직 워크플로 출력을 만들지 않습니다.

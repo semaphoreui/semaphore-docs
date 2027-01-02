@@ -50,6 +50,8 @@ Terraform タスクのステートを保存するために組み込みの HTTP �
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -61,3 +63,11 @@ terraform {
 ```
 terraform apply
 ```
+
+## state のロック {#state-locking}
+
+Semaphore は state のロックを有効にして `init`、`plan`、`apply` を実行します。同じワークスペースを使う別のテンプレートのタスクなど、他の実行がロックを保持している場合、タスクは最大 5 分間待機し、その後失敗します。
+
+- より長く待機するには、テンプレートの CLI 引数に `-lock-timeout=30m` を追加します。ロックを無効にするには `-lock=false` を追加します。どちらも S3 など他のバックエンドにも適用されます。
+- 組み込み HTTP バックエンドは、**バックエンド設定を上書き** が有効な場合にタスクの state をロックします。
+- **Stop** と **Force Stop** では、Terraform が状態を保存してロックを解除できます。ランナーやコンテナごと Terraform が強制終了された場合、ロックは残ります。その Terraform がもう動いていないことを確認してから、`terraform force-unlock <lock id>` でロックを解除してください。組み込みバックエンドの場合は、[エイリアス](#using-the-http-backend-outside-semaphore)のバックエンド設定で実行します。

@@ -51,6 +51,8 @@ After this, you need to add the backend settings to your Terraform code:
 terraform {
   backend "http" {
     address = "http://localhost:3000/api/terraform/***"
+    lock_address = "http://localhost:3000/api/terraform/***"
+    unlock_address = "http://localhost:3000/api/terraform/***"
     username = "***"
     password = "***"
   }
@@ -62,3 +64,11 @@ Now Terraform will use Semaphore's built-in HTTP backend even when running from 
 ```
 terraform apply
 ```
+
+## State locking {#state-locking}
+
+Semaphore runs `init`, `plan` and `apply` with state locking on. When another run holds the lock, for example a task of another template that uses the same workspace, the task waits up to 5 minutes and then fails.
+
+- To wait longer, add `-lock-timeout=30m` to the CLI arguments of the template. To turn locking off, add `-lock=false`. Both also apply to other backends, such as S3.
+- The built-in HTTP backend locks the state of a task when **Override backend settings** is on.
+- **Stop** and **Force Stop** let Terraform save the state and release its lock. If Terraform is killed, for example with its runner or container, the lock stays. Make sure that this Terraform no longer runs, then release the lock with `terraform force-unlock <lock id>`. For the built-in backend, run it with the backend settings of an [alias](#using-the-http-backend-outside-semaphore).

@@ -116,6 +116,7 @@ les apps shell.
 | Variable | Valeur | Présente |
 | --- | --- | --- |
 | `TF_HTTP_ADDRESS` | `<web_host>/api/terraform/<alias>` : l'adresse de l'état de la tâche dans le [backend HTTP](/user-guide/apps/terraform/states) de Semaphore. L'alias est généré pour chaque tâche. | Toujours pour ces apps |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | La même adresse, pour verrouiller et déverrouiller l'état. | **Remplacer les paramètres du backend** est activé |
 
 Les secrets d'un groupe de variables et les variables de questionnaire que Terraform doit lire
 comme variables d'entrée doivent porter le préfixe `TF_VAR_` dans leur nom ; voir
@@ -151,6 +152,7 @@ conteneur reçoit :
 | `SEMAPHORE_TASK_DETAILS_*` | Comme pour les [apps shell](#task-details). |
 | `SEMAPHORE_JWT` | Comme pour toutes les tâches. |
 | `TF_HTTP_ADDRESS` | Comme pour [Terraform](#terraform). |
+| `TF_HTTP_LOCK_ADDRESS`, `TF_HTTP_UNLOCK_ADDRESS` | Comme pour [Terraform](#terraform). |
 | *Groupe de variables → Environnement*, *Groupe de variables → Secrets* | Comme pour toutes les tâches. |
 
 `SEMAPHORE_OUTPUTS_FILE` n'est pas définie : ces exécuteurs ne produisent pas encore de sorties
