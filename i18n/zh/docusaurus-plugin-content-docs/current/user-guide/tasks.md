@@ -107,7 +107,7 @@
 | `SEMAPHORE_WORKFLOW_URL` | 工作流运行页面的链接（要求在服务器配置中设置 `web_host`） |
 | `SEMAPHORE_OUTPUTS_FILE` | 工作流任务写入其[输出](./workflows#producing-outputs)的文件路径 |
 
-如果任务不是由工作流启动的，则不会设置工作流变量。
+如果任务不是由工作流启动的，则不会设置工作流变量。 在工作流之外，只有在模板中声明了输出的任务才会收到 `SEMAPHORE_OUTPUTS_FILE`。
 
 完整列表（包括仅为某一应用设置的变量以及 git 和 SSH 的辅助变量）见参考文档：[任务环境变量](/reference/task-environment)。
 

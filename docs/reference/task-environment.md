@@ -60,8 +60,8 @@ A task started by a workflow run also receives:
 | `SEMAPHORE_WORKFLOW_ID` | ID of the workflow. | Task belongs to a workflow run |
 | `SEMAPHORE_WORKFLOW_VERSION` | Version of the workflow run. | The run has a version |
 | `SEMAPHORE_WORKFLOW_URL` | `<web_host>/project/<project id>/workflows/<workflow id>/runs/<run id>`. | `web_host` is set |
-| `SEMAPHORE_OUTPUTS_FILE` | Path of the file the task writes its [outputs](/user-guide/workflows#producing-outputs) to. | Task belongs to a workflow run; not set by the Docker and Kubernetes executors |
-| `ANSIBLE_CALLBACK_PLUGINS` | The value the task would have had (from a Variable Group or `env_vars`, else Ansible's default path, with the per-template `.ansible` in `template_dir` mode) plus the directory of the callback plugin that turns `set_stats` into outputs. | Ansible task that belongs to a workflow run |
+| `SEMAPHORE_OUTPUTS_FILE` | Path of the file the task writes its [outputs](/user-guide/workflows#producing-outputs) to. | Workflow run or template with declared outputs on the local executor |
+| `ANSIBLE_CALLBACK_PLUGINS` | The value the task would have had (from a Variable Group or `env_vars`, else Ansible's default path, with the per-template `.ansible` in `template_dir` mode) plus the directory of the callback plugin that turns `set_stats` into outputs. | Workflow run or template with declared outputs on the local executor |
 
 ## Build and deploy templates {#build-and-deploy-templates}
 
@@ -123,7 +123,7 @@ the `TF_VAR_` prefix in their name; see [Variable Groups](/user-guide/environmen
 | `ANSIBLE_FORCE_COLOR` | `True`, so the log keeps its colors without a terminal. | Always |
 | `ANSIBLE_HOST_KEY_CHECKING` | `False`. To turn the checking on, see [SSH host key checking](/user-guide/apps/ansible#ssh-host-key-checking). | Always |
 | `ANSIBLE_HOME` | `<tmp_path>/project_<project id>/repository_<repository id>_template_<template id>_home/.ansible`, so parallel tasks do not share `.ansible/`. | `home_dir_mode` is `template_dir` (default) |
-| `ANSIBLE_CALLBACK_PLUGINS` | See [Workflows](#workflows). | Ansible task in a workflow run |
+| `ANSIBLE_CALLBACK_PLUGINS` | See [Workflows](#workflows). | Workflow run or template with declared outputs on the local executor |
 
 The variables of the Variable Group are also exported to `ansible-galaxy` when it installs
 the requirements of the repository.

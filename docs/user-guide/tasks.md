@@ -114,7 +114,7 @@ variables that identify it in Semaphore:
 | `SEMAPHORE_WORKFLOW_URL` | Link to the workflow run page (requires `web_host` in the server config) |
 | `SEMAPHORE_OUTPUTS_FILE` | Path of the file a workflow task writes its [outputs](./workflows#producing-outputs) to |
 
-The workflow variables are absent when the task was not started by a workflow.
+The workflow variables are absent when the task was not started by a workflow. Outside a workflow, only templates with declared outputs get `SEMAPHORE_OUTPUTS_FILE`.
 
 The complete list, including the variables set for one app only and the helper variables for git and SSH, is in the reference: [Task environment variables](/reference/task-environment).
 

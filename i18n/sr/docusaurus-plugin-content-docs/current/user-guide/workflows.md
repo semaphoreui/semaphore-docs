@@ -133,9 +133,9 @@ datoteke, samo vrednosti.
 
 ### Proizvodnja izlaza {#producing-outputs}
 
-Svaki zadatak koji pokrene izvršavanje toka rada dobija promenljivu okruženja
-`SEMAPHORE_OUTPUTS_FILE`: putanju prazne datoteke kreirane samo za taj zadatak. Sve što
-zadatak upiše u nju kao JSON objekat postaje njegovi izlazi.
+U polju **Outputs** šablona zadatka unesite do 100 jedinstvenih naziva i pritisnite Enter posle svakog. Uređivač ih predlaže pre prvog pokretanja. Posle uspešnog izvršavanja samo izabrane vrednosti se vide u **Details → Outputs**, čak i za samostalne zadatke. Ako je lista prazna, workflow čuva sve izlaze, a samostalni zadaci nijedan.
+
+Lokalni executor ovim zadacima daje putanju do zasebnog praznog fajla u `SEMAPHORE_OUTPUTS_FILE`. Upišite jedan JSON objekat u fajl. Semaphore proverava ceo objekat pre izbora ključeva.
 
 | Aplikacija | Kako se proizvode izlazi |
 |-----|--------------------------|

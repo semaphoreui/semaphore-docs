@@ -132,9 +132,15 @@ outputs of the node before it. No files are passed, only values.
 
 ### Producing outputs {#producing-outputs}
 
-Every task started by a workflow run gets the environment variable `SEMAPHORE_OUTPUTS_FILE`:
-the path of an empty file created for that task alone. Whatever the task writes there as a JSON
-object becomes its outputs.
+In the task template, enter up to 100 unique names under **Outputs**. Press Enter after each name.
+For example, add `image_tag` to publish only that value from the Bash example below. The workflow
+editor suggests these names before the first run. Successful standalone runs also show the
+selected values under **Details → Outputs**. If you leave the list empty, workflow runs capture
+all outputs and standalone runs capture none.
+
+On the local executor, tasks that capture outputs receive `SEMAPHORE_OUTPUTS_FILE`, the path
+of an empty file created for that task. Write one JSON object to the file. Semaphore validates
+the entire object before selecting the declared keys.
 
 | App | How outputs are produced |
 |-----|--------------------------|

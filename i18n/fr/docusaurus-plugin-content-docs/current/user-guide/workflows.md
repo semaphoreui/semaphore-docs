@@ -138,9 +138,9 @@ fichier n'est transmis, seulement des valeurs.
 
 ### Produire des sorties {#producing-outputs}
 
-Chaque tâche démarrée par une exécution de workflow reçoit la variable d'environnement
-`SEMAPHORE_OUTPUTS_FILE` : le chemin d'un fichier vide créé pour cette seule tâche. Tout ce que
-la tâche y écrit sous forme d'objet JSON devient ses sorties.
+Dans **Sorties** du modèle de tâche, saisissez jusqu’à 100 noms distincts et appuyez sur Entrée après chacun. L’éditeur les propose avant la première exécution. Seules les valeurs choisies apparaissent dans **Détails → Sorties** en cas de réussite, même pour une tâche autonome. Si la liste est vide, les workflows recueillent toutes les sorties et les tâches autonomes aucune.
+
+L’exécuteur local fournit à ces tâches le chemin d’un fichier vide dédié dans `SEMAPHORE_OUTPUTS_FILE`. Écrivez-y un objet JSON. Semaphore valide l’objet entier avant de sélectionner les clés.
 
 | Application | Comment les sorties sont produites |
 |-----|--------------------------|

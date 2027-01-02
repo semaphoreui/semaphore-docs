@@ -107,7 +107,7 @@ UI에서 작업을 클릭하면 작업 창이 열립니다. 헤더에는 템플�
 | `SEMAPHORE_WORKFLOW_URL` | 워크플로 실행 페이지 링크 (서버 설정에 `web_host`가 필요함) |
 | `SEMAPHORE_OUTPUTS_FILE` | 워크플로 작업이 [출력](./workflows#producing-outputs)을 기록하는 파일의 경로 |
 
-워크플로에서 시작하지 않은 작업에는 워크플로 변수가 설정되지 않습니다.
+워크플로에서 시작하지 않은 작업에는 워크플로 변수가 설정되지 않습니다. 워크플로 외부에서는 템플릿에 출력을 선언한 작업만 `SEMAPHORE_OUTPUTS_FILE`을 받습니다.
 
 특정 앱에만 설정되는 변수와 git 및 SSH 보조 변수를 포함한 전체 목록은 참조 문서 [작업 환경 변수](/reference/task-environment)에 있습니다.
 
