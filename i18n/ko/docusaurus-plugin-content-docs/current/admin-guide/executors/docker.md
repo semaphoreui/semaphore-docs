@@ -201,8 +201,7 @@ docker network create semaphore-tasks
 
 ### 비공개 레지스트리의 이미지 {#images-from-a-private-registry}
 
-익스큐터는 레지스트리 자격 증명 없이 이미지를 pull합니다. 비공개 이미지는 데몬 호스트에서
-로그인하여 pull해 두고, 다시 pull하지 않는 pull 정책을 유지하십시오:
+레지스트리 자격 증명이 있는 [실행 환경](/user-guide/execution-environments)에 이미지를 지정하십시오. 러너 자체에 설정한 이미지는 자격 증명 없이 pull됩니다. 비공개 이미지라면 데몬 호스트에서 로그인하여 pull해 두고, 다시 pull하지 않는 pull 정책을 유지하십시오:
 
 ```bash
 docker login registry.example.com
@@ -243,7 +242,7 @@ SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker","docker":{"network":"semaphore-tasks
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST`, 그다음 플랫폼 소켓 | 데몬 주소: `unix:///path`, `tcp://host:port` 또는 `npipe:////./pipe/name`. |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | 상호 TLS용 `ca.pem`, `cert.pem`, `key.pem`이 있는 디렉터리. 설정하면 TLS가 켜집니다. |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | 아직 적용되지 않습니다. `cert_path`를 사용하십시오. |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | 빌드 이미지. 템플릿의 **익스큐터 이미지**가 이를 재정의합니다. |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | 빌드 이미지. 작업에 실행 환경이 없을 때 사용됩니다. |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | 복제 컨테이너 및 비밀 정보 볼륨 채우기에 사용하는 이미지. |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | 복제 컨테이너와 빌드 컨테이너의 네트워크. |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`, `if-not-present` 또는 `never`. 알 수 없는 값은 `if-not-present`로 처리됩니다. |
@@ -277,9 +276,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build`(러너 로그) | 러너가 Community 빌드입니다. `semaphoreui/runner` 또는 공식 바이너리를 사용하십시오. |
 | `docker executor: daemon not reachable` | `host`가 잘못되었거나, 데몬이 중지되었거나, 러너 사용자가 소켓을 열 수 없습니다(`permission denied`). 러너 사용자로 `docker -H <host> info`를 실행해 확인하고, 사용자를 소켓 그룹에 추가하십시오. |
-| `pull image ...: ... unauthorized` 또는 `not found` | 이미지가 비공개이거나 이름이 잘못되었습니다. 먼저 데몬 호스트에서 pull하십시오. [비공개 레지스트리](#images-from-a-private-registry)를 참조하십시오. |
+| `pull image ...: ... unauthorized` 또는 `not found` | 이미지가 비공개이거나 이름이 잘못되었습니다. [실행 환경](/user-guide/execution-environments)의 레지스트리 자격 증명을 확인하십시오. 러너에 설정한 이미지는 먼저 데몬 호스트에서 pull해야 합니다. |
 | `git clone exited with status 128` | 리포지토리 URL, 브랜치 또는 SSH 키가 잘못되었거나 네트워크가 Git 호스트를 차단합니다. 이 줄 위의 복제 출력에 Git 오류가 표시됩니다. |
-| `interpreter python3 not found in image; set a runner image that provides it` | 빌드 이미지에 앱 바이너리가 없습니다. 러너 또는 템플릿의 **익스큐터 이미지**에서 해당 바이너리가 있는 이미지를 지정하십시오. |
+| `interpreter python3 not found in image; set a runner image that provides it` | 빌드 이미지에 앱 바이너리가 없습니다. 러너 또는 [실행 환경](/user-guide/execution-environments)에서 해당 바이너리가 있는 이미지를 지정하십시오. |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | 이미지에 OpenSSH 클라이언트가 없어 Ansible이 인벤토리 키를 사용할 수 없습니다. `openssh-client`를 설치하십시오. |
 | `/workspace` 아래의 `Permission denied` | 사용자 정의 이미지가 `/workspace`에 쓸 수 없는 사용자로 실행됩니다. [사용자 정의 이미지 빌드](./#build-a-custom-image)를 참조하십시오. |
 | `build container exited with status N` | 앱이 종료 코드 `N`으로 실패했습니다. 원인은 위의 로그에 있습니다. |
@@ -290,4 +289,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [익스큐터](/admin-guide/executors): 컨테이너 작업의 실행 과정, 이미지, 제한 사항.
 - [Kubernetes 익스큐터](./kubernetes): 클러스터에서 동작하는 같은 모델.
 - [러너](/admin-guide/runners): 러너 등록 및 시작.
-- [익스큐터 이미지](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): 템플릿 하나에 다른 이미지 사용.
+- [실행 환경](/user-guide/execution-environments): 프로젝트에서 선택하는 이미지.

@@ -170,7 +170,7 @@ Semaphore 在仓库目录或其**子目录路径**（Subdirectory path）中启�
 - **每个任务都有自己的智能体配置目录**（`CLAUDE_CONFIG_DIR`、`CODEX_HOME`），它为该任务创建，并在任务结束后删除。运行 Semaphore 的用户的设置、登录信息和 MCP 服务器不会传到智能体，变量组中的变量也无法重定向该目录。
 - **任务之间不保留任何内容**：每次运行都是智能体的一个新会话。需要在运行之后保留下来的东西应放在仓库中：一次提交、一个 pull request、一个文件。
 - **智能体会读取仓库中的指令文件**，即它的命令行工具在工作目录中自行读取的那些文件，例如 `CLAUDE.md` 或 `AGENTS.md`。
-- **在 Docker 和 Kubernetes 运行器上**，智能体在容器中运行，因此[执行器镜像](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)必须包含 `claude` 或 `codex` 命令。
+- **在 Docker 和 Kubernetes 运行器上**，智能体在容器中运行，因此[执行环境的镜像](/user-guide/execution-environments)必须包含 `claude` 或 `codex` 命令。
 
 ## 任务日志 {#task-log}
 

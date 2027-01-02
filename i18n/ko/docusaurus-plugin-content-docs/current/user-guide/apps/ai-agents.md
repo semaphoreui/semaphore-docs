@@ -170,7 +170,7 @@ Semaphore는 리포지토리 디렉터리 또는 그 안의 **Subdirectory path*
 - **작업마다 에이전트 전용 설정 디렉터리가 있습니다**(`CLAUDE_CONFIG_DIR`, `CODEX_HOME`). 작업을 위해 생성되고 작업이 끝나면 삭제됩니다. Semaphore를 실행하는 사용자의 설정, 로그인 정보, MCP 서버는 에이전트에 전달되지 않으며, 변수 그룹의 변수로 이 디렉터리를 다른 곳으로 바꿀 수도 없습니다.
 - **작업 간에는 아무것도 유지되지 않습니다.** 실행할 때마다 에이전트의 새 세션이 시작됩니다. 실행 후에도 남아야 하는 것은 커밋, 풀 리퀘스트, 파일의 형태로 리포지토리에 남기십시오.
 - **에이전트는 리포지토리의 지침 파일을 읽습니다.** `CLAUDE.md`나 `AGENTS.md`처럼 명령줄 도구가 작업 디렉터리에서 스스로 읽는 파일입니다.
-- **Docker 및 Kubernetes 러너에서는** 에이전트가 컨테이너 안에서 실행되므로 [실행기 이미지](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)에 `claude` 또는 `codex` 명령이 포함되어 있어야 합니다.
+- **Docker 및 Kubernetes 러너에서는** 에이전트가 컨테이너 안에서 실행되므로 [실행 환경 이미지](/user-guide/execution-environments)에 `claude` 또는 `codex` 명령이 포함되어 있어야 합니다.
 
 ## 작업 로그 {#task-log}
 

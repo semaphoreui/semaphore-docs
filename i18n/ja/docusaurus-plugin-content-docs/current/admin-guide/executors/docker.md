@@ -201,8 +201,7 @@ docker network create semaphore-tasks
 
 ### プライベートレジストリのイメージ {#images-from-a-private-registry}
 
-エグゼキューターはレジストリの認証情報なしでイメージを pull します。プライベートイメージを使う場合は、
-デーモンのホストでログインしてイメージを pull し、再度 pull しないプルポリシーを使います。
+レジストリの認証情報を持つ[実行環境](/user-guide/execution-environments)にイメージを設定します。ランナー自体に設定したイメージは認証情報なしで pull されます。プライベートイメージの場合は、デーモンのホストでログインしてイメージを pull し、再度 pull しないプルポリシーを使います。
 
 ```bash
 docker login registry.example.com
@@ -243,7 +242,7 @@ SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker","docker":{"network":"semaphore-tasks
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST`、次にプラットフォームのソケット | デーモンのアドレス：`unix:///path`、`tcp://host:port`、`npipe:////./pipe/name`。 |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | 相互 TLS 用の `ca.pem`、`cert.pem`、`key.pem` があるディレクトリ。設定すると TLS が有効になります。 |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | まだ適用されません。`cert_path` を使用してください。 |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | ビルドイメージ。テンプレートの **エグゼキューターのイメージ** で上書きされます。 |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | ビルドイメージ。タスクに実行環境がない場合に使用されます。 |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | クローン用コンテナーとシークレットボリュームへの書き込みに使うイメージ。 |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | クローン用コンテナーとビルドコンテナーのネットワーク。 |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`、`if-not-present`、`never`。不明な値は `if-not-present` として扱われます。 |
@@ -277,9 +276,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build`（ランナーのログ） | ランナーが Community ビルドです。`semaphoreui/runner` または公式のバイナリを使用してください。 |
 | `docker executor: daemon not reachable` | `host` が誤っている、デーモンが停止している、またはランナーのユーザーがソケットを開けません（`permission denied`）。ランナーのユーザーで `docker -H <host> info` を実行して確認し、ユーザーをソケットのグループに追加してください。 |
-| `pull image ...: ... unauthorized` または `not found` | イメージがプライベートか、名前が誤っています。先にデーモンのホストで pull してください。[プライベートレジストリ](#images-from-a-private-registry)を参照してください。 |
+| `pull image ...: ... unauthorized` または `not found` | イメージがプライベートか、名前が誤っています。[実行環境](/user-guide/execution-environments)のレジストリの認証情報を確認してください。ランナーに設定したイメージは、先にデーモンのホストで pull する必要があります。 |
 | `git clone exited with status 128` | リポジトリの URL、ブランチ、SSH キーが誤っているか、ネットワークが Git ホストへの通信を遮断しています。この行の上にあるクローンの出力に Git のエラーが表示されます。 |
-| `interpreter python3 not found in image; set a runner image that provides it` | ビルドイメージにアプリのバイナリがありません。ランナーまたはテンプレートの **エグゼキューターのイメージ** で、それを含むイメージを設定してください。 |
+| `interpreter python3 not found in image; set a runner image that provides it` | ビルドイメージにアプリのバイナリがありません。ランナーまたは[実行環境](/user-guide/execution-environments)で、それを含むイメージを設定してください。 |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | イメージに OpenSSH クライアントがなく、Ansible がインベントリーのキーを使えません。`openssh-client` をインストールしてください。 |
 | `/workspace` 配下での `Permission denied` | カスタムイメージが `/workspace` に書き込めないユーザーで動作しています。[カスタムイメージのビルド](./#build-a-custom-image)を参照してください。 |
 | `build container exited with status N` | アプリが終了コード `N` で失敗しました。理由は上のログにあります。 |
@@ -290,4 +289,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [エグゼキューター](/admin-guide/executors)：コンテナータスクの実行の流れ、イメージ、制限事項。
 - [Kubernetes エグゼキューター](./kubernetes)：同じ仕組みをクラスターで。
 - [ランナー](/admin-guide/runners)：ランナーの登録と起動。
-- [エグゼキューターのイメージ](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)：特定のテンプレートで別のイメージを使う。
+- [実行環境](/user-guide/execution-environments)：プロジェクトで選択するイメージ。

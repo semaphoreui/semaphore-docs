@@ -110,8 +110,8 @@ SEMAPHORE_RUNNER_EXECUTOR_TYPE=docker   # or k8s
 `semaphoreui/job` 基于 Debian，包含 Ansible 9（ansible-core 2.16–2.17）、Python 3、
 OpenSSH、Git、Terraform、OpenTofu 和 Terragrunt。它以用户 `nobody`、组 `0` 运行。
 
-构建镜像按运行器设置（`image`），并可通过模板的 **Executor image** 字段覆盖，参见
-[执行器镜像](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)。
+构建镜像按运行器设置（`image`）。项目可以定义自己的镜像，并按模板选择，参见
+[执行环境](/user-guide/execution-environments)。
 辅助镜像只能按运行器设置。
 
 ### 构建自定义镜像 {#build-a-custom-image}

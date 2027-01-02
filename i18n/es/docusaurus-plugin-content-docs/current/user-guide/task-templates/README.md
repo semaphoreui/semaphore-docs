@@ -89,7 +89,7 @@ Los usuarios con el rol **Manager** o superior pueden crear y editar plantillas 
 | **Permitir tareas paralelas** | Permitir que varias tareas de esta plantilla se ejecuten a la vez; consulte [Tareas paralelas](#parallel-tasks). |
 | **Alertas**, **Enviar si hay éxito**, **Enviar si hay error** | Si se envían notificaciones de las tareas de esta plantilla y con qué resultados. Las notificaciones también requieren la opción **Permitir alertas para este proyecto** en los [ajustes del proyecto](../projects/settings). |
 | **Etiqueta de runner** (Pro) | Ejecutar las tareas solo en los runners que tengan esta etiqueta; consulte [Runners del proyecto](../projects/runners). |
-| **Imagen del ejecutor** | Imagen de contenedor para los runners de Docker y Kubernetes; consulte [Imagen del ejecutor](#executor-image-docker-and-kubernetes-runners). |
+| **Execution environment** | Imagen de contenedor para las tareas de la plantilla en los runners de Docker y Kubernetes; consulte [Entornos de ejecución](/user-guide/execution-environments). |
 | **Emitir JWT al ejecutor de la tarea**, **Audiencia del JWT**, **TTL del JWT** | Proporcionar a la tarea un token firmado; consulte [JWT de tareas](./jwt). |
 | **Ejecutar la tarea automáticamente si se encuentra un nuevo commit de git** | Consultar el repositorio en el intervalo indicado e iniciar una tarea cuando la rama avance. |
 | **Variables de encuesta** | Datos que el usuario rellena al iniciar una tarea; consulte [Variables de encuesta](./survey-vars). |
@@ -113,21 +113,7 @@ En un repositorio [monorepo](../repositories#monorepo) la solicitud **Rama** est
 
 De forma predeterminada, las tareas de una misma plantilla se ejecutan de forma secuencial. Para permitir ejecuciones simultáneas de la misma plantilla, habilite la opción «Permitir tareas paralelas» en los ajustes de la plantilla.
 
-## Imagen del ejecutor (runners de Docker y Kubernetes) {#executor-image-docker-and-kubernetes-runners}
+## Entorno de ejecución {#execution-environment}
 
-Cuando un runner del proyecto usa el ejecutor **Docker** (Pro) o **Kubernetes** (Enterprise), cada tarea se ejecuta normalmente en la imagen de trabajo predeterminada configurada en el runner (por ejemplo, `semaphoreui/job:latest`). Puede sustituir esa imagen en cada plantilla.
+Una tarea en un runner de **Docker** o **Kubernetes** se ejecuta normalmente en la imagen configurada en el runner. Para usar otra, elija un entorno de ejecución en la plantilla o defina uno predeterminado en los ajustes del proyecto. Consulte [Entornos de ejecución](/user-guide/execution-environments).
 
-1. Abra los ajustes de la plantilla
-2. Establezca **Imagen del ejecutor** con la referencia de la imagen de contenedor (por ejemplo, `my-registry/ansible:2.16` o `semaphoreui/job:latest`)
-3. Guarde la plantilla
-
-**Comportamiento**:
-- Solo los ejecutores de runner **Docker** y **Kubernetes** tienen en cuenta este campo; el ejecutor local lo ignora
-- Deje el campo vacío para usar la imagen predeterminada del runner definida en `runner.executor.docker.image` o `runner.executor.k8s.image`
-- Vaciar el campo en la interfaz elimina la sustitución
-
-**Casos de uso**:
-- Plantillas que necesitan un conjunto de herramientas diferente (una versión antigua de Ansible, una versión concreta de Terraform, paquetes del sistema adicionales incluidos en una imagen personalizada)
-- Imágenes aisladas para plantillas sensibles desde el punto de vista de la seguridad, sin cambiar el valor predeterminado de todo el runner
-
-Consulte [Configuración del runner](/admin-guide/executors) para los ajustes de la imagen predeterminada y [Runners del proyecto](/user-guide/projects/runners) para la configuración del ejecutor.

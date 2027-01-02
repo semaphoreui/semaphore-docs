@@ -115,9 +115,8 @@ An jedem Task sind zwei Images beteiligt:
 `semaphoreui/job` ist Debian mit Ansible 9 (ansible-core 2.16–2.17), Python 3,
 OpenSSH, Git, Terraform, OpenTofu und Terragrunt. Es läuft als Benutzer `nobody`, Gruppe `0`.
 
-Das Build-Image wird pro Runner festgelegt (`image`) und kann pro Template über das Feld
-**Executor image** überschrieben werden, siehe
-[Executor-Image](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners).
+Das Build-Image wird pro Runner festgelegt (`image`). Ein Projekt kann eigene Images beschreiben und pro Template auswählen, siehe
+[Ausführungsumgebungen](/user-guide/execution-environments).
 Das Helper-Image wird nur pro Runner festgelegt.
 
 ### Eigenes Image bauen {#build-a-custom-image}

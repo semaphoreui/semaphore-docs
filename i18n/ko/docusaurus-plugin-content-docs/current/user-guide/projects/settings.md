@@ -10,6 +10,7 @@
 |---|---|
 | **프로젝트 이름** | 프로젝트 전환기와 알림에 표시되는 표시 이름입니다. |
 | **최대 동시 작업 수** | 선택 사항입니다. 이 프로젝트의 작업이 동시에 실행될 수 있는 최대 개수입니다. 제한을 두지 않으려면 비워 두십시오. 제한을 초과한 작업은 빈 슬롯이 생길 때까지 `waiting` 상태로 큐에 남아 있습니다. |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | 선택 사항입니다. 실행 환경을 선택하지 않은 템플릿에 적용되는 [실행 환경](../execution-environments)입니다. 프로젝트에서 Docker 또는 Kubernetes 러너를 사용할 수 있을 때 지정할 수 있습니다. |
 | **Telegram Chat ID** | 선택 사항입니다. 전역으로 설정된 채팅이 아닌 다른 Telegram 채팅으로 이 프로젝트의 알림을 보냅니다. [Telegram 알림](/admin-guide/notifications/telegram#per-project-chat-ids)을 참조하십시오. |
 | **이 프로젝트의 알림 허용** | 알림의 마스터 스위치입니다. 이 옵션이 꺼져 있으면 서버에 채널이 설정되어 있더라도 이 프로젝트의 작업에 대한 알림을 어떤 채널도 보내지 않습니다. |
 

@@ -114,10 +114,9 @@ U svakom zadatku učestvuju dva image-a:
 `semaphoreui/job` je Debian sa Ansible 9 (ansible-core 2.16–2.17), Python 3,
 OpenSSH, Git, Terraform, OpenTofu i Terragrunt. Pokreće se kao korisnik `nobody`, grupa `0`.
 
-Build image se podešava po runneru (`image`) i može se zameniti po šablonu poljem
-**Executor image**, pogledajte
-[Executor image](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners).
-Helper image se podešava samo po runneru.
+Build image se podešava po runner-u (`image`). Projekat može da opiše sopstvene image-e i da ih bira po šablonu, pogledajte
+[Okruženja za izvršavanje](/user-guide/execution-environments).
+Helper image se podešava samo po runner-u.
 
 ### Izgradnja prilagođenog image-a {#build-a-custom-image}
 

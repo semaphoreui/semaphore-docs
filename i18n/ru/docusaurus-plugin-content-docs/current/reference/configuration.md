@@ -180,7 +180,7 @@ Semaphore сам создаёт и мигрирует свои таблицы п
 | `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | Способ, которым раннер выполняет каждую задачу: `local` (по умолчанию), `k8s` или `docker`.<br />**По умолчанию:** `local` |
 | `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | Путь к файлу kubeconfig. Если пусто, используется внутрикластерная конфигурация (токен ServiceAccount и сертификат CA, смонтированные Kubernetes). |
 | `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | Пространство имён, в котором создаются временные Pod'ы задач.<br />**По умолчанию:** `semaphore` |
-| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | Образ контейнера build в Pod'е каждой задачи. Поле Executor image шаблона переопределяет его.<br />**По умолчанию:** `semaphoreui/job:latest` |
+| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | Образ контейнера build в Pod'е каждой задачи. Используется, когда у задачи нет среды выполнения.<br />**По умолчанию:** `semaphoreui/job:latest` |
 | `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | Образ init-контейнера git-clone, который клонирует репозиторий.<br />**По умолчанию:** `semaphoreui/helper:latest` |
 | `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | Сервисный аккаунт, от имени которого работают Pod'ы задач. Используйте аккаунт без прав и с отключённым automountServiceAccountToken.<br />**По умолчанию:** `default` |
 | `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | Список imagePullSecrets через запятую, которые подключаются к каждому Pod'у. |
@@ -189,7 +189,7 @@ Semaphore сам создаёт и мигрирует свои таблицы п
 | `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | URL демона Docker. Поддерживаются схемы unix://, tcp:// и npipe://. Если пусто, используются стандартное окружение (DOCKER_HOST) и сокет по умолчанию для платформы. |
 | `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | Зарезервирован и пока не применяется: TLS с проверкой сертификата включается заданием CertPath.<br />**Тип:** `boolean` |
 | `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | Каталог с файлами ca.pem, cert.pem и key.pem для взаимного TLS с удалённым демоном. |
-| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | Образ контейнера build каждой задачи. Поле Executor image шаблона переопределяет его.<br />**По умолчанию:** `semaphoreui/job:latest` |
+| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | Образ контейнера build каждой задачи. Используется, когда у задачи нет среды выполнения.<br />**По умолчанию:** `semaphoreui/job:latest` |
 | `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | Образ временного контейнера git-clone; он же наполняет том с секретами задачи.<br />**По умолчанию:** `semaphoreui/helper:latest` |
 | `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | Сеть Docker, к которой подключается контейнер build. По умолчанию "bridge".<br />**По умолчанию:** `bridge` |
 | `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | Управляет загрузкой образа: always, if-not-present или never.<br />**По умолчанию:** `if-not-present` |

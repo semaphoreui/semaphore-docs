@@ -10,6 +10,7 @@ Kartica **Settings** (Podešavanja) na kontrolnoj tabli projekta (Project) dostu
 |---|---|
 | **Project Name** | Prikazni naziv koji se vidi u biraču projekata i u upozorenjima. |
 | **Max number of parallel tasks** | Opciono. Maksimalan broj zadataka (Tasks) ovog projekta koji mogu da se izvršavaju istovremeno. Ostavite prazno za neograničeno. Zadaci iznad ograničenja ostaju u redu sa statusom `waiting` dok se ne oslobodi mesto. |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | Opciono. [Okruženje za izvršavanje](../execution-environments) za šablone koji ga ne biraju. Može da se postavi kada je projektu dostupan Docker ili Kubernetes runner. |
 | **Telegram Chat ID** | Opciono. Šalje upozorenja za ovaj projekat u drugi Telegram chat umesto u onaj koji je globalno konfigurisan. Pogledajte [Telegram obaveštenja](/admin-guide/notifications/telegram#per-project-chat-ids). |
 | **Allow alerts for this project** | Glavni prekidač za obaveštenja. Kada je isključen, nijedan kanal ne šalje upozorenja o zadacima ovog projekta, čak i ako je kanal konfigurisan na serveru. |
 

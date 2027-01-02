@@ -89,7 +89,7 @@
 | **Allow parallel tasks** | 允许此模板的多个任务同时运行，参见[并行任务](#parallel-tasks)。 |
 | **Alerts**、**Send on success**、**Send on error** | 是否为此模板的任务发送通知，以及在哪些结果下发送。通知还需要在[项目设置](../projects/settings)中启用 **Allow alerts for this project**。 |
 | **Runner tag**（Pro） | 仅在带有此标签的运行器（Runner）上运行任务，参见[项目运行器](../projects/runners)。 |
-| **Executor image** | 用于 Docker 和 Kubernetes 运行器的容器镜像，参见[执行器镜像](#executor-image-docker-and-kubernetes-runners)。 |
+| **Execution environment** | 该模板的任务在 Docker 和 Kubernetes 运行器上使用的容器镜像，参见[执行环境](/user-guide/execution-environments)。 |
 | **Issue JWT to task runner**、**JWT audience**、**JWT TTL** | 为任务提供签名令牌，参见[任务 JWT](./jwt)。 |
 | **Auto-run task if new git commit have been found** | 按给定的时间间隔轮询仓库，并在分支有新提交时启动任务。 |
 | **Survey variables** | 用户在启动任务时填写的输入项，参见[调查变量](./survey-vars)。 |
@@ -113,21 +113,7 @@
 
 默认情况下，同一模板的任务按顺序执行。要允许同一模板并发运行，请在模板设置中启用 "Allow parallel tasks" 选项。
 
-## 执行器镜像（Docker 和 Kubernetes 运行器） {#executor-image-docker-and-kubernetes-runners}
+## 执行环境 {#execution-environment}
 
-当项目运行器使用 **Docker**（Pro）或 **Kubernetes**（Enterprise）执行器时，每个任务通常在运行器上配置的默认作业镜像（例如 `semaphoreui/job:latest`）中运行。你可以按模板覆盖该镜像。
+**Docker** 或 **Kubernetes** 运行器上的任务通常在运行器配置的镜像中运行。要使用其他镜像，请在模板中选择执行环境，或在项目设置中设置默认环境。参见[执行环境](/user-guide/execution-environments)。
 
-1. 打开模板设置
-2. 将 **Executor image** 设置为容器镜像引用（例如 `my-registry/ansible:2.16` 或 `semaphoreui/job:latest`）
-3. 保存模板
-
-**行为**：
-- 只有 **Docker** 和 **Kubernetes** 运行器执行器会遵循此字段；本地执行器会忽略它
-- 将字段留空则使用运行器的默认镜像，即 `runner.executor.docker.image` 或 `runner.executor.k8s.image`
-- 在 UI 中清空该字段即可移除覆盖
-
-**使用场景**：
-- 需要不同工具链的模板（旧版本 Ansible、特定版本的 Terraform、内置于自定义镜像中的额外操作系统软件包）
-- 为安全敏感的模板使用隔离镜像，而无需更改运行器范围的默认值
-
-默认镜像设置参见[运行器配置](/admin-guide/executors)，执行器设置参见[项目运行器](/user-guide/projects/runners)。

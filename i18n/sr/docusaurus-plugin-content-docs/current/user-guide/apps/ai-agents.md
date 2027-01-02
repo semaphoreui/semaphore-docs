@@ -170,7 +170,7 @@ Semaphore pokreće agenta u direktorijumu repozitorijuma, ili u njegovoj **putan
 - **Svaki zadatak ima sopstveni konfiguracioni direktorijum** agenta (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`), koji se kreira za zadatak i uklanja posle njega. Podešavanja, prijave i MCP serveri korisnika pod kojim Semaphore radi ne stižu do agenta, a promenljiva iz grupe promenljivih ne može da preusmeri taj direktorijum.
 - **Ništa se ne čuva između zadataka**: svako pokretanje je nova sesija agenta. Ono što treba da nadživi pokretanje pripada repozitorijumu: commit, pull request, fajl.
 - **Agent čita fajlove sa uputstvima iz repozitorijuma** koje njegov alat komandne linije sam čita u radnom direktorijumu, kao što su `CLAUDE.md` ili `AGENTS.md`.
-- **Na Docker i Kubernetes runner-ima** agent radi u kontejneru, pa [executor image](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners) mora da sadrži komandu `claude` ili `codex`.
+- **Na Docker i Kubernetes runner-ima** agent radi u kontejneru, pa [image okruženja za izvršavanje](/user-guide/execution-environments) mora da sadrži komandu `claude` ili `codex`.
 
 ## Log zadatka {#task-log}
 

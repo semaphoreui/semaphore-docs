@@ -179,7 +179,7 @@ Semaphore가 데이터를 쓰는 디렉터리입니다. 데이터베이스를 �
 | `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | runner가 각 작업을 실행하는 방식: `local`(기본값), `k8s` 또는 `docker`.<br />**기본값:** `local` |
 | `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | kubeconfig 파일 경로. 비어 있으면 클러스터 내부 설정을 사용합니다(Kubernetes가 마운트한 ServiceAccount 토큰 + CA 인증서). |
 | `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | 임시 작업 Pod가 생성되는 네임스페이스.<br />**기본값:** `semaphore` |
-| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | 각 작업 Pod의 빌드 컨테이너 이미지. 템플릿의 익스큐터 이미지가 이 값을 재정의합니다.<br />**기본값:** `semaphoreui/job:latest` |
+| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | 각 작업 Pod의 빌드 컨테이너 이미지. 작업에 실행 환경이 없을 때 사용됩니다.<br />**기본값:** `semaphoreui/job:latest` |
 | `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | 리포지토리를 클론하는 git-clone init 컨테이너의 이미지.<br />**기본값:** `semaphoreui/helper:latest` |
 | `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | 작업 Pod가 사용하는 서비스 계정. 권한이 없고 automountServiceAccountToken이 비활성화된 계정을 사용하세요.<br />**기본값:** `default` |
 | `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | 각 Pod에 연결할 imagePullSecrets의 쉼표로 구분된 목록. |
@@ -188,7 +188,7 @@ Semaphore가 데이터를 쓰는 디렉터리입니다. 데이터베이스를 �
 | `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | Docker 데몬 URL. unix://, tcp://, npipe:// 스킴을 지원합니다. 비어 있으면 표준 환경 변수(DOCKER_HOST)와 플랫폼 기본 소켓을 사용합니다. |
 | `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | 예약된 옵션이며 아직 적용되지 않습니다. 인증서 검증을 포함한 TLS는 CertPath를 설정해야 활성화됩니다.<br />**타입:** `boolean` |
 | `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | 원격 데몬과의 상호 TLS에 사용하는 ca.pem, cert.pem, key.pem이 들어 있는 디렉터리. |
-| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | 각 작업의 빌드 컨테이너 이미지. 템플릿의 익스큐터 이미지가 이 값을 재정의합니다.<br />**기본값:** `semaphoreui/job:latest` |
+| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | 각 작업의 빌드 컨테이너 이미지. 작업에 실행 환경이 없을 때 사용됩니다.<br />**기본값:** `semaphoreui/job:latest` |
 | `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | 일시적으로 실행되는 git-clone 컨테이너의 이미지. 작업별 시크릿 볼륨도 이 컨테이너가 준비합니다.<br />**기본값:** `semaphoreui/helper:latest` |
 | `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | 빌드 컨테이너가 연결되는 Docker 네트워크. 기본값은 "bridge"입니다.<br />**기본값:** `bridge` |
 | `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | 이미지 풀 정책을 제어합니다: always, if-not-present 또는 never.<br />**기본값:** `if-not-present` |

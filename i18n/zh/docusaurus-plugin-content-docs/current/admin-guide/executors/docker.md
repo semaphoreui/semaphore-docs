@@ -197,8 +197,7 @@ docker network create semaphore-tasks
 
 ### 来自私有镜像仓库的镜像 {#images-from-a-private-registry}
 
-执行器拉取镜像时不使用镜像仓库凭据。对于私有镜像，请在守护进程主机上登录并拉取，
-并保持一个不会重新拉取的拉取策略：
+请将镜像放入带有镜像仓库凭据的[执行环境](/user-guide/execution-environments)。运行器自身设置的镜像在拉取时不使用凭据：对于私有镜像，请在守护进程主机上登录并拉取，并保持一个不会重新拉取的拉取策略：
 
 ```bash
 docker login registry.example.com
@@ -239,7 +238,7 @@ SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker","docker":{"network":"semaphore-tasks
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST`，其次是平台 socket | 守护进程地址：`unix:///path`、`tcp://host:port` 或 `npipe:////./pipe/name`。 |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | 包含 `ca.pem`、`cert.pem` 和 `key.pem` 的目录，用于双向 TLS。设置后即启用 TLS。 |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | 尚未生效；请使用 `cert_path`。 |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | 构建镜像。模板的 **Executor image** 会覆盖它。 |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | 构建镜像。当任务没有执行环境时使用。 |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | 用于克隆容器和填充机密卷的镜像。 |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | 克隆容器和构建容器的网络。 |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`、`if-not-present` 或 `never`。未知值回退为 `if-not-present`。 |
@@ -272,9 +271,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build`（运行器日志） | 运行器是 Community 构建。请使用 `semaphoreui/runner` 或官方二进制文件。 |
 | `docker executor: daemon not reachable` | `host` 错误、守护进程未运行，或运行器用户无法打开 socket（`permission denied`）。以运行器用户执行 `docker -H <host> info` 检查；将该用户加入 socket 所属组。 |
-| `pull image ...: ... unauthorized` 或 `not found` | 镜像是私有的或名称拼写错误。请先在守护进程主机上拉取，参见[私有镜像仓库](#images-from-a-private-registry)。 |
+| `pull image ...: ... unauthorized` 或 `not found` | 镜像是私有的或名称有误。请检查[执行环境](/user-guide/execution-environments)的镜像仓库凭据；运行器上设置的镜像必须先在守护进程主机上拉取。 |
 | `git clone exited with status 128` | 仓库 URL、分支或 SSH 密钥错误，或网络阻止了 Git 主机。该行上方的克隆输出会显示 Git 错误。 |
-| `interpreter python3 not found in image; set a runner image that provides it` | 构建镜像缺少应用二进制文件。请在运行器或模板的 **Executor image** 中设置包含它的镜像。 |
+| `interpreter python3 not found in image; set a runner image that provides it` | 构建镜像缺少应用二进制文件。请在运行器或[执行环境](/user-guide/execution-environments)中设置包含它的镜像。 |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | 镜像中没有 OpenSSH 客户端；Ansible 无法使用清单密钥。请安装 `openssh-client`。 |
 | `/workspace` 下的 `Permission denied` | 自定义镜像以无法写入 `/workspace` 的用户运行。参见[构建自定义镜像](./#build-a-custom-image)。 |
 | `build container exited with status N` | 应用以退出码 `N` 失败；原因见上方日志。 |
@@ -285,4 +284,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [执行器](/admin-guide/executors)：容器任务如何运行、镜像、限制。
 - [Kubernetes 执行器](./kubernetes)：在集群上使用相同的模型。
 - [运行器](/admin-guide/runners)：注册和启动运行器。
-- [执行器镜像](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners)：为单个模板使用不同的镜像。
+- [执行环境](/user-guide/execution-environments)：在项目中选择的镜像。

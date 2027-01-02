@@ -203,9 +203,7 @@ se puede clonar el repositorio.
 
 ### Imágenes de un registro privado {#images-from-a-private-registry}
 
-El ejecutor descarga las imágenes sin credenciales de registro. Para una imagen privada,
-inicie sesión y descárguela en el host del daemon, y mantenga una política de descarga
-que no vuelva a descargarla:
+Ponga la imagen en un [entorno de ejecución](/user-guide/execution-environments) con una credencial de registro. La imagen definida en el propio runner se descarga sin credenciales: si es privada, inicie sesión y descárguela en el host del daemon, y mantenga una política de descarga que no vuelva a descargarla:
 
 ```bash
 docker login registry.example.com
@@ -247,7 +245,7 @@ Todas las opciones están en `runner.executor.docker` en la configuración del r
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST` y después el socket de la plataforma | Dirección del daemon: `unix:///path`, `tcp://host:port` o `npipe:////./pipe/name`. |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | Directorio con `ca.pem`, `cert.pem` y `key.pem` para TLS mutuo. Definirlo activa TLS. |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | Todavía no se aplica; use `cert_path`. |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Imagen build. La **Imagen del ejecutor** de una plantilla la sobrescribe. |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Imagen build. Se usa cuando la tarea no tiene entorno de ejecución. |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | Imagen del contenedor de clonado y para llenar el volumen de secretos. |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | Red de los contenedores de clonado y build. |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`, `if-not-present` o `never`. Un valor desconocido equivale a `if-not-present`. |
@@ -282,9 +280,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build` (log del runner) | El runner es una compilación Community. Use `semaphoreui/runner` o el binario oficial. |
 | `docker executor: daemon not reachable` | `host` incorrecto, el daemon está caído o el usuario del runner no puede abrir el socket (`permission denied`). Compruébelo con `docker -H <host> info` como usuario del runner; añada el usuario al grupo del socket. |
-| `pull image ...: ... unauthorized` o `not found` | La imagen es privada o está mal escrita. Descárguela primero en el host del daemon; consulte [registro privado](#images-from-a-private-registry). |
+| `pull image ...: ... unauthorized` o `not found` | La imagen es privada o está mal escrita. Revise la credencial de registro del [entorno de ejecución](/user-guide/execution-environments); una imagen definida en el runner debe descargarse primero en el host del daemon. |
 | `git clone exited with status 128` | La URL del repositorio, la rama o la clave SSH son incorrectas, o la red bloquea el host de Git. La salida del clonado encima de la línea muestra el error de Git. |
-| `interpreter python3 not found in image; set a runner image that provides it` | A la imagen build le falta el binario de la aplicación. Defina una imagen que lo tenga, en el runner o en la **Imagen del ejecutor** de la plantilla. |
+| `interpreter python3 not found in image; set a runner image that provides it` | A la imagen build le falta el binario de la aplicación. Defina una imagen que lo tenga, en el runner o en el [entorno de ejecución](/user-guide/execution-environments). |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | La imagen no tiene cliente OpenSSH; Ansible no puede usar la clave del inventario. Instale `openssh-client`. |
 | `Permission denied` en `/workspace` | Una imagen personalizada se ejecuta con un usuario que no puede escribir en `/workspace`. Consulte [Crear una imagen personalizada](./#build-a-custom-image). |
 | `build container exited with status N` | La aplicación falló con el código de salida `N`; el motivo está en el log anterior. |
@@ -295,4 +293,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [Ejecutores](/admin-guide/executors): cómo se ejecutan las tareas en contenedor, imágenes, limitaciones.
 - [Ejecutor Kubernetes](./kubernetes): el mismo modelo en un clúster.
 - [Runners](/admin-guide/runners): registrar e iniciar un runner.
-- [Imagen del ejecutor](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): otra imagen para una sola plantilla.
+- [Entornos de ejecución](/user-guide/execution-environments): imágenes que se eligen en el proyecto.

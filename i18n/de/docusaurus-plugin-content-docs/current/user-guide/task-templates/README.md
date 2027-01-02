@@ -89,7 +89,7 @@ Benutzer mit der Rolle **Manager** oder höher können Task Templates über **Ne
 | **Allow parallel tasks** | Mehrere Tasks dieses Task Template gleichzeitig laufen lassen, siehe [Parallele Tasks](#parallel-tasks). |
 | **Alerts**, **Send on success**, **Send on error** | Ob Benachrichtigungen für Tasks dieses Task Template gesendet werden und bei welchen Ergebnissen. Benachrichtigungen erfordern außerdem **Allow alerts for this project** in den [Projekteinstellungen](../projects/settings). |
 | **Runner tag** (Pro) | Tasks nur auf Runnern mit diesem Tag ausführen, siehe [Projekt-Runner](../projects/runners). |
-| **Executor image** | Container-Image für Docker- und Kubernetes-Runner, siehe [Executor-Image](#executor-image-docker-and-kubernetes-runners). |
+| **Execution environment** | Container-Image für die Tasks des Templates auf Docker- und Kubernetes-Runnern, siehe [Ausführungsumgebungen](/user-guide/execution-environments). |
 | **Issue JWT to task runner**, **JWT audience**, **JWT TTL** | Dem Task ein signiertes Token geben, siehe [Task-JWTs](./jwt). |
 | **Auto-run task if new git commit have been found** | Das Repository im angegebenen Intervall abfragen und einen Task starten, wenn sich der Branch bewegt. |
 | **Survey variables** | Eingaben, die der Benutzer beim Starten eines Tasks ausfüllt, siehe [Survey-Variablen](./survey-vars). |
@@ -113,21 +113,7 @@ Bei einem [Monorepo](../repositories#monorepo)-Repository ist der **Branch**-Pro
 
 Standardmäßig werden Tasks desselben Task Template nacheinander ausgeführt. Um gleichzeitige Läufe desselben Task Template zu erlauben, aktivieren Sie in den Einstellungen des Task Template die Option „Allow parallel tasks“.
 
-## Executor-Image (Docker- und Kubernetes-Runner) {#executor-image-docker-and-kubernetes-runners}
+## Ausführungsumgebung {#execution-environment}
 
-Wenn ein Projekt-Runner den **Docker**- (Pro) oder **Kubernetes**-Executor (Enterprise) verwendet, läuft jeder Task normalerweise im auf dem Runner konfigurierten Standard-Job-Image (zum Beispiel `semaphoreui/job:latest`). Sie können dieses Image pro Task Template überschreiben.
+Ein Task auf einem **Docker**- oder **Kubernetes**-Runner läuft normalerweise im Image, das auf dem Runner konfiguriert ist. Für ein anderes wählen Sie im Template eine Ausführungsumgebung oder setzen Sie in den Projekteinstellungen einen Standard. Siehe [Ausführungsumgebungen](/user-guide/execution-environments).
 
-1. Öffnen Sie die Einstellungen des Task Template
-2. Setzen Sie **Executor image** auf die Referenz des Container-Images (zum Beispiel `my-registry/ansible:2.16` oder `semaphoreui/job:latest`)
-3. Speichern Sie das Task Template
-
-**Verhalten**:
-- Nur die **Docker**- und **Kubernetes**-Runner-Executoren berücksichtigen dieses Feld; der lokale Executor ignoriert es
-- Lassen Sie das Feld leer, um das Standard-Image des Runners aus `runner.executor.docker.image` oder `runner.executor.k8s.image` zu verwenden
-- Das Leeren des Feldes in der Oberfläche entfernt die Überschreibung
-
-**Anwendungsfälle**:
-- Task Templates, die eine andere Toolchain benötigen (älteres Ansible, eine bestimmte Terraform-Version, zusätzliche OS-Pakete in einem eigenen Image)
-- Isolierte Images für sicherheitskritische Task Templates, ohne den Runner-weiten Standard zu ändern
-
-Siehe [Runner-Konfiguration](/admin-guide/executors) für die Standard-Image-Einstellungen und [Projekt-Runner](/user-guide/projects/runners) für die Einrichtung des Executors.

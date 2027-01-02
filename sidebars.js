@@ -273,6 +273,7 @@ const sidebars = {
           ],
         },
         'user-guide/host-config',
+        { type: 'doc', id: 'user-guide/execution-environments', customProps: { edition: 'pro' } },
         'user-guide/integrations',
         'user-guide/team',
         'user-guide/account',

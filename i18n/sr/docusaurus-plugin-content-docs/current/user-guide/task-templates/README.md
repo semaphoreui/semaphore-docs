@@ -89,7 +89,7 @@ Korisnici sa ulogom **Menadžer** (Manager) ili višom mogu da kreiraju i uređu
 | **Dozvoli paralelne zadatke** (Allow parallel tasks) | Dozvoljava istovremeno izvršavanje više zadataka ovog šablona, pogledajte [Paralelni zadaci](#parallel-tasks). |
 | **Obaveštenja** (Alerts), **Šalji pri uspehu** (Send on success), **Šalji pri grešci** (Send on error) | Da li se šalju obaveštenja za zadatke ovog šablona i za koje rezultate. Obaveštenja takođe zahtevaju opciju **Dozvoli obaveštenja za ovaj projekat** (Allow alerts for this project) u [podešavanjima projekta](../projects/settings). |
 | **Oznaka runner-a** (Runner tag) (Pro) | Izvršavanje zadataka samo na runner-ima (Runner) sa ovom oznakom, pogledajte [Runner-i projekta](../projects/runners). |
-| **Executor image** | Image kontejnera za Docker i Kubernetes runner-e, pogledajte [Executor image](#executor-image-docker-and-kubernetes-runners). |
+| **Execution environment** | Image kontejnera za zadatke šablona na Docker i Kubernetes runner-ima, pogledajte [Okruženja za izvršavanje](/user-guide/execution-environments). |
 | **Izdaj JWT runner-u zadatka** (Issue JWT to task runner), **JWT audience**, **JWT TTL** | Dodeljuje zadatku potpisani token, pogledajte [JWT tokeni zadataka](./jwt). |
 | **Automatski pokreni zadatak ako je pronađen novi git commit** (Auto-run task if new git commit have been found) | Proverava repozitorijum u zadatom intervalu i pokreće zadatak kada se grana pomeri. |
 | **Promenljive ankete** (Survey variables) | Unosi koje korisnik popunjava prilikom pokretanja zadatka, pogledajte [Promenljive ankete](./survey-vars). |
@@ -113,21 +113,7 @@ Za [monorepo](../repositories#monorepo) repozitorijum upit **Grana** (Branch) je
 
 Zadaci iz istog šablona podrazumevano se izvršavaju sekvencijalno. Da biste dozvolili istovremeno izvršavanje istog šablona, uključite opciju „Dozvoli paralelne zadatke" (Allow parallel tasks) u podešavanjima šablona.
 
-## Executor image (Docker i Kubernetes runner-i) {#executor-image-docker-and-kubernetes-runners}
+## Okruženje za izvršavanje {#execution-environment}
 
-Kada runner projekta koristi **Docker** (Pro) ili **Kubernetes** (Enterprise) executor, svaki zadatak se obično izvršava u podrazumevanom job image-u podešenom na runner-u (na primer `semaphoreui/job:latest`). Taj image možete zameniti za svaki šablon posebno.
+Zadatak na **Docker** ili **Kubernetes** runner-u obično se izvršava u image-u podešenom na runner-u. Da biste koristili drugi, izaberite okruženje za izvršavanje u šablonu ili postavite podrazumevano u podešavanjima projekta. Pogledajte [Okruženja za izvršavanje](/user-guide/execution-environments).
 
-1. Otvorite podešavanja šablona
-2. U polje **Executor image** unesite referencu na image kontejnera (na primer `my-registry/ansible:2.16` ili `semaphoreui/job:latest`)
-3. Sačuvajte šablon
-
-**Ponašanje**:
-- Ovo polje poštuju samo **Docker** i **Kubernetes** executor-i runner-a; lokalni executor ga ignoriše
-- Ostavite polje prazno da bi se koristio podrazumevani image runner-a iz `runner.executor.docker.image` ili `runner.executor.k8s.image`
-- Brisanje sadržaja polja u interfejsu uklanja zamenu
-
-**Primeri upotrebe**:
-- Šabloni kojima je potreban drugačiji skup alata (stariji Ansible, određena verzija Terraform-a, dodatni OS paketi ugrađeni u prilagođeni image)
-- Izolovani image-i za bezbednosno osetljive šablone bez promene podrazumevane vrednosti za ceo runner
-
-Pogledajte [Podešavanje runner-a](/admin-guide/executors) za podešavanja podrazumevanog image-a i [Runner-i projekta](/user-guide/projects/runners) za podešavanje executor-a.

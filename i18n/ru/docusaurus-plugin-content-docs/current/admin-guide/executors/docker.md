@@ -203,9 +203,7 @@ docker network create semaphore-tasks
 
 ### Образы из приватного реестра {#images-from-a-private-registry}
 
-Исполнитель загружает образы без учётных данных реестра. Для приватного образа войдите в
-реестр и загрузите образ на хосте демона, а политику загрузки оставьте такой, при которой
-образ не загружается повторно:
+Укажите образ в [среде выполнения](/user-guide/execution-environments) с доступом к реестру. Образ, заданный на самом раннере, загружается без учётных данных: если он приватный, войдите в реестр и загрузите образ на хосте демона, а политику оставьте такой, при которой он не загружается повторно:
 
 ```bash
 docker login registry.example.com
@@ -248,7 +246,7 @@ SEMAPHORE_RUNNER_EXECUTOR='{"type":"docker","docker":{"network":"semaphore-tasks
 | `host` | `SEMAPHORE_RUNNER_DOCKER_HOST` | `DOCKER_HOST`, затем сокет платформы | Адрес демона: `unix:///path`, `tcp://host:port` или `npipe:////./pipe/name`. |
 | `cert_path` | `SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | — | Каталог с `ca.pem`, `cert.pem` и `key.pem` для взаимного TLS. Его указание включает TLS. |
 | `tls_verify` | `SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | `false` | Пока не применяется; используйте `cert_path`. |
-| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Образ build. Поле **Executor image** шаблона переопределяет его. |
+| `image` | `SEMAPHORE_RUNNER_DOCKER_IMAGE` | `semaphoreui/job:latest` | Образ build. Используется, когда у задачи нет среды выполнения. |
 | `helper_image` | `SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | `semaphoreui/helper:latest` | Образ контейнера клонирования и заполнения тома секретов. |
 | `network` | `SEMAPHORE_RUNNER_DOCKER_NETWORK` | `bridge` | Сеть контейнеров клонирования и build. |
 | `pull_policy` | `SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | `if-not-present` | `always`, `if-not-present` или `never`. Неизвестное значение заменяется на `if-not-present`. |
@@ -282,9 +280,9 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 |---|---|
 | `docker executor is only available in the proprietary build` (журнал раннера) | Раннер — сборка Community. Используйте `semaphoreui/runner` или официальный бинарный файл. |
 | `docker executor: daemon not reachable` | Неверный `host`, демон не работает, или пользователь раннера не может открыть сокет (`permission denied`). Проверьте командой `docker -H <host> info` от имени пользователя раннера; добавьте пользователя в группу сокета. |
-| `pull image ...: ... unauthorized` или `not found` | Образ приватный или его имя написано с ошибкой. Сначала загрузите его на хосте демона, см. [приватный реестр](#images-from-a-private-registry). |
+| `pull image ...: ... unauthorized` или `not found` | Образ приватный или его имя написано с ошибкой. Проверьте доступ к реестру в [среде выполнения](/user-guide/execution-environments); образ, заданный на раннере, нужно сначала загрузить на хосте демона. |
 | `git clone exited with status 128` | Неверный URL репозитория, ветка или SSH-ключ, либо сеть блокирует Git-хост. Ошибка Git видна в выводе клонирования над этой строкой. |
-| `interpreter python3 not found in image; set a runner image that provides it` | В образе build нет бинарного файла приложения. Укажите образ, в котором он есть, на раннере или в поле **Executor image** шаблона. |
+| `interpreter python3 not found in image; set a runner image that provides it` | В образе build нет бинарного файла приложения. Укажите образ, в котором он есть, на раннере или в [среде выполнения](/user-guide/execution-environments). |
 | `ssh-agent / ssh-add not found in image; skipping SSH key install` | В образе нет клиента OpenSSH; Ansible не может использовать ключ инвентаря. Установите `openssh-client`. |
 | `Permission denied` в `/workspace` | Собственный образ работает от пользователя, который не может писать в `/workspace`. См. [Сборка собственного образа](./#build-a-custom-image). |
 | `build container exited with status N` | Приложение завершилось с кодом `N`; причина в журнале выше. |
@@ -295,4 +293,4 @@ docker volume rm $(docker volume ls -q --filter label=com.semaphoreui.runner=sem
 - [Исполнители](/admin-guide/executors): как выполняются задачи в контейнерах, образы, ограничения.
 - [Исполнитель Kubernetes](./kubernetes): та же модель в кластере.
 - [Раннеры](/admin-guide/runners): регистрация и запуск раннера.
-- [Образ исполнителя](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): другой образ для одного шаблона.
+- [Среды выполнения](/user-guide/execution-environments): образы, которые выбирают в проекте.

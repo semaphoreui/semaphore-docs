@@ -10,6 +10,7 @@ La scheda **Settings** della dashboard del Project è disponibile per i **Owner*
 |---|---|
 | **Project Name** | Nome visualizzato mostrato nel selettore dei Project e negli avvisi. |
 | **Max number of parallel tasks** | Facoltativo. Numero massimo di Task di questo Project eseguibili contemporaneamente. Lasciare vuoto per non impostare alcun limite. I Task oltre il limite rimangono in coda con lo stato `waiting` fino alla liberazione di uno slot. |
+| **Default execution environment** <FeatureState feature="execution-environments" /> | Facoltativo. L'[ambiente di esecuzione](../execution-environments) dei template che non ne scelgono uno. Si può impostare quando il Project dispone di un Runner Docker o Kubernetes. |
 | **Telegram Chat ID** | Facoltativo. Invia gli avvisi di questo Project a una chat Telegram diversa da quella configurata globalmente. Vedere [Notifiche Telegram](/admin-guide/notifications/telegram#per-project-chat-ids). |
 | **Allow alerts for this project** | Interruttore principale delle notifiche. Quando è disattivato, nessun canale invia avvisi relativi ai Task di questo Project, anche se il canale è configurato sul server. |
 

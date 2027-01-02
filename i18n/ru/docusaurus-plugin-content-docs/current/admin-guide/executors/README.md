@@ -114,9 +114,8 @@ SEMAPHORE_RUNNER_EXECUTOR_TYPE=docker   # or k8s
 `semaphoreui/job` — это Debian с Ansible 9 (ansible-core 2.16–2.17), Python 3,
 OpenSSH, Git, Terraform, OpenTofu и Terragrunt. Он работает от пользователя `nobody`, группа `0`.
 
-Образ build задаётся для раннера (`image`) и может быть переопределён для шаблона
-полем **Executor image**, см.
-[Образ исполнителя](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners).
+Образ build задаётся для раннера (`image`). Проект может описать свои образы и выбирать их в шаблонах, см.
+[Среды выполнения](/user-guide/execution-environments).
 Вспомогательный образ задаётся только для раннера.
 
 ### Сборка собственного образа {#build-a-custom-image}

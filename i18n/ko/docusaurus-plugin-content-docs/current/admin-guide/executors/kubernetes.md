@@ -206,8 +206,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-이 secret은 모든 작업 Pod에 연결되며, 빌드 이미지, 헬퍼 이미지, 템플릿의
-**익스큐터 이미지**에 똑같이 사용됩니다.
+이 secret은 모든 작업 Pod에 연결되며, 빌드 이미지와 헬퍼 이미지에 똑같이 사용됩니다. [실행 환경](/user-guide/execution-environments)의 레지스트리 자격 증명은 해당 환경의 작업에 추가됩니다.
 
 ### 작업 Pod의 CPU와 메모리 {#cpu-and-memory-of-task-pods}
 
@@ -268,7 +267,7 @@ spec:
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | 클러스터 내 | kubeconfig 파일 경로. 비어 있으면 러너 Pod의 서비스 계정을 사용합니다. |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | 작업 Pod, Secret, ConfigMap의 네임스페이스. 미리 존재해야 합니다. |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | `build` 컨테이너의 이미지. 템플릿의 **익스큐터 이미지**가 이를 재정의합니다. |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | `build` 컨테이너의 이미지. 작업에 실행 환경이 없을 때 사용됩니다. |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | `git-clone` init 컨테이너의 이미지. |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | 작업 Pod의 서비스 계정. 권한이 없는 계정을 사용하십시오. [1단계](#step-1-create-the-service-accounts)를 참조하십시오. |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | 작업 Pod용 쉼표로 구분된 `imagePullSecrets`. |
@@ -316,9 +315,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | 작업: `create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | RBAC가 없거나 다른 네임스페이스에 바인딩되었습니다. `kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner`로 확인하십시오. |
 | 작업: `create pod ...: namespaces "semaphore" not found` | 네임스페이스를 만드십시오. 러너는 만들지 않습니다. |
 | 작업: `create pod ...: violates PodSecurity "restricted"` | 네임스페이스에 `pod-security.kubernetes.io/enforce: baseline` 레이블을 지정하십시오. |
-| 작업이 출력 없이 **Running** 상태로 유지됨 | Pod가 `Pending`에 멈춰 있습니다: 맞는 노드가 없거나, 이미지를 pull할 수 없거나(`ImagePullBackOff`), 쿼터가 막고 있습니다. 러너는 Pod가 끝날 때까지 기다립니다. `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>`로 확인하고 작업을 중지하십시오. |
+| 작업이 출력 없이 **Running** 상태로 유지됨 | Pod가 `Pending`에 멈춰 있습니다: 맞는 노드가 없거나, 쿼터가 막고 있습니다. 러너는 Pod가 끝날 때까지 기다립니다. `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>`로 확인하고 작업을 중지하십시오. |
+| `k8s: could not pull the image ...` | 클러스터가 이미지를 pull할 수 없습니다. 이어서 Kubernetes가 제공한 이유가 표시됩니다. [실행 환경](/user-guide/execution-environments)의 이미지와 레지스트리 자격 증명을 확인하십시오. 일시적인 실패는 1분을 기다린 뒤 작업이 실패합니다. |
 | 작업: `pod ... finished with status Failed` | 복제 또는 앱이 실패했습니다. 위의 로그에 `git-clone`과 `build`의 출력이 있습니다. |
-| `interpreter python3 not found in image` | 빌드 이미지에 앱 바이너리가 없습니다. 다른 이미지나 템플릿의 **익스큐터 이미지**를 지정하십시오. |
+| `interpreter python3 not found in image` | 빌드 이미지에 앱 바이너리가 없습니다. 러너 또는 [실행 환경](/user-guide/execution-environments)에서 해당 바이너리가 있는 이미지를 지정하십시오. |
 | `No user exists for uid ...`(OpenShift) | 이미지의 `/etc/passwd`가 그룹 쓰기 가능하지 않습니다. [사용자 정의 이미지 빌드](./#build-a-custom-image)를 참조하십시오. |
 
 ## 관련 페이지 {#related-pages}
@@ -326,4 +326,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [익스큐터](/admin-guide/executors): 컨테이너 작업의 실행 과정, 이미지, 제한 사항.
 - [Docker 익스큐터](./docker): Docker 호스트에서 동작하는 같은 모델.
 - [Kubernetes 설치](/admin-guide/installation/k8s): 서버와 러너 Deployment.
-- [익스큐터 이미지](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners): 템플릿 하나에 다른 이미지 사용.
+- [실행 환경](/user-guide/execution-environments): 프로젝트에서 선택하는 이미지.

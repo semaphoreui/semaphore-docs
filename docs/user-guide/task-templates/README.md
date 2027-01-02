@@ -95,7 +95,7 @@ Users with the **Manager** role or higher can create and edit templates with **N
 | **Alerts** | *Use project defaults* sends to the server channels enabled for the project and to the alerts marked as project default; *Use a custom set of alerts* sends only to the selected alerts. See [Alerts](../alerts#template-alerts). |
 | **Suppress success notifications**, **Suppress error notifications** | Skip notifications for successful or failed tasks of this template. |
 | **Runner tag** (Pro) | Run tasks only on runners with this tag, see [Project runners](../projects/runners). |
-| **Executor image** | Container image for Docker and Kubernetes runners, see [Executor image](#executor-image-docker-and-kubernetes-runners). |
+| **Execution environment** | Container image for the tasks of the template on Docker and Kubernetes runners, see [Execution environments](/user-guide/execution-environments). |
 | **Issue JWT to task runner**, **JWT audience**, **JWT TTL** | Give the task a signed token, see [Task JWTs](./jwt). |
 | **Auto-run task if new git commit have been found** | Poll the repository at the given interval and start a task when the branch moves. |
 | **Survey variables** | Inputs the user fills in when starting a task, see [Survey variables](./survey-vars). |
@@ -119,21 +119,7 @@ For a [monorepo](../repositories#monorepo) repository the **Branch** prompt is d
 
 By default, tasks from the same template execute sequentially. To allow concurrent runs of the same template, enable the "Allow parallel tasks" option in the template settings.
 
-## Executor image (Docker and Kubernetes runners) {#executor-image-docker-and-kubernetes-runners}
+## Execution environment {#execution-environment}
 
-When a project runner uses the **Docker** (Pro) or **Kubernetes** (Enterprise) executor, each task normally runs in the default job image configured on the runner (for example `semaphoreui/job:latest`). You can override that image per template.
+Each task on a **Docker** or **Kubernetes** runner normally runs in the image configured on the runner. To use another one, choose an execution environment in the template or set a default in the project settings. See [Execution environments](/user-guide/execution-environments).
 
-1. Open the template settings
-2. Set **Executor image** to the container image reference (for example `my-registry/ansible:2.16` or `semaphoreui/job:latest`)
-3. Save the template
-
-**Behavior**:
-- Only **Docker** and **Kubernetes** runner executors honor this field; the local executor ignores it
-- Leave the field empty to use the runner's default image from `runner.executor.docker.image` or `runner.executor.k8s.image`
-- Clearing the field in the UI removes the override
-
-**Use cases**:
-- Templates that need a different toolchain (older Ansible, a specific Terraform version, extra OS packages baked into a custom image)
-- Isolated images for security-sensitive templates without changing the runner-wide default
-
-See [Executors](/admin-guide/executors) for default image settings and [Project runners](/user-guide/projects/runners) for executor setup.

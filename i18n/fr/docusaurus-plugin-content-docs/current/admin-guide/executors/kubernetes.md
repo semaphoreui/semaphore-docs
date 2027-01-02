@@ -208,8 +208,7 @@ kubectl -n semaphore create secret docker-registry registry-example \
               value: registry-example
 ```
 
-Les secrets sont attachés à chaque Pod de tâche, aussi bien pour l'image de build, l'image
-helper que pour l'**Image de l'exécuteur** d'un modèle.
+Les secrets sont attachés à chaque Pod de tâche, aussi bien pour l'image de build que pour l'image helper. L'identifiant de registre d'un [environnement d'exécution](/user-guide/execution-environments) s'y ajoute pour ses tâches.
 
 ### CPU et mémoire des Pods de tâche {#cpu-and-memory-of-task-pods}
 
@@ -270,7 +269,7 @@ Toutes les options se trouvent sous `runner.executor.k8s` dans la configuration 
 |---|---|---|---|
 | `kubeconfig` | `SEMAPHORE_RUNNER_K8S_KUBECONFIG` | in-cluster | Chemin vers un fichier kubeconfig. Vide : le compte de service du Pod du runner. |
 | `namespace` | `SEMAPHORE_RUNNER_K8S_NAMESPACE` | `semaphore` | Namespace des Pods, Secrets et ConfigMaps des tâches. Doit exister. |
-| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Image du conteneur `build`. Le champ **Image de l'exécuteur** d'un modèle la remplace. |
+| `image` | `SEMAPHORE_RUNNER_K8S_IMAGE` | `semaphoreui/job:latest` | Image du conteneur `build`. Utilisée lorsque la tâche n'a pas d'environnement d'exécution. |
 | `helper_image` | `SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | `semaphoreui/helper:latest` | Image du conteneur d'initialisation `git-clone`. |
 | `service_account` | `SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | `default` | Compte de service des Pods des tâches. Utilisez-en un sans permissions, voir [Étape 1](#step-1-create-the-service-accounts). |
 | `pull_secrets` | `SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | — | `imagePullSecrets` séparés par des virgules pour les Pods des tâches. |
@@ -319,9 +318,10 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 | Tâche : `create pod ...: pods is forbidden: User "system:serviceaccount:..." cannot create resource` | Le RBAC manque ou est lié dans un autre namespace. Vérifiez avec `kubectl auth can-i create pods -n semaphore --as=system:serviceaccount:semaphore:semaphore-runner`. |
 | Tâche : `create pod ...: namespaces "semaphore" not found` | Créez le namespace ; le runner ne le fait pas. |
 | Tâche : `create pod ...: violates PodSecurity "restricted"` | Ajoutez au namespace le label `pod-security.kubernetes.io/enforce: baseline`. |
-| La tâche reste **Running** sans sortie | Le Pod est bloqué en `Pending` : aucun nœud ne convient, l'image ne peut pas être récupérée (`ImagePullBackOff`), ou un quota le bloque. Le runner attend la fin du Pod. Vérifiez avec `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` et arrêtez la tâche. |
+| La tâche reste **Running** sans sortie | Le Pod est bloqué en `Pending` : aucun nœud ne convient, ou un quota le bloque. Le runner attend la fin du Pod. Vérifiez avec `kubectl -n semaphore describe pod -l semaphoreui.com/task-id=<task id>` et arrêtez la tâche. |
+| `k8s: could not pull the image ...` | Le cluster ne peut pas récupérer l'image ; la raison donnée par Kubernetes suit. Vérifiez l'image et l'identifiant de registre de l'[environnement d'exécution](/user-guide/execution-environments). Un échec temporaire dispose d'une minute avant que la tâche n'échoue. |
 | Tâche : `pod ... finished with status Failed` | Le clonage ou l'application a échoué. Le journal au-dessus montre la sortie de `git-clone` et `build`. |
-| `interpreter python3 not found in image` | L'image de build ne contient pas le binaire de l'application ; définissez une autre image ou le champ **Image de l'exécuteur** du modèle. |
+| `interpreter python3 not found in image` | L'image de build ne contient pas le binaire de l'application. Définissez une image qui le contient, sur le runner ou dans l'[environnement d'exécution](/user-guide/execution-environments). |
 | `No user exists for uid ...` (OpenShift) | Le `/etc/passwd` de l'image n'est pas modifiable par le groupe. Voir [Construire une image personnalisée](./#build-a-custom-image). |
 
 ## Pages associées {#related-pages}
@@ -329,4 +329,4 @@ kubectl -n semaphore delete pods,secrets,configmaps -l semaphoreui.com/runner=se
 - [Exécuteurs](/admin-guide/executors) : déroulement des tâches en conteneur, images, limitations.
 - [Exécuteur Docker](./docker) : le même modèle sur un hôte Docker.
 - [Installation sur Kubernetes](/admin-guide/installation/k8s) : le serveur et le Deployment du runner.
-- [Image de l'exécuteur](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners) : une image différente pour un modèle.
+- [Environnements d'exécution](/user-guide/execution-environments) : images choisies dans le projet.

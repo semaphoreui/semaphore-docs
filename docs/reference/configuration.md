@@ -180,7 +180,7 @@ Server-side switches first, then the keys a runner reads from its own configurat
 | `runner.executor.type`<br />`SEMAPHORE_RUNNER_EXECUTOR_TYPE` | Strategy the runner uses to execute each task: `local` (default), `k8s` or `docker`.<br />**Default:** `local` |
 | `runner.executor.k8s.kubeconfig` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_KUBECONFIG` | Path to a kubeconfig file. When empty, in-cluster configuration is used (ServiceAccount token + CA cert mounted by Kubernetes). |
 | `runner.executor.k8s.namespace` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_NAMESPACE` | Where ephemeral task Pods are created.<br />**Default:** `semaphore` |
-| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | Image of the build container of each task Pod. A template's Executor image overrides it.<br />**Default:** `semaphoreui/job:latest` |
+| `runner.executor.k8s.image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_IMAGE` | Image of the build container of each task Pod. Used when the task has no execution environment.<br />**Default:** `semaphoreui/job:latest` |
 | `runner.executor.k8s.helper_image` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_HELPER_IMAGE` | Image of the git-clone init container that clones the repository.<br />**Default:** `semaphoreui/helper:latest` |
 | `runner.executor.k8s.service_account` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_SERVICE_ACCOUNT` | Service account task Pods run under. Use one without permissions and with automountServiceAccountToken disabled.<br />**Default:** `default` |
 | `runner.executor.k8s.pull_secrets` <Enterprise /><br />`SEMAPHORE_RUNNER_K8S_PULL_SECRETS` | Comma-separated list of imagePullSecrets attached to each Pod. |
@@ -189,7 +189,7 @@ Server-side switches first, then the keys a runner reads from its own configurat
 | `runner.executor.docker.host` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HOST` | Docker daemon URL. Supports unix://, tcp:// and npipe:// schemes. When empty the standard environment (DOCKER_HOST) and the platform default socket are used. |
 | `runner.executor.docker.tls_verify` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_TLS_VERIFY` | Reserved and not applied yet: setting CertPath is what enables TLS with certificate verification.<br />**Type:** `boolean` |
 | `runner.executor.docker.cert_path` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_CERT_PATH` | Directory holding ca.pem, cert.pem and key.pem for mutual TLS against a remote daemon. |
-| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | Image of the build container of each task. A template's Executor image overrides it.<br />**Default:** `semaphoreui/job:latest` |
+| `runner.executor.docker.image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_IMAGE` | Image of the build container of each task. Used when the task has no execution environment.<br />**Default:** `semaphoreui/job:latest` |
 | `runner.executor.docker.helper_image` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_HELPER_IMAGE` | Image of the transient git-clone container; it also seeds the per-task secrets volume.<br />**Default:** `semaphoreui/helper:latest` |
 | `runner.executor.docker.network` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_NETWORK` | Docker network the build container joins. Defaults to "bridge".<br />**Default:** `bridge` |
 | `runner.executor.docker.pull_policy` <Pro /><br />`SEMAPHORE_RUNNER_DOCKER_PULL_POLICY` | Controls image pulling: always, if-not-present or never.<br />**Default:** `if-not-present` |

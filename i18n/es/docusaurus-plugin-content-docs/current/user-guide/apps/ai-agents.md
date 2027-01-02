@@ -170,7 +170,7 @@ Semaphore inicia el agente en el directorio del repositorio, o en su **Subdirect
 - **Cada tarea tiene su propio directorio de configuración** del agente (`CLAUDE_CONFIG_DIR`, `CODEX_HOME`), creado para la tarea y eliminado al terminar. Los ajustes, los inicios de sesión y los servidores MCP del usuario que ejecuta Semaphore no llegan al agente, y una variable de un grupo de variables no puede redirigir el directorio.
 - **No se conserva nada entre tareas**: cada ejecución es una sesión nueva del agente. Lo que deba sobrevivir a una ejecución va en el repositorio: un commit, un pull request, un archivo.
 - **El agente lee los archivos de instrucciones del repositorio** que su herramienta de línea de comandos lee por sí misma en el directorio de trabajo, como `CLAUDE.md` o `AGENTS.md`.
-- **En los runners de Docker y Kubernetes** el agente se ejecuta en un contenedor, por lo que la [imagen del ejecutor](/user-guide/task-templates#executor-image-docker-and-kubernetes-runners) debe contener el comando `claude` o `codex`.
+- **En los runners de Docker y Kubernetes** el agente se ejecuta en un contenedor, por lo que la [imagen del entorno de ejecución](/user-guide/execution-environments) debe contener el comando `claude` o `codex`.
 
 ## Registro de la tarea {#task-log}
 
