@@ -41,3 +41,5 @@ Uz **If not present**, image koji je već na Docker hostu koristi se bez provere
 ## Prelazak sa polja Executor image {#upgrade-from-the-executor-image-field}
 
 Ranije verzije čuvale su image u polju **Executor image** šablona. Nadogradnja pravi jedno okruženje za svaki jedinstveni image u projektu i povezuje šablone sa njim, a polje se uklanja iz interfejsa i API-ja. Šablon sa image-om koji je radio na serveru ili na lokalnom runner-u ranije je ignorisao to polje; sada se njegovi zadaci završavaju greškom. Log servera pri nadogradnji navodi svaki prebačeni šablon: izaberite **Do not use** u onima koji treba i dalje da rade na hostu.
+
+Izdanje otvorenog koda ne može da izvršava zadatke u kontejnerima. Posle prelaska sa Pro izdanja zadaci sa okruženjem završavaju se greškom umesto da rade na hostu: izaberite **Do not use** u njihovim šablonima i ispraznite **Default execution environment** u podešavanjima projekta.

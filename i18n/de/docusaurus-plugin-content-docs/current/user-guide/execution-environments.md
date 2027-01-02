@@ -41,3 +41,5 @@ Mit **If not present** wird ein Image, das bereits auf dem Docker-Host liegt, oh
 ## Umstieg vom Feld Executor image {#upgrade-from-the-executor-image-field}
 
 Frühere Versionen speicherten das Image im Feld **Executor image** eines Templates. Das Upgrade legt für jedes eindeutige Image eines Projekts eine Umgebung an und verknüpft die Templates damit; das Feld entfällt in der Oberfläche und in der API. Ein Template mit Image, das auf dem Server oder einem lokalen Runner lief, ignorierte das Feld bisher; jetzt schlagen seine Tasks fehl. Das Server-Log des Upgrades nennt jedes umgestellte Template: Wählen Sie **Do not use** in denen, die weiter auf dem Host laufen sollen.
+
+Die Open-Source-Edition kann keine Tasks in Containern ausführen. Nach einem Wechsel von Pro schlagen Tasks mit einer Umgebung fehl, statt auf dem Host zu laufen: Wählen Sie **Do not use** in den betroffenen Templates und leeren Sie **Default execution environment** in den Projekteinstellungen.

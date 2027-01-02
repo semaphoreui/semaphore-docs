@@ -41,3 +41,5 @@ With **If not present**, an image that is already on the Docker host is used wit
 ## Upgrade from the Executor image field {#upgrade-from-the-executor-image-field}
 
 Earlier versions kept the image in the **Executor image** field of a template. The upgrade creates one environment for each unique image in a project and links the templates to it, and the field is removed from the interface and the API. A template with an image that ran on the server or on a local runner ignored the field before; now its tasks fail. The server log of the upgrade names every converted template: choose **Do not use** in those that must keep running on the host.
+
+The open-source edition cannot run tasks in containers. After a move from Pro to it, tasks with an environment fail instead of running on the host: choose **Do not use** in their templates and clear **Default execution environment** in the project settings.

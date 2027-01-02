@@ -41,3 +41,5 @@ Avec **If not present**, une image déjà présente sur l'hôte Docker est utili
 ## Migrer depuis le champ Executor image {#upgrade-from-the-executor-image-field}
 
 Les versions précédentes conservaient l'image dans le champ **Executor image** d'un modèle. La mise à niveau crée un environnement pour chaque image unique d'un projet et y rattache les modèles ; le champ disparaît de l'interface et de l'API. Un modèle avec une image qui s'exécutait sur le serveur ou sur un runner local ignorait ce champ ; désormais ses tâches échouent. Le journal du serveur pendant la mise à niveau nomme chaque modèle converti : choisissez **Do not use** dans ceux qui doivent continuer à s'exécuter sur l'hôte.
+
+L'édition open source ne peut pas exécuter de tâches dans des conteneurs. Après un passage de Pro à cette édition, les tâches avec un environnement échouent au lieu de s'exécuter sur l'hôte : choisissez **Do not use** dans leurs modèles et videz **Default execution environment** dans les paramètres du projet.

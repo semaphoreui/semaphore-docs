@@ -41,3 +41,5 @@ Con **If not present**, una imagen que ya está en el host de Docker se usa sin 
 ## Actualizar desde el campo Executor image {#upgrade-from-the-executor-image-field}
 
 Las versiones anteriores guardaban la imagen en el campo **Executor image** de una plantilla. La actualización crea un entorno por cada imagen única del proyecto y vincula las plantillas con él; el campo desaparece de la interfaz y de la API. Una plantilla con imagen que se ejecutaba en el servidor o en un runner local ignoraba el campo; ahora sus tareas fallan. El registro del servidor durante la actualización nombra cada plantilla convertida: elija **Do not use** en las que deban seguir ejecutándose en el host.
+
+La edición de código abierto no puede ejecutar tareas en contenedores. Tras pasar de Pro a ella, las tareas con un entorno fallan en lugar de ejecutarse en el host: elija **Do not use** en sus plantillas y vacíe **Default execution environment** en los ajustes del proyecto.

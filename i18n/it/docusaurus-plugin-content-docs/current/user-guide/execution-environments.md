@@ -41,3 +41,5 @@ Con **If not present**, un'immagine già presente sull'host Docker viene usata s
 ## Aggiornare dal campo Executor image {#upgrade-from-the-executor-image-field}
 
 Le versioni precedenti conservavano l'immagine nel campo **Executor image** di un template. L'aggiornamento crea un ambiente per ogni immagine univoca di un Project e vi collega i template; il campo scompare dall'interfaccia e dall'API. Un template con un'immagine eseguito sul server o su un Runner local ignorava il campo; ora i suoi Task falliscono. Il log del server durante l'aggiornamento elenca ogni template convertito: scegliere **Do not use** in quelli che devono continuare a girare sull'host.
+
+L'edizione open source non può eseguire Task in container. Dopo il passaggio da Pro a questa edizione, i Task con un ambiente falliscono invece di girare sull'host: scegliere **Do not use** nei loro template e svuotare **Default execution environment** nelle impostazioni del Project.

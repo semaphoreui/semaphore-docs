@@ -41,3 +41,5 @@ Com **If not present**, uma imagem que já está no host Docker é usada sem ver
 ## Atualizar a partir do campo Executor image {#upgrade-from-the-executor-image-field}
 
 As versões anteriores guardavam a imagem no campo **Executor image** de um modelo. A atualização cria um ambiente para cada imagem única de um projeto e vincula os modelos a ele; o campo é removido da interface e da API. Um modelo com imagem que era executado no servidor ou em um runner local ignorava o campo; agora suas tarefas falham. O log do servidor durante a atualização cita cada modelo convertido: escolha **Do not use** nos que devem continuar no host.
+
+A edição de código aberto não executa tarefas em contêineres. Depois de passar do Pro para ela, as tarefas com um ambiente falham em vez de serem executadas no host: escolha **Do not use** nos modelos delas e limpe **Default execution environment** nas configurações do projeto.

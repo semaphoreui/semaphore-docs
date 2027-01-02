@@ -41,3 +41,5 @@ description: 只需定义一次容器镜像及其拉取策略和镜像仓库凭�
 ## 从 Executor image 字段升级 {#upgrade-from-the-executor-image-field}
 
 早期版本将镜像保存在模板的 **Executor image** 字段中。升级会为项目中每个唯一的镜像创建一个执行环境，并将模板关联到它；该字段会从界面和 API 中移除。以前，在服务器或 local 运行器上运行的带镜像的模板会忽略该字段；现在其任务会失败。升级时的服务器日志会列出每个被转换的模板：对于需要继续在主机上运行的模板，请选择 **Do not use**。
+
+开源版无法在容器中运行任务。从 Pro 迁移到开源版后，带有执行环境的任务会失败，而不会在主机上运行：请在相应模板中选择 **Do not use**，并在项目设置中清空 **Default execution environment**。
