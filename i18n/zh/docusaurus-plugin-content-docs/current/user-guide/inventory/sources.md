@@ -7,7 +7,7 @@ description: 从 Git 仓库中的 Ansible 清单文件向托管清单导入主�
 
 如果您的主机已经在 Ansible 清单文件中描述，请将该文件添加为[托管清单](/user-guide/inventory#managed-inventory)的源。Semaphore 会读取该文件，并使清单中的主机、组和变量与其保持一致，无需手动复制。
 
-要从 Active Directory 读取主机，请参阅[从 Active Directory 导入主机](/user-guide/inventory/active-directory-source)。
+要从 Active Directory 读取主机，请参阅[从 Active Directory 导入主机](/user-guide/inventory/active-directory-source)。从 NetBox 读取请参阅[从 NetBox 导入主机](/user-guide/inventory/netbox-source)。
 
 ## 开始之前 {#before-you-begin}
 
