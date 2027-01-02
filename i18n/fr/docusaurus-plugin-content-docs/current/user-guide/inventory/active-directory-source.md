@@ -25,7 +25,8 @@ Ajoutez Active Directory comme source d'un [inventaire géré](/user-guide/inven
    - **Compte** : la clé qui contient le compte de service.
    - **Dossiers** : les dossiers à lire, par exemple `OU=Servers,DC=corp,DC=example,DC=com`. Vide signifie tout le domaine.
    - **Connexion aux serveurs Windows** : WinRM (5985), SSH ou **Ne pas définir**.
-4. Cliquez sur **Sync**.
+4. Cliquez sur **Check connection** pour voir combien d'hôtes et de groupes la source apportera. Rien n'est enregistré.
+5. Cliquez sur **Sync**.
 
 Sous **Avancé** :
 

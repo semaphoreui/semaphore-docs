@@ -25,7 +25,8 @@ Añada Active Directory como fuente de un [inventario gestionado](/user-guide/in
    - **Cuenta**: la clave con la cuenta de servicio.
    - **Carpetas**: las carpetas que se leen, por ejemplo `OU=Servers,DC=corp,DC=example,DC=com`. Vacío significa todo el dominio.
    - **Conexión a servidores Windows**: WinRM (5985), SSH o **No establecer**.
-4. Haga clic en **Sync**.
+4. Haga clic en **Check connection** para ver cuántos hosts y grupos traerá el origen. No se guarda nada.
+5. Haga clic en **Sync**.
 
 En **Avanzado**:
 

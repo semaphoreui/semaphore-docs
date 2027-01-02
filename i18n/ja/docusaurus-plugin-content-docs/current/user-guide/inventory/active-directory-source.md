@@ -25,7 +25,8 @@ Active Directory を[管理インベントリ](/user-guide/inventory#managed-inv
    - **アカウント**: サービスアカウントのキー。
    - **フォルダー**: 読み取るフォルダー。例: `OU=Servers,DC=corp,DC=example,DC=com`。空の場合はドメイン全体です。
    - **Windows サーバーへの接続**: WinRM (5985)、SSH、または**設定しない**。
-4. **Sync** をクリックします。
+4. **Check connection** をクリックすると、ソースが取り込むホストとグループの数を確認できます。何も保存されません。
+5. **Sync** をクリックします。
 
 **詳細設定**の項目:
 

@@ -25,7 +25,8 @@ Fügen Sie Active Directory als Quelle eines [verwalteten Inventars](/user-guide
    - **Konto**: der Schlüssel mit dem Dienstkonto.
    - **Ordner**: die zu lesenden Ordner, zum Beispiel `OU=Servers,DC=corp,DC=example,DC=com`. Leer bedeutet die ganze Domäne.
    - **Verbindung zu Windows-Servern**: WinRM (5985), SSH oder **Nicht festlegen**.
-4. Klicken Sie auf **Sync**.
+4. Klicken Sie auf **Check connection**, um zu sehen, wie viele Hosts und Gruppen die Quelle bringt. Es wird nichts gespeichert.
+5. Klicken Sie auf **Sync**.
 
 Unter **Erweitert**:
 

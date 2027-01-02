@@ -25,7 +25,8 @@ sidebar_custom_props:
    - **账户**：包含服务账户的密钥。
    - **文件夹**：要读取的文件夹，例如 `OU=Servers,DC=corp,DC=example,DC=com`。留空表示整个域。
    - **连接 Windows 服务器的方式**：WinRM (5985)、SSH 或**不设置**。
-4. 点击 **Sync**。
+4. 点击 **Check connection**，查看此来源会带来多少主机和组。不会保存任何内容。
+5. 点击 **Sync**。
 
 在**高级**中：
 
