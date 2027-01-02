@@ -87,6 +87,12 @@ Im Tab **Tasks** eines Task Template hat jede Zeile eine **Rerun**-Schaltfläche
 
 ![Tasks eines Task Template mit Rerun-Schaltflächen](/assets/template-tasks.webp)
 
+### Nur auf fehlgeschlagenen Hosts {#only-on-the-failed-hosts}
+
+Wenn ein Ansible-Task auf einigen Hosts fehlgeschlagen ist oder sie nicht erreichen konnte, enthält der Dialog das Kontrollkästchen **Nur auf fehlgeschlagenen Hosts** mit der Anzahl dieser Hosts. Aktivieren Sie es, um das Playbook nur auf diesen Hosts auszuführen. Bei einem großen Inventory spart das Zeit: Ein Task, der auf 100 von 30.000 Hosts fehlgeschlagen ist, wird nur auf diesen 100 wiederholt.
+
+Die Hosts stammen aus dem Task, den Sie erneut ausführen, nicht aus dem letzten Task des Task Template. Hosts, die nur in Plays vorkommen, zu denen dieser Task nicht gekommen ist, gehören nicht dazu. Führen Sie daher den ganzen Task erneut aus, wenn das Playbook vor seinem letzten Play angehalten hat. Der Tab **Details** des neuen Tasks zeigt, welchen Task er wiederholt.
+
 ## Wo Tasks aufgelistet werden {#where-tasks-are-listed}
 
 - **Dashboard → History**: alle Tasks des Projekts, siehe [History](./projects/history).
